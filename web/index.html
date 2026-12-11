@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Club de Sellos</title>
+<meta name="claude:search" content="Web y demo funcional de un club de sellos digital para negocios: tarjeta de fidelidad con QR que el cliente guarda en su billetera del celular. Se diseña la tarjeta, el personal suma sellos con un escáner simulado y se canjea el premio. Estilo oscuro con acentos rojos, parecido a una tarjeta de lealtad de Apple Wallet o Google Wallet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: directa, de negocio de barrio que quiere que el cliente vuelva.
+   IDEA: la tarjeta de sellos de cartón convertida en pase de billetera.
+   PICTURE: teléfono con el pase vivo; los sellos se llenan al escanear.
+   COLOUR and TYPE: negro profundo, blanco, rojo #e11d48 como sello; Figtree 900.
+   LAYOUT: hero con teléfono, demo de 3 paneles (diseño · cliente · personal), funciones, precios. */
+:root{color-scheme:light dark;--bg:#0b0b0d;--ink:#f5f5f4;--mut:#a3a3a3;--line:#26262b;--panel:#141418;--red:#e11d48;--card:#3b2418}
+:root[data-theme=light]{--bg:#f5f4f2;--ink:#111;--mut:#555;--line:#ddd;--panel:#fff}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#f5f4f2;--ink:#111;--mut:#555;--line:#ddd;--panel:#fff}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:16px max(5vw,16px);border-bottom:1px solid var(--line)}
+.logo{font-weight:900;font-size:20px;display:flex;gap:8px;align-items:center}
+.logo i{width:22px;height:22px;border-radius:50%;background:var(--red);display:inline-block;box-shadow:inset 0 0 0 4px #0003}
+nav a{color:var(--ink);text-decoration:none;margin-left:16px;font-weight:600}
+h1{font-size:clamp(36px,6vw,64px);line-height:1.02;font-weight:900;margin:0 0 16px;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,42px);line-height:1.05;font-weight:900;margin:0 0 12px;text-wrap:balance}
+h3{font-size:19px;margin:0 0 6px}
+p{color:var(--mut);max-width:62ch}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;border:0;font:800 16px Figtree,sans-serif;cursor:pointer;background:var(--red);color:#fff;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.phone{width:min(330px,100%);margin:auto;aspect-ratio:9/18.5;background:#000;border-radius:44px;padding:14px;box-shadow:0 0 0 2px #333,0 40px 80px -30px #e11d4866;position:relative}
+.screen{height:100%;border-radius:32px;background:#f2f2f4;padding:44px 12px 12px;overflow:hidden;position:relative}
+.screen:before{content:"";position:absolute;top:10px;left:50%;translate:-50%;width:90px;height:24px;background:#000;border-radius:20px}
+.pass{border-radius:16px;background:var(--card);color:#fff;padding:14px;box-shadow:0 10px 30px -10px #0008}
+.ph{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px}
+.ph b{display:flex;gap:8px;align-items:center}.ph b i{width:24px;height:24px;border-radius:50%;background:#f2c46d;color:#3b2418;display:grid;place-items:center;font-style:normal;font-size:12px}
+.ph small{font-size:10px;opacity:.7;display:block;text-align:right}
+.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0}
+.st{aspect-ratio:1;border-radius:50%;border:2px dashed #ffffff55;display:grid;place-items:center}
+.st.on{background:#f2c46d;border:0;animation:pop .35s}
+.st svg{width:58%;height:58%}
+@keyframes pop{0%{scale:.3}70%{scale:1.15}}
+@media(prefers-reduced-motion:reduce){.st.on{animation:none}}
+.meta{display:flex;justify-content:space-between;font-size:11px;opacity:.85}.meta b{display:block;font-size:14px}
+.qr{width:96px;height:96px;margin:12px auto 0;background:#fff;border-radius:8px;padding:6px}
+.toast{position:absolute;left:12px;right:12px;top:48px;background:#fffffff2;color:#111;border-radius:16px;padding:10px 12px;font-size:12px;box-shadow:0 8px 24px #0003;transform:translateY(-140%);transition:.4s}
+.toast.show{transform:none}.toast b{display:block}
+.demo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+.pan{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 4px;color:var(--mut)}
+input,select{width:100%;min-height:44px;font:16px Figtree,sans-serif;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=color]{padding:4px;height:44px}
+.log{font-size:14px;margin:12px 0 0;padding:0;list-style:none;max-height:180px;overflow:auto}
+.log li{padding:6px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}
+.log time{color:var(--mut);white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:24px}
+.f{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px}
+.f svg{width:34px;height:34px;color:var(--red);margin-bottom:8px}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:24px}
+.price .f.hi{box-shadow:inset 0 0 0 2px var(--red)}
+.big{font-size:40px;font-weight:900;color:var(--ink)}
+.note{font-size:13px;color:var(--mut)}
+.cta{background:var(--red);color:#fff;text-align:center}.cta p{color:#ffe4e6;margin:auto}
+.cta .btn{background:#fff;color:var(--red)}
+footer{padding:24px max(5vw,16px);color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:900px){.demo{grid-template-columns:1fr}.hero{grid-template-columns:1fr}}
+@media(max-width:600px){nav a{display:none}nav a.btn{display:inline-flex}}
+</style>
+</head>
+<body>
+<nav><span class="logo"><i></i>Club de Sellos</span><div><a href="#demo">Demo</a><a href="#funciones">Funciones</a><a href="#precios">Precios</a><a href="panel.html">Entrar</a><a class="btn" href="panel.html">Crear mi tarjeta</a></div></nav>
+
+<section class="band"><div class="wrap hero">
+ <div>
+  <h1>Tu tarjeta de sellos, ahora en el celular de tus clientes</h1>
+  <p>Se acabó la tarjeta de cartón que se pierde. Tu cliente escanea un QR, guarda la tarjeta en Apple Wallet o Google Wallet y suma un sello en cada visita. No tiene que descargar ninguna app.</p>
+  <div class="row" style="margin-top:20px"><a class="btn" href="#demo">Probar la demo</a><a class="btn ghost" href="#precios">Ver planes</a></div>
+ </div>
+ <div class="phone"><div class="screen"><div class="toast" id="toast"><b id="tT">Café La Esquina</b><span id="tM"></span></div><div class="pass" id="pass"></div></div></div>
+</div></section>
+
+<section class="band" id="demo" style="border-top:1px solid var(--line)"><div class="wrap">
+ <h2>Pruébalo como si fueras el negocio</h2>
+ <p>Diseña la tarjeta, suma sellos como el cajero y mira cómo cambia en el teléfono de arriba. Los datos son de ejemplo.</p>
+ <div class="demo">
+  <div class="pan"><h3>1. Diseña la tarjeta</h3>
+   <label for="dName">Nombre del negocio</label><input id="dName" value="Café La Esquina">
+   <label for="dGoal">Sellos para el premio</label><select id="dGoal"><option>6</option><option>8</option><option selected>10</option></select>
+   <label for="dPrize">Premio</label><input id="dPrize" value="Un café gratis">
+   <label for="dCol">Color de la tarjeta</label><input id="dCol" type="color" value="#3b2418">
+  </div>
+  <div class="pan"><h3>2. El cliente se registra</h3>
+   <label for="cName">Nombre del cliente</label><input id="cName" value="Ana López">
+   <label for="cBirth">Cumpleaños</label><input id="cBirth" type="date" value="1995-11-06">
+   <p class="note">En la versión real, este formulario aparece al escanear el QR del mostrador y termina en el botón «Añadir a Wallet».</p>
+   <button class="btn ghost" id="bBirth" style="width:100%;margin-top:6px">Simular mensaje de cumpleaños</button>
+  </div>
+  <div class="pan"><h3>3. El personal sella</h3>
+   <p class="note" style="margin-top:0">Escáner del cajero: en la versión real se escanea el QR del pase con la cámara.</p>
+   <div class="row"><button class="btn" id="bAdd" style="flex:1">+1 sello</button><button class="btn ghost" id="bUndo">Deshacer</button></div>
+   <button class="btn ghost" id="bRedeem" style="width:100%;margin-top:10px" disabled>Canjear premio</button>
+   <ul class="log" id="log"></ul>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="funciones"><div class="wrap">
+ <h2>Todo lo que hace por tu negocio</h2>
+ <div class="grid" id="feats"></div>
+</div></section>
+
+<section class="band" id="precios" style="border-top:1px solid var(--line)"><div class="wrap">
+ <h2>Planes</h2>
+ <p class="note">Precios de ejemplo. Ajústalos a tu mercado.</p>
+ <div class="price" id="plans"></div>
+</div></section>
+
+<section class="band cta" id="contacto"><div class="wrap">
+ <h2>Para que tu cliente siempre vuelva</h2>
+ <p>Escríbenos con el nombre de tu negocio y te armamos tu tarjeta en 24 horas.</p>
+ <form id="form" class="row" style="justify-content:center;margin-top:18px;max-width:520px;margin-inline:auto">
+  <input id="fBiz" placeholder="Nombre de tu negocio" required style="flex:1 1 220px;background:#fff;color:#111;border:0" aria-label="Nombre de tu negocio">
+  <button class="btn">Enviar</button>
+ </form>
+ <p id="fOk" style="margin-top:12px"></p>
+</div></section>
+
+<footer class="wrap">Club de Sellos · Tarjetas de fidelidad digitales para Apple Wallet y Google Wallet</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cup='<svg viewBox="0 0 24 24" fill="none" stroke="#3b2418" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v3M12 3v3"/></svg>';
+const gift='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" opacity=".6"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M12 9v12M3 13h18M12 9C9 9 7 4 10 4s2 5 2 5 0-5 2-5 1 5-2 5"/></svg>';
+let S={stamps:7,rewards:0,log:[]};
+try{const v=JSON.parse(localStorage.getItem('cds'));if(v&&typeof v.stamps==='number')S=v}catch(e){}
+const save=()=>{try{localStorage.setItem('cds',JSON.stringify(S))}catch(e){}};
+const qr=()=>{let h='<svg viewBox="0 0 21 21" shape-rendering="crispEdges">';let seed=7;for(let y=0;y<21;y++)for(let x=0;x<21;x++){seed=(seed*9301+49297)%233280;const f=(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);const on=f?((x%14<7&&y%14<7)&&(Math.max(Math.abs((x%14)-3),Math.abs((y%14)-3))!==2)):seed/233280>.5;if(on)h+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}return h+'</svg>'};
+const QR=qr();
+const goal=()=>+$('dGoal').value;
+function render(){
+ const g=goal(),n=Math.min(S.stamps,g);
+ document.documentElement.style.setProperty('--card',$('dCol').value);
+ const name=esc($('dName').value||'Tu negocio');
+ let st='';for(let i=0;i<g;i++)st+=`<div class="st${i<n?' on':''}">${i<n?cup:(i===g-1?gift:'')}</div>`;
+ $('pass').innerHTML=`<div class="ph"><b><i>${name[0]||'C'}</i>${name}</b><span><small>SELLOS</small>${n}/${g}</span></div>
+ <div class="stamps">${st}</div>
+ <div class="meta"><span>CLIENTE<b>${esc($('cName').value||'Cliente')}</b></span><span style="text-align:right">PREMIOS<b>${S.rewards}</b></span></div>
+ <div class="qr">${QR}</div><p style="text-align:center;font-size:11px;color:#fff9;margin:8px 0 0">Premio: ${esc($('dPrize').value)}</p>`;
+ $('bRedeem').disabled=n<g;
+ $('log').innerHTML=S.log.slice(-8).reverse().map(l=>`<li><span>${esc(l.t)}</span><time>${esc(l.h)}</time></li>`).join('')||'<li><span class="note">Aún no hay movimientos</span></li>';
+}
+let tm;
+function toast(m){$('tT').textContent=$('dName').value;$('tM').textContent=m;$('toast').classList.add('show');clearTimeout(tm);tm=setTimeout(()=>$('toast').classList.remove('show'),3500)}
+const now=()=>new Date().toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'});
+const first=()=>($('cName').value||'').split(' ')[0];
+$('bAdd').onclick=()=>{const g=goal();if(S.stamps>=g){toast('¡Ya tienes tu premio listo para canjear!');return}S.stamps++;S.log.push({t:'+1 sello',h:now()});save();render();const f=g-S.stamps;toast(f?`¡Hola ${first()}! Sumaste un sello. Te faltan ${f} para: ${$('dPrize').value}.`:`¡${first()}, completaste tu tarjeta! Reclama: ${$('dPrize').value}.`)};
+$('bUndo').onclick=()=>{if(S.stamps>0){S.stamps--;S.log.push({t:'Sello anulado',h:now()});save();render()}};
+$('bRedeem').onclick=()=>{S.stamps=0;S.rewards++;S.log.push({t:'Premio canjeado',h:now()});save();render();toast('Premio canjeado. ¡Tu tarjeta empieza de nuevo!')};
+$('bBirth').onclick=()=>toast(`¡Feliz cumpleaños, ${first()}! Todo el equipo te desea un gran día. Hoy tu sello vale doble.`);
+['dName','dGoal','dPrize','dCol','cName'].forEach(id=>$(id).addEventListener('input',render));
+const ic={wallet:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/>',qr:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3M21 14v7h-4"/>',pin:'<path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',cards:'<rect x="2" y="7" width="14" height="12" rx="2"/><path d="M6 7V5h14a2 2 0 0 1 2 2v10h-2"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'};
+const F=[['wallet','Vive en su billetera','Apple Wallet y Google Wallet. No hay que instalar nada ni hay cartón que perder.'],['qr','Sellas desde tu celular','Tú o tu equipo escanean el QR del cliente y el sello aparece al instante en su tarjeta.'],['cards','9 tipos de tarjeta','Sellos, puntos, membresía, cupones, descuentos, 2x1, niveles, regalo y prepago.'],['pin','Aviso cuando pasan cerca','La tarjeta aparece en la pantalla de bloqueo cuando el cliente está cerca de tu local.'],['bell','Mensajes automáticos','Cumpleaños, «te extrañamos» y «te faltan 3 sellos», sin que tengas que escribirlos.'],['chart','Panel de clientes','Quién viene, cada cuánto y quién dejó de venir. Exporta tu lista cuando quieras.']];
+$('feats').innerHTML=F.map(f=>`<div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">${ic[f[0]]}</svg><h3>${f[1]}</h3><p style="margin:0">${f[2]}</p></div>`).join('');
+const P=[['Inicio','S/ 49','1 tarjeta de sellos · hasta 300 clientes · escáner para 1 usuario',''],['Negocio','S/ 99','3 tarjetas · clientes ilimitados · mensajes automáticos · aviso por cercanía','hi'],['Cadena','S/ 199','Varias sedes · 9 tipos de tarjeta · panel con reportes · soporte prioritario','']];
+$('plans').innerHTML=P.map(p=>`<div class="f ${p[3]}"><h3>${p[0]}</h3><div class="big">${p[1]}<span class="note"> /mes</span></div><p>${p[2]}</p><a class="btn ${p[3]?'':'ghost'}" href="#contacto">Elegir</a></div>`).join('');
+$('form').addEventListener('submit',e=>{e.preventDefault();$('fOk').textContent=`Gracias. Guardamos «${$('fBiz').value}». (Demo: el formulario aún no envía datos a ningún servidor.)`});
+render();
+}
+</script>
+</body>
+</html>

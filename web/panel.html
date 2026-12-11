@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="es"><head><title>Panel del negocio</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="app.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><script src="config.js"></script><script src="app.js"></script></head><body><main class="wide">
+<span class="logo"><i></i>Panel del negocio</span>
+<section id="auth"><h1>Entra o crea tu cuenta</h1>
+<form id="af" style="max-width:420px"><label for="e">Correo</label><input id="e" type="email" required>
+<label for="pw">Contraseña (mín. 6)</label><input id="pw" type="password" minlength="6" required>
+<div class="row" style="margin-top:14px"><button class="btn" name="in">Entrar</button><button class="btn ghost" name="up" type="button" id="up">Crear cuenta</button></div></form><p id="am"></p></section>
+
+<section id="nobiz" hidden><h1>Crea tu negocio</h1>
+<form id="nf" style="max-width:420px"><label for="nn">Nombre</label><input id="nn" required>
+<label for="ns">Enlace corto (letras, números y guiones)</label><input id="ns" required pattern="[a-z0-9-]{3,40}">
+<button class="btn full">Crear</button></form><p id="nm"></p></section>
+
+<section id="biz" hidden>
+<h1 id="bn"></h1>
+<div class="row" style="align-items:flex-start;gap:20px">
+ <div class="card" style="flex:1 1 300px"><h2 style="margin-top:0">Diseño de la tarjeta</h2>
+  <label for="gn">Nombre</label><input id="gn">
+  <label for="gg">Sellos para el premio</label><input id="gg" type="number" min="3" max="20">
+  <label for="gp">Premio</label><input id="gp">
+  <label for="gc">Color</label><input id="gc" type="color">
+  <button class="btn full" id="save">Guardar</button><p id="sm"></p></div>
+ <div class="card" style="flex:1 1 260px;text-align:center"><h2 style="margin-top:0">QR para el mostrador</h2>
+  <p class="note">Imprímelo. El cliente lo escanea y crea su tarjeta.</p>
+  <div class="qr" id="cq"></div><p class="note" id="cl" style="overflow-wrap:anywhere"></p>
+  <a class="btn ghost" href="caja.html">Abrir caja</a></div>
+</div>
+<div class="card"><h2 style="margin-top:0">Clientes <span class="note" id="cnt"></span></h2>
+ <input id="q" placeholder="Buscar por nombre" aria-label="Buscar">
+ <div style="overflow-x:auto"><table><thead><tr><th>Cliente</th><th>Celular</th><th>Cumpleaños</th><th class="n">Sellos</th><th class="n">Premios</th><th>Última visita</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+<button class="btn ghost" id="out" style="margin-top:16px">Salir</button>
+</section>
+</main><script>{
+let B=null,C=[];
+const base=location.href.replace(/panel\.html.*/,'');
+async function boot(){
+ const {data:{session}}=await sb.auth.getSession();
+ $('auth').hidden=!!session;if(!session){$('nobiz').hidden=$('biz').hidden=true;return}
+ const {data:st}=await sb.from('staff').select('business_id,role,businesses(*)').eq('user_id',session.user.id).limit(1);
+ if(!st?.length){$('nobiz').hidden=false;$('biz').hidden=true;return}
+ B=st[0].businesses;$('nobiz').hidden=true;$('biz').hidden=false;
+ $('bn').textContent=B.name;$('gn').value=B.name;$('gg').value=B.goal;$('gp').value=B.prize;$('gc').value=B.color;
+ const link=base+'unirse.html?n='+B.slug;drawQR($('cq'),link,180);$('cl').textContent=link;
+ const {data}=await sb.from('cards').select('*').eq('business_id',B.id).order('last_visit',{ascending:false,nullsFirst:false});
+ C=data||[];rows()}
+function rows(){const q=$('q').value.toLowerCase(),f=C.filter(c=>c.customer_name.toLowerCase().includes(q));
+ $('cnt').textContent='('+C.length+')';
+ $('rows').innerHTML=f.map(c=>'<tr><td>'+esc(c.customer_name)+'</td><td>'+esc(c.phone||'—')+'</td><td>'+esc(c.birthday||'—')+'</td><td class="n">'+c.stamps+'/'+B.goal+'</td><td class="n">'+c.rewards+'</td><td>'+(c.last_visit?new Date(c.last_visit).toLocaleDateString('es'):'—')+'</td></tr>').join('')||'<tr><td colspan="6" class="note">Aún no hay clientes. Pon el QR en tu mostrador.</td></tr>'}
+$('q').oninput=rows;
+$('af').onsubmit=async e=>{e.preventDefault();const {error}=await sb.auth.signInWithPassword({email:$('e').value,password:$('pw').value});error?msg($('am'),error.message,1):boot()};
+$('up').onclick=async()=>{const {error}=await sb.auth.signUp({email:$('e').value,password:$('pw').value});
+ if(error)return msg($('am'),error.message,1);msg($('am'),'Cuenta creada. Si te pedimos confirmar el correo, revisa tu bandeja y luego entra.');boot()};
+$('nf').onsubmit=async e=>{e.preventDefault();const {error}=await sb.rpc('create_business',{p_slug:$('ns').value,p_name:$('nn').value});error?msg($('nm'),error.message,1):boot()};
+$('save').onclick=async()=>{const {error}=await sb.from('businesses').update({name:$('gn').value,goal:+$('gg').value,prize:$('gp').value,color:$('gc').value}).eq('id',B.id);
+ error?msg($('sm'),error.message,1):(msg($('sm'),'Guardado ✓'),boot())};
+$('out').onclick=async()=>{await sb.auth.signOut();boot()};
+boot();
+}</script></body></html>

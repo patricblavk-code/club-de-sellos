@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="es"><head><title>Únete al club</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="app.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><script src="config.js"></script><script src="app.js"></script></head><body><main>
+<span class="logo"><i></i>Club de Sellos</span>
+<h1 id="t">Únete al club</h1><p id="sub">Guarda tu tarjeta de sellos en el celular.</p>
+<form id="f">
+<label for="n">Tu nombre</label><input id="n" required maxlength="80" autocomplete="name">
+<label for="p">Celular (opcional)</label><input id="p" inputmode="tel" autocomplete="tel">
+<label for="d">Cumpleaños (opcional, para tu regalo)</label><input id="d" type="date">
+<button class="btn full">Crear mi tarjeta</button></form><p id="m"></p>
+</main><script>{
+const slug=qs('n');
+sb.from('businesses').select('name,goal,prize').eq('slug',slug).single().then(({data})=>{
+ if(!data){msg($('m'),'Este enlace no es válido. Pide el QR en el local.',1);$('f').hidden=true;return}
+ $('t').textContent='Únete al club de '+data.name;$('sub').textContent='Junta '+data.goal+' sellos y llévate: '+data.prize+'.'});
+$('f').onsubmit=async e=>{e.preventDefault();msg($('m'),'Creando tu tarjeta…');
+ const {data,error}=await sb.rpc('join_program',{p_slug:slug,p_name:$('n').value,p_phone:$('p').value,p_birthday:$('d').value||null});
+ if(error)return msg($('m'),error.message,1);
+ try{localStorage.setItem('cds_card_'+slug,data)}catch(_){}
+ location.href='tarjeta.html?t='+encodeURIComponent(data)};
+const saved=(()=>{try{return localStorage.getItem('cds_card_'+slug)}catch(_){}})();
+if(saved)location.replace('tarjeta.html?t='+encodeURIComponent(saved));
+}</script></body></html>

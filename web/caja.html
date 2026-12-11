@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="es"><head><title>Caja · sellar</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="app.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><script src="config.js"></script><script src="app.js"></script><script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script></head><body><main>
+<span class="logo"><i></i>Caja</span>
+<section id="login"><h1>Entrar</h1>
+<form id="lf"><label for="e">Correo</label><input id="e" type="email" required autocomplete="email">
+<label for="pw">Contraseña</label><input id="pw" type="password" required autocomplete="current-password">
+<button class="btn full">Entrar</button></form><p id="lm"></p></section>
+<section id="app" hidden><h1>Escanea la tarjeta</h1>
+<div id="reader"></div>
+<label for="manual">O escribe el código</label><div class="row"><input id="manual" style="flex:1"><button class="btn ghost" id="go">Buscar</button></div>
+<div id="c"></div>
+<div class="row" id="acts" hidden style="margin-top:14px"><button class="btn" id="bS" style="flex:1">+1 sello</button><button class="btn ghost" id="bU">Deshacer</button><button class="btn ghost" id="bR">Canjear premio</button></div>
+<p id="m"></p><button class="btn ghost full" id="out">Salir</button></section>
+</main><script>{
+let tok=null,scan=null;
+async function show(t){tok=t;const {data}=await sb.rpc('get_card',{p_token:t});
+ if(!data){msg($('m'),'Tarjeta no encontrada',1);$('acts').hidden=true;$('c').innerHTML='';return}
+ render(data)}
+function render(d){$('c').innerHTML=passHTML(d);$('qr').remove();$('acts').hidden=false;
+ $('bS').disabled=d.stamps>=d.business.goal;$('bR').disabled=d.stamps<d.business.goal;$('bU').disabled=!d.stamps}
+async function act(k){const {data,error}=await sb.rpc('card_action',{p_token:tok,p_kind:k});
+ if(error)return msg($('m'),error.message,1);render(data);
+ msg($('m'),{stamp:'Sello sumado ✓',undo:'Sello anulado',redeem:'Premio canjeado ✓'}[k]);
+ if(CDS.GOOGLE_WALLET)sb.functions.invoke('google-wallet',{body:{token:tok,action:'sync'}})}
+$('bS').onclick=()=>act('stamp');$('bU').onclick=()=>act('undo');$('bR').onclick=()=>act('redeem');
+$('go').onclick=()=>{const v=$('manual').value.trim();if(v)show(v)};
+function startScan(){scan=new Html5Qrcode('reader');
+ scan.start({facingMode:'environment'},{fps:10,qrbox:220},t=>{if(t!==tok){show(t);navigator.vibrate?.(80)}}).catch(()=>msg($('m'),'No se pudo abrir la cámara. Usa el código manual.',1))}
+async function session(){const {data:{session}}=await sb.auth.getSession();$('login').hidden=!!session;$('app').hidden=!session;if(session&&!scan)startScan()}
+$('lf').onsubmit=async e=>{e.preventDefault();const {error}=await sb.auth.signInWithPassword({email:$('e').value,password:$('pw').value});
+ if(error)return msg($('lm'),error.message,1);session()};
+$('out').onclick=async()=>{await sb.auth.signOut();scan?.stop();scan=null;session()};
+session();
+}</script></body></html>

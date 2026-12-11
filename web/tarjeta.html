@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="es"><head><title>Mi tarjeta</title><meta name="apple-mobile-web-app-capable" content="yes"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="app.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><script src="config.js"></script><script src="app.js"></script></head><body><main>
+<div id="c"><p>Cargando tu tarjeta…</p></div>
+<a id="gw" class="btn full" hidden>Añadir a Google Wallet</a>
+<p class="note">Muestra este QR en caja para sumar tu sello. Guarda esta página en tu pantalla de inicio para tenerla siempre a mano.</p>
+</main><script>{
+const t=qs('t');
+async function load(){const {data}=await sb.rpc('get_card',{p_token:t});
+ if(!data){$('c').innerHTML='<p>No encontramos esta tarjeta.</p>';return}
+ $('c').innerHTML=passHTML(data);drawQR($('qr'),t);document.title=data.business.name}
+load();setInterval(load,15000);
+walletLink(t).then(u=>{if(u){$('gw').href=u;$('gw').hidden=false}});
+}</script></body></html>
