@@ -60,6 +60,7 @@ function build(c: any) {
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   try {
+    if (!ISSUER || !SA_EMAIL || !SA_KEY) throw new Error("Google Wallet no está configurado");
     const { token, action } = await req.json();
     const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
     const { data: c, error } = await db.rpc("get_card", { p_token: token });
