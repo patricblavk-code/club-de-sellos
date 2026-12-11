@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="es"><head><title>Caja · sellar</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="app.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><script src="config.js"></script><script src="app.js"></script><script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script></head><body><main>
-<span class="logo"><i></i>Caja</span>
+<div class="row" style="justify-content:space-between;align-items:center"><span class="logo"><i></i>Caja</span><a href="panel.html" style="color:var(--ink);font-weight:700">← Panel</a></div>
 <section id="login"><h1>Entrar</h1>
 <form id="lf"><label for="e">Correo</label><input id="e" type="email" required autocomplete="email">
 <label for="pw">Contraseña</label><input id="pw" type="password" required autocomplete="current-password">
@@ -9,7 +9,7 @@
 <label for="manual">O escribe el código</label><div class="row"><input id="manual" style="flex:1"><button class="btn ghost" id="go">Buscar</button></div>
 <div id="c"></div>
 <div class="row" id="acts" hidden style="margin-top:14px"><button class="btn" id="bS" style="flex:1">+1 sello</button><button class="btn ghost" id="bU">Deshacer</button><button class="btn ghost" id="bR">Canjear premio</button></div>
-<p id="m"></p><button class="btn ghost full" id="out">Salir</button></section>
+<p id="m"></p><a class="btn full" href="panel.html">Volver al panel</a><button class="btn ghost full" id="out">Cerrar sesión</button></section>
 </main><script>{
 let tok=null,scan=null;
 async function show(t){tok=t;const {data}=await sb.rpc('get_card',{p_token:t});
