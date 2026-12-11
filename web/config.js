@@ -1,6 +1,6 @@
-// Rellena con los datos de tu proyecto Supabase (Settings → API)
+// Proyecto Supabase (estas claves son públicas por diseño; la seguridad está en las reglas RLS)
 window.CDS = {
-  SUPABASE_URL: "https://TU-PROYECTO.supabase.co",
-  SUPABASE_ANON_KEY: "TU_ANON_KEY",
+  SUPABASE_URL: "https://bmuqygzicnshvtlhmzrh.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_aQVOSJQYTgNvtB309CuJlA_tPcBdOrg",
   GOOGLE_WALLET: false, // pon true cuando configures la función google-wallet
 };

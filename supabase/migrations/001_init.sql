@@ -1,5 +1,5 @@
 -- Club de Sellos: esquema inicial
-create extension if not exists pgcrypto;
+create extension if not exists pgcrypto with schema extensions;
 
 create table businesses (
   id uuid primary key default gen_random_uuid(),
@@ -21,7 +21,7 @@ create table staff (
 
 create table cards (
   id uuid primary key default gen_random_uuid(),
-  token text unique not null default encode(gen_random_bytes(12),'hex'), -- va en el QR
+  token text unique not null default encode(extensions.gen_random_bytes(12),'hex'), -- va en el QR
   business_id uuid not null references businesses on delete cascade,
   customer_name text not null check (length(customer_name) between 1 and 80),
   phone text, birthday date,
