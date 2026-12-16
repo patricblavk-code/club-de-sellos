@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Club de Sellos · video promo</title>
+<meta name="viewport" content="width=540">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Video vertical 9:16 (540x960 CSS px, se graba a 1080x1920).
+   render(t) dibuja el cuadro del segundo t: así cada fotograma sale idéntico al grabar. */
+:root{--red:#e11d48;--dark:#0b0b0d;--dark2:#18181d;--light:#f5f4f2;--gold:#f2c46d;--card:#3b2418;--ink:#111}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:540px;height:960px;overflow:hidden;background:#000;font-family:Figtree,system-ui,sans-serif}
+#stage{position:relative;width:540px;height:960px;overflow:hidden}
+.sc{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.sc.dark{background:radial-gradient(120% 80% at 50% 55%,#2a1016 0%,var(--dark2) 45%,var(--dark) 100%)}
+.sc.light{background:radial-gradient(110% 80% at 50% 55%,#fff 0%,var(--light) 60%,#e9e6e2 100%)}
+.sc.red{background:radial-gradient(110% 80% at 50% 50%,#f43f5e 0%,var(--red) 55%,#be123c 100%)}
+.rings{position:absolute;left:50%;top:56%;width:900px;height:900px;translate:-50% -50%;border-radius:50%;
+ background:repeating-radial-gradient(circle,transparent 0 88px,currentColor 89px 90px);opacity:.08;pointer-events:none}
+.dots{position:absolute;inset:0;pointer-events:none}
+.dots i{position:absolute;width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.25}
+.dark{color:#fff}.light{color:var(--red)}.red{color:#fff}
+.head{position:absolute;left:0;right:0;top:78px;text-align:center;font-weight:900;text-transform:uppercase;line-height:1.02;letter-spacing:-.5px}
+.head .l{display:block;font-size:40px}
+.dark .head .l{color:#fff}.light .head .l{color:#16161a}.red .head .l{color:#fff}
+.head .a{color:var(--red)}.red .head .a{color:var(--gold)}
+.head .w{display:inline-block}
+/* teléfono */
+.ph{position:absolute;width:250px;height:510px;border-radius:44px;padding:9px;
+ background:linear-gradient(145deg,#3a3a42,#111 40%,#2a2a30);box-shadow:0 0 0 1.5px #55555f inset,0 40px 70px -25px #000a,0 0 0 1px #0006;transform-style:preserve-3d}
+.ph.white{background:linear-gradient(145deg,#fafafa,#d8d8dc 50%,#f0f0f2);box-shadow:0 0 0 1.5px #fff inset,0 40px 70px -25px #0005}
+.scr{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:#f2f2f4;color:#111}
+.scr:before{content:"";position:absolute;z-index:9;top:9px;left:50%;translate:-50%;width:78px;height:22px;background:#000;border-radius:14px}
+.bar{height:74px;padding:40px 16px 0;background:var(--red);color:#fff;font-weight:800;font-size:14px;display:flex;gap:7px;align-items:center}
+.bar svg{width:16px;height:16px}
+.view{position:absolute;inset:74px 0 0;padding:12px}
+/* pase */
+.pass{border-radius:16px;background:var(--card);color:#fff;padding:13px;box-shadow:0 14px 30px -12px #000a}
+.pass .ph2{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:13px}
+.pass .ph2 b{display:flex;gap:7px;align-items:center}
+.pass .ph2 b i{width:22px;height:22px;border-radius:50%;background:var(--gold);color:var(--card);display:grid;place-items:center;font-style:normal;font-size:11px}
+.pass small{font-size:8px;opacity:.7;display:block;text-align:right;letter-spacing:.5px}
+.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:12px 0}
+.st{aspect-ratio:1;border-radius:50%;border:2px dashed #ffffff55;display:grid;place-items:center}
+.st.on{background:var(--gold);border:0}
+.st svg{width:60%;height:60%}
+.meta{display:flex;justify-content:space-between;font-size:9px;opacity:.85}.meta b{display:block;font-size:12px}
+.qr{background:#fff;border-radius:8px;padding:5px}
+.qr svg{display:block;width:100%;height:100%;fill:#111}
+/* piezas sueltas */
+.tile{position:absolute;width:58px;height:58px;border-radius:16px;display:grid;place-items:center;box-shadow:0 14px 28px -10px #0008}
+.tile svg{width:28px;height:28px}
+.tile.r{background:var(--red);color:#fff}.tile.w{background:#fff;color:var(--red)}
+.chip{position:absolute;display:flex;gap:8px;align-items:center;padding:11px 18px;border-radius:999px;font-weight:800;font-size:15px;box-shadow:0 14px 28px -10px #0007;white-space:nowrap}
+.chip svg{width:18px;height:18px}
+.toast{position:absolute;left:10px;right:10px;background:#ffffffee;color:#111;border-radius:16px;padding:9px 11px;font-size:10.5px;line-height:1.3;box-shadow:0 10px 24px #0003;display:flex;gap:8px;z-index:5}
+.toast i{flex:none;width:28px;height:28px;border-radius:8px;background:var(--card);display:grid;place-items:center;color:var(--gold);font-style:normal;font-weight:900;font-size:13px}
+.toast b{display:block;font-size:11px}
+.toast .t{position:absolute;right:10px;top:9px;font-size:9px;color:#888}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;height:38px;border-radius:999px;background:var(--red);color:#fff;font-weight:800;font-size:12px}
+.btn.g{background:transparent;color:#111;box-shadow:inset 0 0 0 1.5px #ccc}
+.fld{font-size:9px;font-weight:700;color:#666;margin:9px 0 3px}
+.inp{height:32px;border-radius:9px;border:1.5px solid #ddd;background:#fff;padding:0 10px;font-size:12px;display:flex;align-items:center;font-weight:600}
+.inp.f{border-color:var(--red)}
+.caret{display:inline-block;width:1.5px;height:14px;background:var(--red);margin-left:1px}
+.stat{background:#fff;border-radius:12px;padding:9px;box-shadow:0 2px 8px #0000000f}
+.stat small{display:block;font-size:8.5px;color:#777;font-weight:700}
+.stat b{font-size:19px;font-weight:900}
+.stat.r{background:var(--red);color:#fff}.stat.r small{color:#ffe4e6}
+.row{display:flex;gap:8px}
+.cli{display:flex;align-items:center;gap:8px;background:#fff;border-radius:11px;padding:7px 9px;margin-top:6px;font-size:11px;font-weight:700;box-shadow:0 2px 8px #0000000f}
+.cli .av{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:10px}
+.cli .mini{margin-left:auto;display:flex;gap:2px}
+.cli .mini u{width:6px;height:6px;border-radius:50%;background:#e5e5e5}
+.cli .mini u.on{background:var(--gold)}
+.tent{position:absolute;background:#fff;border-radius:14px;box-shadow:0 30px 50px -20px #0006;padding:16px;text-align:center;color:#111}
+.paper{position:absolute;background:#fff;color:#111;font:600 11px/1.5 ui-monospace,monospace;padding:12px 14px;box-shadow:0 20px 40px -18px #0006}
+.lock{position:absolute;inset:0;background:linear-gradient(160deg,#3b2418,#1b0f0a 60%,#0b0b0d);color:#fff}
+.conf{position:absolute;width:8px;height:14px;border-radius:2px}
+.logo{display:inline-grid;place-items:center;width:110px;height:110px;border-radius:30px;background:#fff;box-shadow:0 20px 40px -14px #0007}
+.logo span{width:62px;height:62px;border-radius:50%;background:var(--red);box-shadow:inset 0 0 0 9px #0002;display:grid;place-items:center}
+.logo svg{width:32px;height:32px}
+.cam{position:absolute;inset:0;background:#222}
+.scanl{position:absolute;left:18%;right:18%;height:3px;background:var(--red);box-shadow:0 0 14px 3px #e11d48aa}
+.vf{position:absolute;left:18%;right:18%;aspect-ratio:1;border:3px solid #fff;border-radius:18px;box-shadow:0 0 0 999px #0007}
+.wipe{position:absolute;inset:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+// ---------- utilidades ----------
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const p=(t,a,b)=>cl((t-a)/(b-a));                         // progreso 0..1 entre a y b
+const eo=x=>1-Math.pow(1-x,3);                             // ease out
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;          // ease in-out
+const back=x=>{const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)}; // rebote
+const lerp=(a,b,x)=>a+(b-a)*x;
+const css=(el,o)=>{for(const k in o)el.style[k]=o[k]};
+
+const I={
+ cup:'<svg viewBox="0 0 24 24" fill="none" stroke="#3b2418" stroke-width="2.3" stroke-linecap="round"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v3M12 3v3"/></svg>',
+ gift:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M12 9v12M3 13h18M12 9C9 9 7 4 10 4s2 5 2 5 0-5 2-5 1 5-2 5"/></svg>',
+ qr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3M21 14v7h-4"/></svg>',
+ bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg>',
+ chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+ wallet:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/></svg>',
+ check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>',
+ user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>',
+ pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>',
+ star:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg>',
+ apple:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8s-1.8-.8-3-.8C6.9 7.3 5.4 8.2 4.6 9.7c-1.7 2.9-.4 7.2 1.2 9.6.8 1.2 1.7 2.4 2.9 2.4 1.2-.1 1.6-.8 3-.8s1.8.8 3 .7c1.3 0 2.1-1.2 2.8-2.3.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.4-.9-2.4-4zM14.2 5.5c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg>',
+ gw:'<svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3" fill="#fff"/><path d="M2 9h20v3H2z" fill="#4285f4"/><path d="M2 12h20v3H2z" fill="#34a853"/><path d="M2 15h20v1a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#fbbc04"/><path d="M2 8a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v1H2z" fill="#ea4335"/></svg>'
+};
+// QR determinista
+function QR(seed=7){let h='<svg viewBox="0 0 21 21" shape-rendering="crispEdges">';for(let y=0;y<21;y++)for(let x=0;x<21;x++){seed=(seed*9301+49297)%233280;const f=(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);const on=f?((x%14<7&&y%14<7)&&(Math.max(Math.abs((x%14)-3),Math.abs((y%14)-3))!==2)):seed/233280>.5;if(on)h+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}return h+'</svg>'}
+function passHTML(id,{name='Café La Esquina',client='Ana López',goal=10,qr=true}={}){
+ let st='';for(let i=0;i<goal;i++)st+=`<div class="st" data-i="${i}" style="color:#ffffff99">${i===goal-1?I.gift:''}</div>`;
+ return `<div class="pass" id="${id}"><div class="ph2"><b><i>${name[0]}</i>${name}</b><span><small>SELLOS</small><span class="cnt">0/${goal}</span></span></div>
+ <div class="stamps">${st}</div><div class="meta"><span>CLIENTE<b>${client}</b></span><span style="text-align:right">PREMIOS<b class="rw">0</b></span></div>
+ ${qr?`<div class="qr" style="width:92px;height:92px;margin:12px auto 0">${QR()}</div><p style="text-align:center;font-size:9px;opacity:.65;margin-top:7px">Premio: un café gratis</p>`:''}</div>`}
+// pinta n sellos (con pop en el último que entró)
+function stamps(root,n,popAt,t,goal=10){
+ root.querySelectorAll('.st').forEach((s,i)=>{
+  const on=i<Math.floor(n);s.classList.toggle('on',on);
+  s.innerHTML=on?I.cup:(i===goal-1?I.gift:'');
+  s.style.scale=on&&popAt[i]!=null?back(p(t,popAt[i],popAt[i]+.35))*1+0:1;
+ });
+ root.querySelector('.cnt').textContent=Math.floor(n)+'/'+goal;
+}
+const phone=(id,inner,cls='')=>`<div class="ph ${cls}" id="${id}"><div class="scr">${inner}</div></div>`;
+const dots=n=>{let h='<div class="dots">',s=3;for(let i=0;i<n;i++){s=(s*9301+49297)%233280;const x=s/233280*100;s=(s*9301+49297)%233280;const y=s/233280*100;h+=`<i style="left:${x}%;top:${y}%"></i>`}return h+'</div>'};
+const head=(lines)=>`<div class="head">${lines.map(l=>`<span class="l${l[1]?' a':''}">${l[0].split(' ').map(w=>`<span class="w">${w}</span>`).join(' ')}</span>`).join('')}</div>`;
+
+// ---------- escenas ----------
+// [inicio, fin, clase, html]
+const S=[
+ [0,5.2,'dark',`<div class="rings"></div>${dots(18)}
+  ${head([['Tu celular puede'],['ser tu tarjeta de']])}
+  <div id="h1big" style="position:absolute;left:0;right:0;top:164px;text-align:center;font:900 82px/1 Figtree;color:var(--red);letter-spacing:-2px">SELLOS</div>
+  <svg id="h1ring" viewBox="0 0 400 130" style="position:absolute;left:60px;top:150px;width:420px;height:136px;overflow:visible"><ellipse cx="200" cy="58" rx="196" ry="55" fill="none" stroke="#e11d48" stroke-width="5" stroke-dasharray="1300" stroke-linecap="round" transform="rotate(-3 200 58)"/></svg>
+  ${phone('p1',`<div class="bar">${I.wallet} Mi tarjeta</div><div class="view">${passHTML('ps1')}</div>`)}
+  <div class="tile r" id="t1a">${I.qr}</div><div class="tile w" id="t1b">${I.chart}</div><div class="tile w" id="t1c">${I.gift}</div><div class="tile r" id="t1d">${I.bell}</div>`],
+ [5.2,8.2,'red',`<div class="rings"></div>
+  <div id="s2ph" style="position:absolute;left:50%;top:50%;width:620px;height:1000px;border-radius:120px;background:linear-gradient(150deg,#2a2a30,#0b0b0d 50%,#2a2a30);box-shadow:0 60px 120px -30px #0009">
+   <div style="position:absolute;left:70px;top:70px;width:250px;height:250px;border-radius:70px;background:#16161a;box-shadow:inset 0 0 0 3px #333">
+    <div style="position:absolute;left:30px;top:30px;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#e11d48,#3b0712 70%);box-shadow:0 0 0 8px #000,0 0 0 11px #444"></div>
+    <div style="position:absolute;left:30px;top:140px;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#e11d48,#3b0712 70%);box-shadow:0 0 0 8px #000,0 0 0 11px #444"></div>
+    <div style="position:absolute;left:160px;top:60px;width:40px;height:40px;border-radius:50%;background:#fff6"></div></div></div>
+  <div id="s2t" style="position:absolute;left:0;right:0;bottom:170px;text-align:center"><div class="logo" style="width:84px;height:84px;border-radius:24px"><span style="width:48px;height:48px">${I.cup.replace('#3b2418','#fff')}</span></div>
+   <div style="font:900 50px/1 Figtree;color:#fff;margin-top:16px;letter-spacing:-1px">CLUB DE SELLOS</div></div>`],
+ [8.2,13.4,'light',`<div class="rings"></div>${dots(14)}
+  ${head([['Escanea el QR'],['y únete al club',1]])}
+  <div class="tent" id="tent" style="left:42px;top:470px;width:190px"><div style="font:900 15px Figtree;color:var(--card)">Café La Esquina</div><div style="font-size:10px;color:#666;margin:2px 0 8px">Escanea y gana un café</div><div class="qr" style="width:130px;height:130px;margin:auto;padding:0">${QR(11)}</div><div style="font:800 10px Figtree;color:var(--red);margin-top:8px">CLUB DE SELLOS</div></div>
+  ${phone('p3',`<div class="cam" id="cam3"><div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#fff 0 22%,#ddd 23% 30%,#555 60%,#222)"></div><div class="vf" style="top:130px"></div><div class="qr" style="position:absolute;left:30%;right:30%;top:160px;aspect-ratio:1;padding:0">${QR(11)}</div><div class="scanl" id="scan3" style="top:150px"></div><div style="position:absolute;bottom:70px;left:0;right:0;text-align:center;color:#fff;font:700 12px Figtree">Apunta al QR del mostrador</div></div>
+   <div id="form3" style="position:absolute;inset:0;background:#f2f2f4"><div class="bar">${I.user} Únete al club</div><div class="view">
+    <div style="font:900 18px Figtree;color:var(--card)">Café La Esquina</div><div style="font-size:10.5px;color:#666">Junta 10 sellos y llévate un café gratis</div>
+    <div class="fld">Nombre</div><div class="inp f" id="in3a"></div>
+    <div class="fld">Celular</div><div class="inp" id="in3b"></div>
+    <div class="fld">Cumpleaños</div><div class="inp" id="in3c"></div>
+    <div class="btn" id="b3" style="margin-top:16px">Crear mi tarjeta</div></div></div>`,'white')}
+  <div class="chip" id="c3" style="background:#16161a;color:#fff">${I.check} Sin descargar ninguna app</div>`],
+ [13.4,18.2,'red',`<div class="rings"></div>${dots(12)}
+  ${head([['Guárdala en'],['su billetera',1]])}
+  ${phone('p4',`<div class="lock" style="background:#0b0b0d"><div style="position:absolute;top:48px;left:16px;font:800 22px Figtree">Wallet</div>
+   <div style="position:absolute;left:12px;right:12px;top:90px">
+    <div style="height:110px;border-radius:14px;background:linear-gradient(135deg,#1e3a8a,#3b82f6);"></div>
+    <div style="height:110px;border-radius:14px;background:linear-gradient(135deg,#065f46,#10b981);margin-top:-70px"></div>
+    <div style="height:110px;border-radius:14px;background:linear-gradient(135deg,#78350f,#f59e0b);margin-top:-70px"></div>
+   </div><div id="slot4" style="position:absolute;left:12px;right:12px;top:150px">${passHTML('ps4',{qr:true})}</div></div>`)}
+  <div class="chip" id="c4a" style="background:#000;color:#fff">${I.apple} Apple Wallet</div>
+  <div class="chip" id="c4b" style="background:#fff;color:#111">${I.gw} Google Wallet</div>
+  <div class="tile w" id="t4" style="color:#16a34a">${I.check}</div>`],
+ [18.2,24.6,'light',`<div class="rings"></div>${dots(14)}
+  ${head([['Suma un sello'],['en cada visita',1]])}
+  ${phone('p5a',`<div class="lock" style="background:#0b0b0d"><div style="position:absolute;top:46px;left:14px;right:14px;display:flex;justify-content:space-between;font:800 13px Figtree;color:#fff"><span>● Caja</span><span style="color:#aaa">Café La Esquina</span></div>
+   <div class="cam" style="top:76px;height:220px;bottom:auto;background:radial-gradient(circle at 50% 50%,#3b2418,#111)"><div class="vf" style="top:30px;left:22%;right:22%;box-shadow:0 0 0 999px #0006"></div><div class="qr" style="position:absolute;left:30%;right:30%;top:46px;aspect-ratio:1;padding:3px">${QR()}</div><div class="scanl" id="scan5" style="left:22%;right:22%"></div></div>
+   <div style="position:absolute;left:12px;right:12px;top:310px;color:#fff"><div style="font:800 13px Figtree">Ana López</div><div id="cnt5" style="font-size:11px;color:#aaa">7 de 10 sellos</div>
+   <div class="btn" id="b5" style="margin-top:12px;height:44px;font-size:14px">+1 sello</div><div class="row" style="margin-top:8px"><div class="btn g" style="flex:1;color:#fff;box-shadow:inset 0 0 0 1.5px #444">Deshacer</div><div class="btn g" style="flex:1;color:#fff;box-shadow:inset 0 0 0 1.5px #444">Canjear</div></div></div></div>`)}
+  ${phone('p5b',`<div class="bar">${I.wallet} Mi tarjeta</div><div class="view">${passHTML('ps5')}</div>
+   <div class="toast" id="toast5" style="top:44px"><i>C</i><div><b>Café La Esquina</b><span id="tm5">¡Hola Ana! Sumaste un sello.</span></div><span class="t">ahora</span></div>`,'white')}
+  <div class="chip" id="c5" style="background:var(--red);color:#fff">${I.qr} Escaneas desde tu celular</div>`],
+ [24.6,29.4,'dark',`<div class="rings"></div>${dots(18)}
+  ${head([['Canjea el premio'],['y siempre vuelven',1]])}
+  <div id="conf6" style="position:absolute;inset:0"></div>
+  ${phone('p6',`<div class="bar">${I.wallet} Mi tarjeta</div><div class="view">${passHTML('ps6')}
+   <div id="done6" style="margin-top:12px;border-radius:14px;background:#16a34a;color:#fff;padding:12px;text-align:center;font:800 13px Figtree;display:flex;gap:6px;justify-content:center;align-items:center"><span style="width:18px;height:18px;display:inline-block">${I.check}</span>Premio canjeado</div></div>`)}
+  <div class="chip" id="c6" style="background:var(--gold);color:var(--card)"><span style="width:18px">${I.gift}</span> Un café gratis</div>`],
+ [29.4,35.4,'dark',`<div class="rings"></div>${dots(18)}
+  ${head([['Conoce a cada'],['cliente',1]])}
+  ${phone('p7',`<div class="bar">${I.chart} Panel del negocio</div><div class="view">
+   <div class="row"><div class="stat r" style="flex:1"><small>CLIENTES</small><b id="k7a">0</b></div><div class="stat" style="flex:1"><small>SELLOS HOY</small><b id="k7b">0</b></div><div class="stat" style="flex:1"><small>PREMIOS</small><b id="k7c">0</b></div></div>
+   <div class="stat" style="margin-top:8px"><small>VISITAS POR SEMANA</small><div id="bars7" style="display:flex;align-items:flex-end;gap:6px;height:74px;margin-top:6px"></div></div>
+   <div id="list7"></div></div>`,'white')}
+  <div class="tile r" id="t7a">${I.user}</div><div class="tile w" id="t7b">${I.chart}</div>`],
+ [35.4,39.8,'light',`<div class="rings"></div>${dots(14)}
+  ${head([['Mensajes que los'],['traen de vuelta',1]])}
+  ${phone('p8',`<div class="lock"><div style="position:absolute;top:54px;left:0;right:0;text-align:center"><div style="font:600 12px Figtree;opacity:.8">miércoles, 16 de diciembre</div><div style="font:800 64px/1.05 Figtree">9:41</div></div>
+   <div class="toast" id="n8a" style="top:190px"><i>C</i><div><b>¡Feliz cumpleaños, Ana! 🎂</b>Hoy tu sello vale doble en Café La Esquina.</div><span class="t">ahora</span></div>
+   <div class="toast" id="n8b" style="top:260px"><i>C</i><div><b>Te extrañamos ☕</b>Te faltan 2 sellos para tu café gratis.</div><span class="t">2 h</span></div>
+   <div class="toast" id="n8c" style="top:330px"><i>C</i><div><b>Estás a 1 cuadra 📍</b>Pasa y suma tu sello de hoy.</div><span class="t">ayer</span></div></div>`)}
+  <div class="tile r" id="t8a">${I.bell}</div><div class="tile w" id="t8b">${I.pin}</div>`],
+ [39.8,45,'end',`<div style="position:absolute;inset:0;background:radial-gradient(110% 70% at 50% 35%,#f43f5e,#e11d48 50%,#be123c)"></div>
+  <svg id="curve" viewBox="0 0 540 400" preserveAspectRatio="none" style="position:absolute;left:0;width:540px;height:400px"><path d="M0 70 Q270 -20 540 70 V400 H0z" fill="#fff"/></svg>
+  <div id="e1" style="position:absolute;left:0;right:0;top:200px;text-align:center"><div class="logo"><span>${I.cup.replace('#3b2418','#fff')}</span></div></div>
+  <div id="e2" style="position:absolute;left:0;right:0;top:350px;text-align:center;color:#fff;font:900 58px/1 Figtree;letter-spacing:-1.5px">CLUB DE SELLOS</div>
+  <div id="e3" style="position:absolute;left:0;right:0;top:420px;text-align:center;color:#ffe4e6;font:800 19px Figtree;letter-spacing:.5px">TU CLIENTE SIEMPRE VUELVE</div>
+  <div id="e4" style="position:absolute;left:0;right:0;top:700px;display:flex;gap:12px;justify-content:center">
+   <div class="chip" style="position:static;background:#000;color:#fff">${I.apple} Apple Wallet</div><div class="chip" style="position:static;background:#16161a;color:#fff">${I.gw} Google Wallet</div></div>
+  <div id="e5" style="position:absolute;left:0;right:0;top:780px;text-align:center;color:#16161a;font:800 18px/1.35 Figtree"><span style="color:var(--red)">Crea tu tarjeta de sellos</span><br>y empieza a sellar hoy mismo.</div>`]
+];
+$('#stage').innerHTML=S.map((s,i)=>`<section class="sc ${s[2]}" id="s${i}">${s[3]}</section>`).join('');
+// confeti
+{let h='',s=5;const cols=['#e11d48','#f2c46d','#fff','#16a34a','#3b82f6'];for(let i=0;i<46;i++){s=(s*9301+49297)%233280;h+=`<div class="conf" data-r="${s/233280}" style="background:${cols[i%5]}"></div>`}$('#conf6').innerHTML=h}
+// barras y lista del panel
+$('#bars7').innerHTML=[34,48,40,62,55,78,92].map(v=>`<div data-v="${v}" style="flex:1;border-radius:5px 5px 2px 2px;background:var(--red);opacity:.9"></div>`).join('');
+$('#list7').innerHTML=[['Ana López','#e11d48',9],['Luis Paredes','#3b2418',6],['María Quispe','#16a34a',3],['Jorge Ramos','#3b82f6',10]].map(c=>`<div class="cli"><span class="av" style="background:${c[1]}">${c[0][0]}</span>${c[0]}<span class="mini">${Array.from({length:10},(_,i)=>`<u class="${i<c[2]?'on':''}"></u>`).join('')}</span></div>`).join('');
+
+// ---------- animación ----------
+function words(sc,t,t0){sc.querySelectorAll('.head .w').forEach((w,i)=>{const k=eo(p(t,t0+i*.07,t0+i*.07+.45));css(w,{opacity:k,transform:`translateY(${(1-k)*26}px) scale(${lerp(.85,1,k)})`})})}
+function pop(el,t,t0,{x=0,y=0,r=0,float=0}={}){const k=p(t,t0,t0+.45),b=k?back(k):0;css(el,{opacity:cl(k*3),transform:`translate(${x}px,${y+Math.sin(t*2+r)*float}px) rotate(${r*(1-k)}deg) scale(${b})`})}
+function place(el,x,y,{rx=0,ry=0,rz=0,s=1,o=1}={}){css(el,{left:x+'px',top:y+'px',opacity:o,transform:`perspective(1400px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${s})`})}
+function typed(el,txt,t,t0,t1,focus){const n=Math.round(txt.length*p(t,t0,t1));el.innerHTML=txt.slice(0,n)+(focus&&t>=t0-.3&&t<t1+.4&&Math.floor(t*3)%2===0?'<span class="caret"></span>':'');el.classList.toggle('f',!!focus&&t>=t0-.3&&t<t1+.4)}
+
+const A=[
+ // 1. gancho
+ (t,sc)=>{words(sc,t,.1);
+  const k=back(p(t,.9,1.4));css($('#h1big'),{opacity:cl(p(t,.9,1.1)),transform:`scale(${k})`});
+  $('#h1ring ellipse').style.strokeDashoffset=1300*(1-eio(p(t,1.3,2.1)));
+  const e=eo(p(t,.3,1.6));place($('#p1'),145,lerp(900,330,e),{ry:lerp(-35,-14,e)+Math.sin(t*1.2)*4,rx:lerp(25,6,e),rz:lerp(-10,-4,e)});
+  const pa={};[2.2,2.6,3,3.4,3.8].forEach((a,i)=>pa[i]=a);stamps($('#ps1'),[2.2,2.6,3,3.4,3.8].filter(a=>t>=a).length,pa,t);
+  pop($('#t1a'),t,1.8,{x:46,y:430,r:-20,float:6});pop($('#t1b'),t,2,{x:430,y:370,r:20,float:5});pop($('#t1c'),t,2.2,{x:440,y:640,r:-15,float:7});pop($('#t1d'),t,2.4,{x:50,y:690,r:15,float:5});},
+ // 2. marca
+ (t,sc)=>{const e=eio(p(t,0,2.6));css($('#s2ph'),{transform:`translate(-50%,-50%) translate(${lerp(300,94,e)}px,${lerp(220,90,e)}px) rotate(${lerp(-24,-14,e)}deg) scale(${lerp(1.25,.82,e)})`});
+  const k=back(p(t,.6,1.1));css($('#s2t'),{opacity:cl(p(t,.6,.8)),transform:`scale(${k})`});},
+ // 3. escanear y registrarse
+ (t,sc)=>{words(sc,t,.1);
+  const e=eo(p(t,.2,1));css($('#tent'),{opacity:e,transform:`translateY(${(1-e)*60}px) rotate(-6deg)`});
+  const m=eio(p(t,.4,1.3));place($('#p3'),lerp(560,250,m),lerp(380,290,m),{ry:lerp(-40,-18,m)+Math.sin(t)*3,rz:lerp(8,3,m)});
+  $('#scan3').style.top=(150+Math.abs(Math.sin(t*3))*120)+'px';
+  const f=eo(p(t,1.9,2.3));css($('#form3'),{opacity:f,transform:`translateY(${(1-f)*30}px)`});
+  typed($('#in3a'),'Ana López',t,2.4,3,1);typed($('#in3b'),'987 654 321',t,3.1,3.6,1);typed($('#in3c'),'06 / 11',t,3.7,4,1);
+  const b=p(t,4.25,4.5);css($('#b3'),{transform:`scale(${1-Math.sin(b*Math.PI)*.08})`,background:t>4.4?'#16a34a':''});$('#b3').textContent=t>4.4?'✓ Tarjeta creada':'Crear mi tarjeta';
+  pop($('#c3'),t,4.4,{x:70,y:820});},
+ // 4. billetera
+ (t,sc)=>{words(sc,t,.1);
+  const e=eo(p(t,.2,1.1));place($('#p4'),145,lerp(920,310,e),{ry:Math.sin(t*1.1)*8,rx:lerp(20,4,e)});
+  const s=eo(p(t,1.2,2));css($('#slot4'),{transform:`translateY(${lerp(-420,0,s)}px) rotate(${lerp(-8,0,s)}deg)`,opacity:cl(s*3)});
+  stamps($('#ps4'),0,{},t);
+  pop($('#t4'),t,2.1,{x:360,y:300,float:5});pop($('#c4a'),t,2.4,{x:40,y:840,float:3,r:-6});pop($('#c4b'),t,2.6,{x:290,y:840,float:3,r:6});},
+ // 5. sellar
+ (t,sc)=>{words(sc,t,.1);
+  const e=eo(p(t,.1,1));place($('#p5a'),lerp(-300,22,e),300,{ry:lerp(30,14,e),rz:-3,s:.92});
+  const e2=eo(p(t,.4,1.3));place($('#p5b'),lerp(600,268,e2),330,{ry:lerp(-30,-14,e2),rz:3,s:.92});
+  $('#scan5').style.top=(36+Math.abs(Math.sin(t*3))*120)+'px';
+  const taps=[2,3.9],pa={7:2.05,8:3.95};const n=7+taps.filter(a=>t>=a+.05).length;
+  stamps($('#ps5'),n,pa,t);$('#cnt5').textContent=n+' de 10 sellos';
+  css($('#b5'),{transform:`scale(${taps.reduce((s,a)=>s-Math.sin(p(t,a-.15,a+.1)*Math.PI)*.1,1)})`});
+  const tt=t<3.9?2.1:4;const tk=eo(p(t,tt,tt+.35))*(1-p(t,tt+1.5,tt+1.8));css($('#toast5'),{transform:`translateY(${lerp(-90,0,tk)}px)`,opacity:cl(tk*2)});
+  $('#tm5').textContent=n>=9?'¡Sumaste un sello! Te falta 1 para tu café gratis.':'¡Hola Ana! Sumaste un sello. Te faltan 2.';
+  pop($('#c5'),t,1.2,{x:120,y:845,float:3});},
+ // 6. canjear
+ (t,sc)=>{words(sc,t,.1);
+  const e=eo(p(t,.1,1));place($('#p6'),145,lerp(900,300,e),{ry:Math.sin(t*1.2)*10,rx:lerp(20,4,e)});
+  const full=t>=1.2,red=t>=2.6;stamps($('#ps6'),red?0:(full?10:9),{9:1.2},t);
+  $('#ps6').querySelector('.rw').textContent=red?'1':'0';
+  const g=$('#ps6').querySelectorAll('.st')[9];if(full&&!red)css(g,{boxShadow:`0 0 ${10+Math.sin(t*10)*6}px 4px #f2c46dcc`});else g.style.boxShadow='';
+  const d=back(p(t,2.6,3));css($('#done6'),{transform:`scale(${d})`,opacity:cl(p(t,2.6,2.7))});
+  $$('#conf6 .conf').forEach((c,i)=>{const r=+c.dataset.r,k=p(t,1.3+r*.4,4.5+r);const ang=r*Math.PI*2,sp=180+r*260;
+   css(c,{left:(270+Math.cos(ang)*sp*eo(k))+'px',top:(520+Math.sin(ang)*sp*eo(k)*.7+k*k*420)+'px',opacity:k>0&&k<1?1:0,transform:`rotate(${k*720*(r-.5)}deg)`})});
+  pop($('#c6'),t,2.8,{x:330,y:790,float:4,r:8});},
+ // 7. panel
+ (t,sc)=>{words(sc,t,.1);
+  const e=eo(p(t,.1,1));place($('#p7'),145,lerp(900,300,e),{ry:lerp(-25,-10,e)+Math.sin(t)*4,rx:lerp(20,4,e)});
+  const c=eo(p(t,1,2.6));$('#k7a').textContent=Math.round(248*c);$('#k7b').textContent=Math.round(37*c);$('#k7c').textContent=Math.round(12*c);
+  $$('#bars7 div').forEach((b,i)=>b.style.height=(+b.dataset.v*eo(p(t,1.1+i*.12,1.7+i*.12)))+'%');
+  $$('#list7 .cli').forEach((r,i)=>{const k=eo(p(t,2.2+i*.25,2.7+i*.25));css(r,{opacity:k,transform:`translateX(${(1-k)*80}px)`})});
+  pop($('#t7a'),t,1.6,{x:52,y:420,r:-18,float:6});pop($('#t7b'),t,1.9,{x:432,y:700,r:18,float:5});},
+ // 8. mensajes
+ (t,sc)=>{words(sc,t,.1);
+  const e=eo(p(t,.1,1));place($('#p8'),145,lerp(900,310,e),{ry:Math.sin(t*1.1)*8,rx:lerp(20,4,e)});
+  ['#n8a','#n8b','#n8c'].forEach((id,i)=>{const k=eo(p(t,1.1+i*.7,1.5+i*.7));css($(id),{opacity:k,transform:`translateY(${(1-k)*-40}px) scale(${lerp(.9,1,k)})`})});
+  pop($('#t8a'),t,1.2,{x:420,y:340,r:20,float:6});pop($('#t8b'),t,1.5,{x:56,y:640,r:-20,float:5});},
+ // 9. cierre
+ (t,sc)=>{const c=eo(p(t,0,.8));$('#curve').style.top=lerp(960,560,c)+'px';
+  const l=back(p(t,.3,.8));css($('#e1'),{transform:`scale(${l})`,opacity:cl(p(t,.3,.4))});
+  [['#e2',.6],['#e3',.85],['#e4',1.2],['#e5',1.5]].forEach(([id,a])=>{const k=eo(p(t,a,a+.5));css($(id),{opacity:k,transform:`translateY(${(1-k)*24}px)`})});}
+];
+
+const DUR=45;
+function render(T){
+ S.forEach((s,i)=>{const sc=$('#s'+i);const on=T>=s[0]&&T<s[1]+.55;sc.style.visibility=on?'visible':'hidden';
+  if(!on)return;const lt=T-s[0];
+  // entrada con círculo que se abre
+  const k=i?eio(p(lt,0,.5)):1;sc.style.clipPath=k<1?`circle(${k*120}% at 50% 55%)`:'none';
+  A[i](lt,sc);});
+}
+window.render=render;window.DUR=DUR;
+// vista previa en el navegador: reproduce en bucle (salvo ?still)
+if(!location.search.includes('still')){const t0=performance.now();(function loop(){render(((performance.now()-t0)/1000)%DUR);requestAnimationFrame(loop)})()}
+</script>
+</body>
+</html>
