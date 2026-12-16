@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>JibanDocs · video promo</title>
+<meta name="viewport" content="width=540">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Video vertical 9:16 de JibanDocs (540x960 CSS px, se graba a 1080x1920).
+   render(t) dibuja el cuadro del segundo t; el audio se arma aparte con audio.py y los mismos tiempos. */
+:root{--y:#ffd400;--y2:#ffe45c;--dk:#1c1d21;--dk2:#26272d;--gr:#77787c;--lt:#f1f1f3;--ok:#22c55e;--wa:#3cc46c}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:540px;height:960px;overflow:hidden;background:#000;font-family:Poppins,system-ui,sans-serif}
+#stage{position:relative;width:540px;height:960px;overflow:hidden}
+.sc{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.sc.dark{background:repeating-linear-gradient(115deg,#1c1d21 0 34px,#202126 34px 68px)}
+.sc.dark:after{content:"";position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 58%,#ffd4001c,transparent 70%);pointer-events:none}
+.sc.light{background:radial-gradient(110% 80% at 50% 55%,#fff 0%,var(--lt) 60%,#e4e4e8 100%)}
+.sc.yel{background:radial-gradient(110% 80% at 50% 50%,#ffe45c 0%,var(--y) 55%,#f2b900 100%)}
+.rings{position:absolute;left:50%;top:58%;width:900px;height:900px;translate:-50% -50%;border-radius:50%;
+ background:repeating-radial-gradient(circle,transparent 0 88px,currentColor 89px 90px);opacity:.07;pointer-events:none}
+.dark{color:#fff}.light{color:#1c1d21}.yel{color:#1c1d21}
+.dots{position:absolute;inset:0;pointer-events:none}
+.dots i{position:absolute;width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.18}
+.light .dots i{background:var(--y);opacity:.6}
+.head{position:absolute;left:0;right:0;top:76px;text-align:center;font-weight:900;text-transform:uppercase;line-height:1.05;letter-spacing:-.5px;z-index:3}
+.head .l{display:block;font-size:38px}
+.dark .head .l{color:#fff}.light .head .l,.yel .head .l{color:#1c1d21}
+.head .a{color:var(--y)}.light .head .a{color:#1c1d21}
+.head .a .w{background:var(--y);padding:0 10px;margin-top:4px}
+.yel .head .a .w{background:#1c1d21;color:var(--y)}
+.head .w{display:inline-block}
+.mark{position:absolute;right:22px;top:24px;width:86px;opacity:.9;z-index:4}
+/* teléfono */
+.ph{position:absolute;width:250px;height:510px;border-radius:44px;padding:9px;
+ background:linear-gradient(145deg,#3a3a42,#111 40%,#2a2a30);box-shadow:0 0 0 1.5px #55555f inset,0 40px 70px -25px #000a,0 0 0 1px #0006}
+.ph.white{background:linear-gradient(145deg,#fafafa,#d8d8dc 50%,#f0f0f2);box-shadow:0 0 0 1.5px #fff inset,0 40px 70px -25px #0005}
+.scr{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:#f4f4f6;color:#111}
+.scr:before{content:"";position:absolute;z-index:9;top:9px;left:50%;translate:-50%;width:78px;height:22px;background:#000;border-radius:14px}
+.bar{height:76px;padding:40px 16px 0;background:var(--dk);color:#fff;font-weight:700;font-size:13.5px;display:flex;gap:7px;align-items:center}
+.bar svg{width:16px;height:16px;color:var(--y)}
+.bar .st{margin-left:auto;width:18px;height:18px;color:var(--y)}
+.view{position:absolute;inset:76px 0 0;padding:12px}
+.fld{font-size:9px;font-weight:600;color:#777;margin:8px 0 3px}
+.inp{height:31px;border-radius:9px;border:1.5px solid #e1e1e5;background:#fff;padding:0 10px;font-size:11.5px;display:flex;align-items:center;font-weight:600;justify-content:space-between}
+.inp.f{border-color:var(--y);box-shadow:0 0 0 3px #ffd40033}
+.inp .ok{width:16px;height:16px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center}
+.inp .ok svg{width:10px;height:10px}
+.caret{display:inline-block;width:1.5px;height:14px;background:#111;margin-left:1px}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;height:38px;border-radius:999px;background:var(--y);color:#1c1d21;font-weight:800;font-size:12.5px;letter-spacing:.3px}
+.line{display:flex;justify-content:space-between;font-size:10.5px;font-weight:600;padding:6px 0;border-bottom:1px dashed #ddd}
+.line span:first-child{color:#444}
+.tot{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:13px;margin:8px 0 10px}
+.tot b{font-size:18px}
+.tile{position:absolute;width:58px;height:58px;border-radius:16px;display:grid;place-items:center;box-shadow:0 14px 28px -10px #0008;z-index:2}
+.tile svg{width:28px;height:28px}
+.tile.y{background:var(--y);color:#1c1d21}.tile.w{background:#fff;color:#1c1d21}.tile.d{background:var(--dk);color:var(--y)}
+.chip{position:absolute;display:flex;gap:8px;align-items:center;padding:11px 20px;border-radius:999px;font-weight:800;font-size:15px;box-shadow:0 14px 28px -10px #0007;white-space:nowrap;z-index:3}
+.chip svg{width:18px;height:18px}
+.doc{background:#fff;border-radius:12px;padding:11px;box-shadow:0 2px 10px #0000001a;font-size:9.5px;position:relative}
+.doc h4{font-size:12px;font-weight:800;display:flex;justify-content:space-between}
+.doc .mut{color:#888;font-weight:600}
+.stamp{position:absolute;left:50%;top:46%;padding:6px 14px;border:4px solid #16a34a;color:#16a34a;font:900 22px Poppins;border-radius:10px;letter-spacing:1px;background:#ffffffd0;white-space:nowrap}
+.di{display:flex;align-items:center;gap:9px;background:#fff;border-radius:12px;padding:9px 10px;margin-top:7px;font-size:11.5px;font-weight:700;box-shadow:0 2px 8px #00000012;border:1.5px solid #fff3b0}
+.di i{width:26px;height:26px;border-radius:8px;background:var(--y);display:grid;place-items:center;font-style:normal}
+.di i svg{width:15px;height:15px}
+.di small{display:block;font-size:8.5px;color:#888;font-weight:600}
+.di .ok{margin-left:auto;width:18px;height:18px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center}
+.di .ok svg{width:11px;height:11px}
+.stat{background:#fff;border-radius:12px;padding:9px;box-shadow:0 2px 8px #0000000f}
+.stat small{display:block;font-size:8px;color:#777;font-weight:700}
+.stat b{font-size:16px;font-weight:800}
+.stat.y{background:var(--y)}.stat.y small{color:#6b5a00}
+.row{display:flex;gap:7px}
+.paper{position:absolute;width:96px;height:124px;background:#fff;border:1.5px solid #333;padding:9px 8px;box-shadow:0 10px 20px -10px #0006}
+.paper b{display:block;font:800 9px Poppins;margin-bottom:6px}
+.paper i{display:block;height:2px;background:#555;margin:5px 0;opacity:.7}
+.bub{background:#fff;border-radius:12px 12px 12px 3px;padding:8px;font-size:10.5px;box-shadow:0 1px 2px #0002;max-width:88%}
+.bub.me{background:#d9fdd3;border-radius:12px 12px 3px 12px;margin-left:auto}
+.pdf{display:flex;gap:8px;align-items:center;background:#f4f4f4;border-radius:8px;padding:7px;font-weight:700;font-size:10px}
+.pdf i{width:28px;height:34px;border-radius:4px;background:#e5484d;color:#fff;display:grid;place-items:center;font:800 8px Poppins;font-style:normal}
+.conf{position:absolute;width:8px;height:14px;border-radius:2px}
+.cam{position:absolute;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#ffd400,#4a3b00 70%);box-shadow:0 0 0 8px #000,0 0 0 11px #444}
+.scanl{position:absolute;left:0;right:0;height:3px;background:var(--y);box-shadow:0 0 14px 3px #ffd400aa}
+#masc{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const lerp=(a,b,x)=>a+(b-a)*x;
+const css=(el,o)=>{for(const k in o)el.style[k]=o[k]};
+const sv=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const I={
+ doc:sv('<path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5M9 12h8M9 16h8M9 8h3"/>'),
+ chart:sv('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),
+ shield:sv('<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>'),
+ send:sv('<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>'),
+ check:sv('<path d="M5 12l5 5 9-10"/>').replace('stroke-width="2.2"','stroke-width="3.2"'),
+ mail:sv('<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 6l10 7 10-7"/>'),
+ bolt:sv('<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'),
+ clock:sv('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+ star:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg>',
+ wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg>',
+ folder:sv('<path d="M3 6h6l2 2h10v11H3z"/>'),
+ recibo:sv('<path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/>'),
+ truck:sv('<path d="M2 6h11v10H2zM13 10h5l3 3v3h-8"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>')
+};
+const LOGO='assets/logo-jiban.png';
+const phone=(id,inner,cls='')=>`<div class="ph ${cls}" id="${id}"><div class="scr">${inner}</div></div>`;
+const bar=(icon,txt)=>`<div class="bar">${icon}<span>${txt}</span><span class="st">${I.star}</span></div>`;
+const dots=n=>{let h='<div class="dots">',s=3;for(let i=0;i<n;i++){s=(s*9301+49297)%233280;const x=s/233280*100;s=(s*9301+49297)%233280;const y=s/233280*100;h+=`<i style="left:${x}%;top:${y}%"></i>`}return h+'</div>'};
+const head=lines=>`<div class="head">${lines.map(l=>`<span class="l${l[1]?' a':''}">${l[1]?`<span class="w">${l[0]}</span>`:l[0].split(' ').map(w=>`<span class="w">${w}</span>`).join(' ')}</span>`).join('')}</div>`;
+const mark=`<img class="mark" src="${LOGO}" alt="">`;
+const paper=(id,x,y,r)=>`<div class="paper" id="${id}" style="left:${x}px;top:${y}px;rotate:${r}deg"><b>FACTURA</b><i></i><i style="width:70%"></i><i></i><i style="width:80%"></i><i></i><i style="width:60%"></i><i></i></div>`;
+
+// ---------- escenas: [inicio, fin, clase, html] (los tiempos coinciden con audio.py) ----------
+const S=[
+ [0,5.6,'dark',`<div class="rings"></div>${dots(16)}${mark}
+  ${head([['Tu celular puede'],['ser tu sistema de']])}
+  <div id="h1big" style="position:absolute;left:0;right:0;top:160px;text-align:center;font:900 54px/1 Poppins;color:var(--y);letter-spacing:-1.5px;z-index:3">FACTURACIÓN</div>
+  <svg id="h1ring" viewBox="0 0 440 120" style="position:absolute;left:22px;top:134px;width:496px;height:126px;overflow:visible;z-index:3"><ellipse cx="220" cy="58" rx="214" ry="50" fill="none" stroke="#ffd400" stroke-width="5" stroke-dasharray="1400" stroke-linecap="round" transform="rotate(-3 220 58)"/></svg>
+  ${paper('pp1',110,420,-14)}${paper('pp2',250,450,10)}${paper('pp3',180,520,-4)}
+  ${phone('p1',`${bar(I.doc,'Nueva factura')}<div class="view">
+   <div class="fld">Cliente</div><div class="inp"></div><div class="fld">RUC / Cédula</div><div class="inp"></div><div class="fld">Total</div><div class="inp" id="tot1">$ 0,00</div>
+   <div class="btn" style="margin-top:18px">EMITIR</div></div>`,'white')}
+  <div class="tile y" id="t1a">${I.doc}</div><div class="tile w" id="t1b">${I.chart}</div><div class="tile w" id="t1c">${I.send}</div><div class="tile y" id="t1d">${I.shield}</div>`],
+ [5.6,7.8,'yel',`<div class="rings"></div>
+  <div id="s2ph" style="position:absolute;left:50%;top:50%;width:620px;height:1000px;border-radius:120px;background:linear-gradient(150deg,#2a2a30,#0b0b0d 50%,#2a2a30);box-shadow:0 60px 120px -30px #0009">
+   <div style="position:absolute;left:70px;top:70px;width:250px;height:250px;border-radius:70px;background:#16161a;box-shadow:inset 0 0 0 3px #333">
+    <div class="cam" style="left:30px;top:30px"></div><div class="cam" style="left:30px;top:140px"></div>
+    <div style="position:absolute;left:160px;top:60px;width:40px;height:40px;border-radius:50%;background:#fff6"></div></div>
+   <img src="${LOGO}" style="position:absolute;left:150px;top:470px;width:320px;opacity:.9" alt=""></div>
+  <div id="s2t" style="position:absolute;left:0;right:0;top:110px;text-align:center">
+   <div style="display:inline-grid;place-items:center;width:84px;height:84px;border-radius:24px;background:#1c1d21;color:var(--y);box-shadow:0 20px 40px -14px #0007"><span style="width:46px;height:46px">${I.star}</span></div>
+   <div style="font:900 56px/1 Poppins;color:#1c1d21;margin-top:14px;letter-spacing:-1.5px">JibanDocs</div>
+   <div style="font:700 16px Poppins;color:#1c1d21;opacity:.75">Facturación electrónica</div></div>`],
+ [7.8,12.2,'light',`<div class="rings"></div>${dots(14)}${mark}
+  ${head([['Emite tu factura'],['en segundos',1]])}
+  ${phone('p3',`${bar(I.doc,'Nueva factura')}<div class="view">
+   <div class="fld">Cliente</div><div class="inp" id="i3a"></div>
+   <div class="fld">RUC</div><div class="inp" id="i3b"></div>
+   <div id="l3" style="margin-top:6px"><div class="line"><span>2 × Servicio técnico</span><span>$ 80,00</span></div><div class="line"><span>1 × Repuesto</span><span>$ 32,00</span></div><div class="line"><span>IVA 15 %</span><span>$ 13,40</span></div></div>
+   <div class="tot"><span>Total</span><b id="tot3">$ 0,00</b></div>
+   <div class="btn" id="b3">EMITIR</div><div id="ok3" style="text-align:center;font:700 11px Poppins;color:var(--ok);margin-top:8px">✓ Enviada al SRI en 1,2 s</div></div>`,'white')}
+  <div class="chip" id="c3" style="background:#1c1d21;color:var(--y)">${I.bolt} Desde cualquier lugar</div>
+  <div class="tile y" id="t3">${I.bolt}</div>`],
+ [12.2,16.4,'yel',`<div class="rings"></div>${dots(10)}
+  ${head([['Autorizada'],['por el SRI',1]])}
+  ${phone('p4',`${bar(I.doc,'Factura 001-001-000123')}<div class="view">
+   <div class="doc"><h4><span>Comercial Andes</span><span>$ 125,40</span></h4><div class="mut">RUC 1792345678001</div>
+    <div style="margin-top:8px" class="line"><span>Clave de acceso</span><span class="mut">1612…8001</span></div>
+    <div class="line"><span>Ambiente</span><span>Producción</span></div><div class="line"><span>Emisión</span><span>16/12/2026</span></div>
+    <div class="line" style="border:0"><span>Estado</span><b id="est4" style="color:#b45309">Enviando…</b></div></div>
+   <div class="stamp" id="stamp4">AUTORIZADA</div>
+   <div class="btn" style="margin-top:14px;background:#1c1d21;color:var(--y)">Descargar RIDE (PDF)</div></div>`)}
+  <div class="chip" id="c4a" style="background:#1c1d21;color:#fff">${I.bolt} Rápido</div>
+  <div class="chip" id="c4b" style="background:#fff;color:#1c1d21">${I.shield} Seguro</div>
+  <div class="tile d" id="t4">${I.shield}</div>`],
+ [16.4,20.2,'light',`<div class="rings"></div>${dots(14)}${mark}
+  ${head([['Envíala'],['al instante',1]])}
+  ${phone('p5a',`${bar(I.send,'Enviar factura')}<div class="view">
+   <div class="doc"><h4><span>Factura 000123</span><span>$ 125,40</span></h4><div class="mut">Comercial Andes</div></div>
+   <div class="fld" style="margin-top:12px">Enviar por</div>
+   <div class="row"><div class="btn" id="b5a" style="flex:1;background:#fff;box-shadow:inset 0 0 0 1.5px #ddd">${I.mail.replace('<svg','<svg width="15" height="15"')} Correo</div><div class="btn" id="b5b" style="flex:1;background:var(--wa);color:#fff">${I.wa.replace('<svg','<svg width="15" height="15"')} WhatsApp</div></div>
+   <div id="sent5" style="text-align:center;font:700 11px Poppins;color:var(--ok);margin-top:12px">✓ Enviada a Comercial Andes</div></div>`,'white')}
+  ${phone('p5b',`<div class="bar" style="background:#075e54">${I.wa}<span>Jiban · Facturas</span></div><div class="view" style="background:#efe7de">
+   <div class="bub" id="m5a"><b style="font-size:10px">Comercial Andes</b><br>¿Me envía la factura, por favor?</div>
+   <div class="bub me" id="m5b" style="margin-top:8px"><div class="pdf"><i>PDF</i><div>Factura-000123.pdf<br><span style="font-weight:500;color:#777">1 página · 84 KB</span></div></div><div style="margin-top:4px">Aquí tiene su factura electrónica ✓✓</div></div>
+   <div class="bub" id="m5c" style="margin-top:8px">¡Recibida, gracias! 🙌</div></div>`)}`],
+ [20.2,25,'dark',`<div class="rings"></div>${dots(16)}${mark}
+  ${head([['Todos tus documentos'],['en una sola pantalla',1]])}
+  ${phone('p6',`${bar(I.folder,'Mis documentos')}<div class="view" id="list6">
+   ${[[I.doc,'Facturas','128 emitidas'],[I.recibo,'Notas de crédito','6 emitidas'],[I.recibo,'Retenciones','14 emitidas'],[I.truck,'Guías de remisión','9 emitidas'],[I.doc,'Liquidaciones de compra','3 emitidas']].map(d=>`<div class="di"><i>${d[0]}</i><span>${d[1]}<small>${d[2]}</small></span><span class="ok">${I.check}</span></div>`).join('')}</div>`,'white')}
+  <div class="tile y" id="t6a">${I.folder}</div><div class="tile w" id="t6b">${I.doc}</div>`],
+ [25,29,'dark',`<div class="rings"></div>${dots(16)}${mark}
+  ${head([['Controla cuánto'],['facturas',1]])}
+  ${phone('p7',`${bar(I.chart,'Mi negocio')}<div class="view">
+   <div class="row"><div class="stat y" style="flex:1.2"><small>VENTAS HOY</small><b id="k7a">$ 0</b></div><div class="stat" style="flex:1"><small>FACTURAS</small><b id="k7b">0</b></div></div>
+   <div class="stat" style="margin-top:7px"><small>FACTURADO ESTE MES</small><b id="k7c" style="font-size:22px">$ 0</b></div>
+   <div class="stat" style="margin-top:7px"><small>VENTAS POR DÍA</small><div id="bars7" style="display:flex;align-items:flex-end;gap:6px;height:92px;margin-top:8px"></div></div></div>`,'white')}
+  <div class="tile y" id="t7a">$</div><div class="tile w" id="t7b">${I.chart}</div>`],
+ [29,32.2,'light',`<div class="rings"></div>${dots(14)}${mark}
+  ${head([['Menos'],['papeleo',1]])}
+  <div id="pile8">${paper('q1',150,380,-12)}${paper('q2',290,400,14)}${paper('q3',210,430,4)}${paper('q4',120,470,8)}${paper('q5',300,480,-9)}</div>
+  <div id="clock8" style="position:absolute;left:170px;top:400px;width:200px;height:200px;border-radius:50%;background:#fff;box-shadow:0 0 0 9px var(--y),0 30px 50px -20px #0006">
+   ${Array.from({length:12},(_,i)=>`<i style="position:absolute;left:98px;top:8px;width:4px;height:14px;background:#1c1d21;border-radius:2px;transform-origin:2px 92px;rotate:${i*30}deg"></i>`).join('')}
+   <i id="hh8" style="position:absolute;left:97px;top:52px;width:6px;height:50px;background:#1c1d21;border-radius:3px;transform-origin:3px 48px"></i>
+   <i id="mh8" style="position:absolute;left:98px;top:26px;width:4px;height:76px;background:#1c1d21;border-radius:2px;transform-origin:2px 74px"></i>
+   <i style="position:absolute;left:92px;top:92px;width:16px;height:16px;border-radius:50%;background:var(--y);box-shadow:0 0 0 3px #1c1d21"></i></div>
+  <div id="more8" style="position:absolute;left:0;right:0;top:680px;text-align:center;font:900 44px Poppins;color:#1c1d21;letter-spacing:-1px">MÁS <span style="background:var(--y);padding:0 10px">TIEMPO</span></div>`],
+ [32.2,44,'end',`<img id="masc" alt="">
+  <div id="mtop" style="position:absolute;left:0;right:0;top:0;height:330px;background:linear-gradient(#000000aa,transparent)"></div>
+  <div id="m9h" style="position:absolute;left:0;right:0;top:70px;text-align:center;font:900 38px Poppins;color:#fff;text-shadow:0 3px 12px #0008">IDEAL PARA</div>
+  <div class="chip" id="m9a" style="background:var(--y);color:#1c1d21">NEGOCIOS</div>
+  <div class="chip" id="m9b" style="background:#fff;color:#1c1d21">PROFESIONALES</div>
+  <div class="chip" id="m9c" style="background:#1c1d21;color:var(--y)">EMPRENDEDORES</div>
+  <div id="endc" class="sc dark" style="visibility:hidden;z-index:6">${dots(16)}
+   <img id="e1" src="${LOGO}" style="position:absolute;left:58px;top:250px;width:424px" alt="">
+   <div id="e2" style="position:absolute;left:0;right:0;top:440px;text-align:center;font:800 54px/1 Poppins;color:var(--y);letter-spacing:-1px">JibanDocs</div>
+   <div id="e3" style="position:absolute;left:0;right:0;top:505px;text-align:center;color:#fff;font:600 20px Poppins">Facturación electrónica</div>
+   <div id="e4" style="position:absolute;left:0;right:0;top:600px;text-align:center;font:900 40px Poppins;color:#fff">¡EMPIEZA <span style="background:var(--y);color:#1c1d21;padding:0 10px">HOY!</span></div>
+   <div id="e5" style="position:absolute;left:0;right:0;top:700px;display:flex;justify-content:center"><div class="chip" style="position:static;background:var(--wa);color:#fff;font-size:22px;padding:16px 30px"><span style="width:26px;height:26px;display:inline-block">${I.wa}</span> WhatsApp 0959 281 311</div></div>
+  </div>`]
+];
+$('#stage').innerHTML=S.map((s,i)=>`<section class="sc ${s[2]}" id="s${i}">${s[3]}</section>`).join('');
+$('#bars7').innerHTML=[40,55,48,70,62,85,100].map(v=>`<div data-v="${v}" style="flex:1;border-radius:5px 5px 2px 2px;background:linear-gradient(#ffd400,#f2b900)"></div>`).join('');
+// fotogramas de la mascota (assets/mascota/m_001.jpg …)
+const MF=153;const mimg=[];for(let i=1;i<=MF;i++){const im=new Image();im.src=`assets/mascota/m_${String(i).padStart(3,'0')}.jpg`;mimg.push(im)}
+const money=v=>'$ '+Math.round(v).toLocaleString('es-EC');
+
+function words(sc,t,t0){sc.querySelectorAll('.head .w').forEach((w,i)=>{const k=eo(p(t,t0+i*.07,t0+i*.07+.45));css(w,{opacity:k,transform:`translateY(${(1-k)*26}px) scale(${lerp(.85,1,k)})`})})}
+function pop(el,t,t0,{x=0,y=0,r=0,float=0}={}){const k=p(t,t0,t0+.45),b=k?back(k):0;css(el,{left:'0',top:'0',opacity:cl(k*3),transform:`translate(${x}px,${y+Math.sin(t*2+r)*float}px) rotate(${r*(1-k)}deg) scale(${b})`})}
+function place(el,x,y,{rx=0,ry=0,rz=0,s=1,o=1}={}){css(el,{left:x+'px',top:y+'px',opacity:o,transform:`perspective(1400px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${s})`})}
+const okI=`<span class="ok">${I.check}</span>`;
+function typed(el,txt,t,t0,t1){const n=Math.round(txt.length*p(t,t0,t1));const act=t>=t0-.25&&t<t1+.3;el.innerHTML=`<span>${txt.slice(0,n)}${act&&Math.floor(t*3)%2===0?'<span class="caret"></span>':''}</span>${t>t1+.3?okI:''}`;el.classList.toggle('f',act)}
+
+const A=[
+ (t,sc)=>{words(sc,t,.1);
+  css($('#h1big'),{opacity:cl(p(t,.9,1.1)),transform:`scale(${back(p(t,.9,1.4))})`});
+  $('#h1ring ellipse').style.strokeDashoffset=1400*(1-eio(p(t,1.3,2.1)));
+  // las facturas de papel salen volando y entra el teléfono
+  ['#pp1','#pp2','#pp3'].forEach((id,i)=>{const k=eio(p(t,1.2+i*.12,2.1+i*.12));css($(id),{opacity:1-p(t,1.8+i*.12,2.2+i*.12),transform:`translate(${(i-1)*320*k}px,${-k*260+(1-k)*Math.sin(t*3+i)*6}px) rotate(${k*(i-1)*80}deg)`})});
+  const e=eo(p(t,1.4,2.6));place($('#p1'),145,lerp(960,330,e),{ry:lerp(-35,-14,e)+Math.sin(t*1.2)*4,rx:lerp(25,6,e),rz:lerp(-10,-4,e)});
+  $('#tot1').textContent='$ '+(125.4*eo(p(t,3,4.4))).toFixed(2).replace('.',',');
+  pop($('#t1a'),t,2.6,{x:46,y:430,r:-20,float:6});pop($('#t1b'),t,2.8,{x:430,y:370,r:20,float:5});pop($('#t1c'),t,3,{x:440,y:660,r:-15,float:7});pop($('#t1d'),t,3.2,{x:50,y:700,r:15,float:5});},
+ (t,sc)=>{const e=eio(p(t,0,2.2));css($('#s2ph'),{transform:`translate(-50%,-50%) translate(${lerp(260,60,e)}px,${lerp(560,330,e)}px) rotate(${lerp(-24,-14,e)}deg) scale(${lerp(1.25,.82,e)})`});
+  css($('#s2t'),{opacity:cl(p(t,.4,.6)),transform:`scale(${back(p(t,.4,.9))})`});},
+ (t,sc)=>{words(sc,t,.1);
+  const m=eo(p(t,.1,.9));place($('#p3'),lerp(560,145,m),300,{ry:lerp(-40,-12,m)+Math.sin(t)*3,rz:lerp(8,2,m)});
+  typed($('#i3a'),'Comercial Andes',t,.8,1.5);typed($('#i3b'),'1792345678001',t,1.6,2.2);
+  $$('#l3 .line').forEach((l,i)=>{const k=eo(p(t,2.2+i*.15,2.5+i*.15));css(l,{opacity:k,transform:`translateX(${(1-k)*30}px)`})});
+  $('#tot3').textContent='$ '+(125.4*eo(p(t,2.4,2.9))).toFixed(2).replace('.',',');
+  const b=p(t,3,3.25);css($('#b3'),{transform:`scale(${1-Math.sin(b*Math.PI)*.08})`,background:t>3.15?'var(--ok)':'',color:t>3.15?'#fff':''});$('#b3').textContent=t>3.15?'✓ EMITIDA':'EMITIR';
+  css($('#ok3'),{opacity:p(t,3.2,3.4)});
+  pop($('#t3'),t,1,{x:418,y:360,r:20,float:6});pop($('#c3'),t,3.3,{x:120,y:842,float:3});},
+ (t,sc)=>{words(sc,t,.1);
+  const e=eo(p(t,.1,1));place($('#p4'),145,lerp(960,300,e),{ry:Math.sin(t*1.1)*8,rx:lerp(20,4,e)});
+  const s=p(t,1.5,1.75);css($('#stamp4'),{opacity:cl(s*4),transform:`translate(-50%,-50%) rotate(-12deg) scale(${lerp(2.6,1,eo(s))})`});
+  $('#est4').textContent=t>1.7?'AUTORIZADA':'Enviando…';$('#est4').style.color=t>1.7?'#16a34a':'#b45309';
+  pop($('#t4'),t,1.8,{x:400,y:300,float:5});pop($('#c4a'),t,2.1,{x:60,y:845,float:3,r:-6});pop($('#c4b'),t,2.35,{x:300,y:845,float:3,r:6});},
+ (t,sc)=>{words(sc,t,.1);
+  const e=eo(p(t,.05,.8));place($('#p5a'),lerp(-300,22,e),300,{ry:lerp(30,14,e),rz:-3,s:.92});
+  const e2=eo(p(t,.3,1.1));place($('#p5b'),lerp(600,268,e2),330,{ry:lerp(-30,-14,e2),rz:3,s:.92});
+  css($('#b5b'),{transform:`scale(${1-Math.sin(p(t,1.2,1.45)*Math.PI)*.12})`});css($('#sent5'),{opacity:p(t,1.45,1.6)});
+  [['#m5a',.9],['#m5b',1.6],['#m5c',2.6]].forEach(([id,a])=>{const k=back(p(t,a,a+.35));css($(id),{opacity:cl(p(t,a,a+.1)),transform:`scale(${t<a?0:k})`,transformOrigin:id==='#m5b'?'right bottom':'left bottom'})});},
+ (t,sc)=>{words(sc,t,.1);
+  const e=eo(p(t,.1,1));place($('#p6'),145,lerp(960,300,e),{ry:lerp(-25,-10,e)+Math.sin(t)*4,rx:lerp(20,4,e)});
+  $$('#list6 .di').forEach((r,i)=>{const k=eo(p(t,1+i*.45,1.4+i*.45));css(r,{opacity:k,transform:`translateX(${(1-k)*90}px)`});const o=r.querySelector('.ok');o.style.transform=`scale(${back(p(t,1.35+i*.45,1.7+i*.45))})`});
+  pop($('#t6a'),t,1.2,{x:52,y:420,r:-18,float:6});pop($('#t6b'),t,1.5,{x:432,y:700,r:18,float:5});},
+ (t,sc)=>{words(sc,t,.1);
+  const e=eo(p(t,.1,1));place($('#p7'),145,lerp(960,300,e),{ry:lerp(-25,-10,e)+Math.sin(t)*4,rx:lerp(20,4,e)});
+  const c=eo(p(t,.9,2.4));$('#k7a').textContent=money(1240*c);$('#k7b').textContent=Math.round(38*c);$('#k7c').textContent=money(18560*c);
+  $$('#bars7 div').forEach((b,i)=>b.style.height=(+b.dataset.v*eo(p(t,1+i*.12,1.6+i*.12)))+'%');
+  const tb=$('#t7a');tb.style.font='900 30px Poppins';pop(tb,t,1.4,{x:52,y:430,r:-18,float:6});pop($('#t7b'),t,1.7,{x:432,y:700,r:18,float:5});},
+ (t,sc)=>{words(sc,t,.1);
+  ['#q1','#q2','#q3','#q4','#q5'].forEach((id,i)=>{const a=.5+i*.12,k=eio(p(t,a,a+.7));const ang=[-2.4,-.6,-1.5,2.6,.4][i];css($(id),{transform:`translate(${Math.cos(ang)*600*k}px,${Math.sin(ang)*600*k}px) rotate(${k*200*(i%2?1:-1)}deg)`,opacity:1-p(t,a+.5,a+.7)})});
+  const c=back(p(t,1.1,1.6));css($('#clock8'),{transform:`scale(${c})`,opacity:cl(p(t,1.1,1.2))});
+  $('#mh8').style.rotate=(t*360)+'deg';$('#hh8').style.rotate=(120+t*30)+'deg';
+  const m=eo(p(t,1.6,2.1));css($('#more8'),{opacity:m,transform:`translateY(${(1-m)*30}px)`});},
+ (t,sc)=>{const fi=Math.min(MF-1,Math.floor(t*30));const img=$('#masc');if(img.dataset.f!=fi){img.src=mimg[fi].src;img.dataset.f=fi}
+  css($('#m9h'),{opacity:eo(p(t,.4,.8)),transform:`translateY(${(1-eo(p(t,.4,.8)))*-20}px)`});
+  pop($('#m9a'),t,.8,{x:185,y:138,float:3});pop($('#m9b'),t,1.3,{x:150,y:194,float:3});pop($('#m9c'),t,1.9,{x:140,y:250,float:3});
+  // tarjeta final: entra con círculo desde 5.0 s (justo antes de "¡Empieza hoy!")
+  const k=eio(p(t,4.9,5.5));const ec=$('#endc');ec.style.clipPath=`circle(${k*120}% at 50% 55%)`;ec.style.visibility=k>0?'visible':'hidden';
+  const l=eo(p(t,5.3,5.9));css($('#e1'),{opacity:l,transform:`scale(${lerp(.8,1,l)})`});
+  [['#e2',5.6],['#e3',5.8],['#e4',6.1],['#e5',6.6]].forEach(([id,a])=>{const q=eo(p(t,a,a+.45));css($(id),{opacity:q,transform:`translateY(${(1-q)*24}px)`})});
+  $('#e5').style.scale=t>7?1+Math.sin((t-7)*5)*.03:1;}
+];
+
+const DUR=44;
+async function render(T){
+ S.forEach((s,i)=>{const sc=$('#s'+i);const on=T>=s[0]&&T<s[1]+.55;sc.style.visibility=on?'visible':'hidden';if(!on)return;
+  const lt=T-s[0];const k=i?eio(p(lt,0,.5)):1;sc.style.clipPath=k<1?`circle(${k*120}% at 50% 55%)`:'none';A[i](lt,sc)});
+ const img=$('#masc');if($('#s8').style.visibility==='visible'&&img.src)try{await img.decode()}catch(e){}
+}
+window.render=render;window.DUR=DUR;
+if(!location.search.includes('still')){const t0=performance.now();(function loop(){render(((performance.now()-t0)/1000)%DUR);requestAnimationFrame(loop)})()}
+</script>
+</body>
+</html>
