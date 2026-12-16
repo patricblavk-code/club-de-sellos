@@ -534,9 +534,11 @@
     "premio": "todos lo saben al final de E1",
     "billete_perdido": "todos lo saben en E2",
     "verdad_escondite": "nadie (ni Efraín la recuerda)",
-    "deuda_efrain": "Mingui y Jhon Fredy",
+    "deuda_efrain": "Jhon Fredy (todo); Mingui sabía que debía plata, se entera del monto en el Cap. 1 E6",
     "venta_edificio": "Mariela y Saldaña",
-    "yeison_en_caseta": "solo Yeison y Caridad (lo vio con binoculares)"
+    "yeison_en_caseta": "solo Yeison y Caridad (lo vio con binoculares)",
+    "premio_fuera_del_edificio": "toda la ciudad por el en vivo de Nico (Cap. 1 E2); Jhon Fredy lo vio",
+    "camara_caseta": "Valeria vio al hombre de guayabera a las 3:10 del domingo (Cap. 1 E7)"
   },
   "SECRET_TRUTH_WRITERS_ONLY": "Efraín escondió el billete borracho dentro de la estatua de yeso del Niño Dios del pesebre del lobby. Mariela manda a botar el pesebre en el Cap. 3. Saldaña se entera por Caridad en el Cap. 5 y la estatua cambia de manos varias veces. Revelación del lugar en el Cap. 10.",
   "SEASON_MAP": {
@@ -591,5 +593,10 @@
     "cuaderno_fiados": "Mingui",
     "sobre_vaca": "caja de galletas de Efraín en la caseta"
   },
-  "STATE_LOG": {}
+  "STATE_LOG": {},
+  "TIMELINE": "Sorteo: domingo 1 p. m., repetido en el noticiero de las 11 p. m. Efraín esconde el billete el domingo a las 3:10 a. m.; Yeison estaba en la caseta por el wifi.",
+  "VISUAL_NOTES": [
+    "Valeria: chaqueta de reparto naranja SIN franjas reflectivas",
+    "Sin marcas en el televisor ni en los equipos"
+  ]
 }

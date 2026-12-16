@@ -1,0 +1,2219 @@
+{
+ "serie": "edificio-paraiso",
+ "episode": 1,
+ "title": "Ganamos",
+ "total_seconds": 300,
+ "structure": [
+  {
+   "bloque": "E1",
+   "inicio": "0:00"
+  },
+  {
+   "bloque": "Título",
+   "inicio": "0:30",
+   "dur": 4
+  },
+  {
+   "bloque": "E2",
+   "inicio": "0:34"
+  },
+  {
+   "bloque": "E3",
+   "inicio": "1:19"
+  },
+  {
+   "bloque": "E4",
+   "inicio": "2:04"
+  },
+  {
+   "bloque": "E5",
+   "inicio": "2:49"
+  },
+  {
+   "bloque": "E6",
+   "inicio": "3:34"
+  },
+  {
+   "bloque": "E7",
+   "inicio": "4:19"
+  },
+  {
+   "bloque": "Cierre",
+   "inicio": "4:54",
+   "dur": 6
+  }
+ ],
+ "scenes": [
+  {
+   "id": "E1",
+   "thread": "A",
+   "duration": 30,
+   "place": "Caseta del portero y balcón de Caridad",
+   "time": "domingo, 11:00 p. m.",
+   "characters": [
+    "PJ_01",
+    "PJ_04"
+   ],
+   "lines": {
+    "1": {
+     "speaker": "L",
+     "text": "Premio mayor… cuatro, siete, uno, nueve."
+    },
+    "2": {
+     "speaker": "E",
+     "text": "¿Cuatro siete uno nueve? ¡Ese es el de nosotros!"
+    },
+    "3": {
+     "speaker": "C",
+     "text": "¡Efraín! ¡Ganamos! ¡Lo vi con los binoculares!"
+    },
+    "4": {
+     "speaker": "E",
+     "text": "¡Millonarios, Caridad! ¡Somos millonarios!"
+    },
+    "5": {
+     "speaker": "E",
+     "text": "No… no, no, no. Aquí estaba."
+    },
+    "6": {
+     "speaker": "E",
+     "text": "¡Ajá… y entonces!"
+    },
+    "7": {
+     "speaker": "C",
+     "text": "¿Efraín? ¿Efraín, mi vida?"
+    }
+   },
+   "clips": [
+    {
+     "id": "E1-C1",
+     "type": "reacción",
+     "method": "Frames",
+     "model": "Quality",
+     "who": "E",
+     "lines": [
+      1
+     ],
+     "desc": "ECU de Efraín iluminado por la tele, se le abre la boca y brilla el diente de oro; voz del locutor desde la tele"
+    },
+    {
+     "id": "E1-C2",
+     "type": "hablante",
+     "method": "Frames",
+     "model": "Quality",
+     "who": "E",
+     "lines": [
+      2,
+      4
+     ],
+     "desc": "MCU de Efraín frente a la tele de la caseta, se inclina, grita y baila pequeño"
+    },
+    {
+     "id": "E1-C3",
+     "type": "hablante",
+     "method": "Frames",
+     "model": "Quality",
+     "who": "C",
+     "lines": [
+      3,
+      7
+     ],
+     "desc": "Caridad en su balcón: suelta los binoculares, grita; luego se asoma hacia abajo"
+    },
+    {
+     "id": "E1-C4",
+     "type": "insert",
+     "method": "Ingredients",
+     "model": "Fast",
+     "who": "—",
+     "lines": [],
+     "desc": "Cenital de la caja de galletas: manos la abren, está vacía, la caja cae y rueda por el piso"
+    },
+    {
+     "id": "E1-C5",
+     "type": "hablante",
+     "method": "Frames",
+     "model": "Quality",
+     "who": "E",
+     "lines": [
+      5,
+      6
+     ],
+     "desc": "CU de Efraín congelado, el audífono pita, habla a cámara y se desmaya saliendo de cuadro"
+    }
+   ],
+   "shots": [
+    {
+     "n": 1,
+     "dur": 2.5,
+     "shot": "ECU 100 mm",
+     "camera": "fija",
+     "action": "Ojos de Efraín con el parpadeo de la tele",
+     "line": "1",
+     "intent": "asombro",
+     "sound": "voz de tele, ventilador",
+     "clip": "E1-C1"
+    },
+    {
+     "n": 2,
+     "dur": 1.0,
+     "shot": "ECU 100 mm",
+     "camera": "fija",
+     "action": "Se le abre la boca: diente de oro",
+     "line": null,
+     "intent": "incredulidad",
+     "sound": "golpe de música",
+     "clip": "E1-C1"
+    },
+    {
+     "n": 3,
+     "dur": 3.3,
+     "shot": "MCU 50 mm",
+     "camera": "empuje lento",
+     "action": "Se pega a la tele, señala la pantalla",
+     "line": "2",
+     "intent": "confirmar",
+     "sound": "tele",
+     "clip": "E1-C2"
+    },
+    {
+     "n": 4,
+     "dur": 1.2,
+     "shot": "general contrapicado 24 mm",
+     "camera": "fija",
+     "action": "Caridad suelta los binoculares en el balcón",
+     "line": null,
+     "intent": "sorpresa",
+     "sound": "binoculares golpean baranda",
+     "clip": "E1-C3"
+    },
+    {
+     "n": 5,
+     "dur": 3.0,
+     "shot": "plano medio 35 mm",
+     "camera": "fija",
+     "action": "Caridad grita con los brazos arriba",
+     "line": "3",
+     "intent": "euforia",
+     "sound": "eco del patio",
+     "clip": "E1-C3"
+    },
+    {
+     "n": 6,
+     "dur": 2.5,
+     "shot": "MCU 50 mm",
+     "camera": "cámara en mano",
+     "action": "Efraín baila pequeño dentro de la caseta",
+     "line": "4",
+     "intent": "alegría",
+     "sound": "ventilador",
+     "clip": "E1-C2"
+    },
+    {
+     "n": 7,
+     "dur": 1.5,
+     "shot": "inserto cenital 50 mm",
+     "camera": "fija",
+     "action": "Sus manos toman la caja de galletas del estante",
+     "line": null,
+     "intent": "tensión",
+     "sound": "lata",
+     "clip": "E1-C4"
+    },
+    {
+     "n": 8,
+     "dur": 1.8,
+     "shot": "inserto cenital 50 mm",
+     "camera": "empuje rápido",
+     "action": "Abre la caja: vacía",
+     "line": null,
+     "intent": "horror",
+     "sound": "silencio seco",
+     "clip": "E1-C4"
+    },
+    {
+     "n": 9,
+     "dur": 1.5,
+     "shot": "CU 85 mm",
+     "camera": "fija",
+     "action": "Efraín congelado; pita el audífono",
+     "line": null,
+     "intent": "pánico",
+     "sound": "pitido del audífono",
+     "clip": "E1-C5"
+    },
+    {
+     "n": 10,
+     "dur": 2.5,
+     "shot": "CU 85 mm",
+     "camera": "fija",
+     "action": "Revisa la caja con los dedos, incrédulo",
+     "line": "5",
+     "intent": "negación",
+     "sound": "respiración",
+     "clip": "E1-C5"
+    },
+    {
+     "n": 11,
+     "dur": 2.5,
+     "shot": "CU 85 mm",
+     "camera": "empuje lento",
+     "action": "Mira a cámara",
+     "line": "6",
+     "intent": "resignación cómica",
+     "sound": "silencio de 1 s antes",
+     "clip": "E1-C5"
+    },
+    {
+     "n": 12,
+     "dur": 1.5,
+     "shot": "CU 85 mm",
+     "camera": "fija",
+     "action": "Se desmaya y sale de cuadro por abajo",
+     "line": null,
+     "intent": "remate",
+     "sound": "golpe sordo",
+     "clip": "E1-C5"
+    },
+    {
+     "n": 13,
+     "dur": 1.7,
+     "shot": "inserto a ras de suelo 35 mm",
+     "camera": "fija",
+     "action": "La caja vacía rueda por el piso y se detiene",
+     "line": null,
+     "intent": "remate",
+     "sound": "lata rodando",
+     "clip": "E1-C4"
+    },
+    {
+     "n": 14,
+     "dur": 3.5,
+     "shot": "picado 35 mm",
+     "camera": "fija",
+     "action": "Caridad se asoma sobre la baranda y mira hacia abajo",
+     "line": "7",
+     "intent": "preocupación",
+     "sound": "grillos, ciudad",
+     "clip": "E1-C3"
+    }
+   ],
+   "summary": "Ganan la lotería; el billete ya no está en la caja.",
+   "words": 39
+  },
+  {
+   "id": "E2",
+   "thread": "A",
+   "duration": 45,
+   "place": "Lobby",
+   "time": "lunes, 8:00 a. m.",
+   "characters": [
+    "PJ_02",
+    "PJ_06",
+    "PJ_03",
+    "PJ_01"
+   ],
+   "lines": {
+    "1": {
+     "speaker": "V",
+     "text": "Nadie sale de aquí."
+    },
+    "2": {
+     "speaker": "M",
+     "text": "Artículo catorce: la reja la cierro yo."
+    },
+    "3": {
+     "speaker": "V",
+     "text": "Se perdió un billete de millón ochocientos. Ciérrela usted."
+    },
+    "4": {
+     "speaker": "V",
+     "text": "Él lo guardaba. Él lo perdió. Y él no habla."
+    },
+    "5": {
+     "speaker": "NI",
+     "text": "Esto es contenido, hermano. Ya estamos en vivo."
+    },
+    "6": {
+     "speaker": "M",
+     "text": "¿Usted le contó esto a internet?"
+    },
+    "7": {
+     "speaker": "NI",
+     "text": "A internet no. A mis trescientos doce seguidores."
+    },
+    "8": {
+     "speaker": "M",
+     "text": "Artículo catorce: prohibido transmitir en zonas comunes."
+    },
+    "9": {
+     "speaker": "V",
+     "text": "Don Efraín. Hora exacta. ¿Cuándo lo vio por última vez?"
+    },
+    "11": {
+     "speaker": "NI",
+     "text": "Chicos… somos trescientos doce… ¡trescientos trece!"
+    }
+   },
+   "clips": [
+    {
+     "id": "E2-C1",
+     "type": "hablante",
+     "method": "Frames",
+     "model": "Quality",
+     "who": "V",
+     "lines": [
+      1,
+      3
+     ],
+     "desc": "Manos de Valeria encadenan la reja; la cámara sube a su cara; habla, pausa y vuelve a hablar"
+    },
+    {
+     "id": "E2-C2",
+     "type": "hablante",
+     "method": "Frames",
+     "model": "Quality",
+     "who": "M",
+     "lines": [
+      2,
+      6
+     ],
+     "desc": "Sobre el hombro de Valeria: Mariela con carpeta y llavero"
+    },
+    {
+     "id": "E2-C3",
+     "type": "hablante",
+     "method": "Frames",
+     "model": "Quality",
+     "who": "V",
+     "lines": [
+      4,
+      9
+     ],
+     "desc": "MCU de Valeria señalando a Efraín fuera de cuadro"
+    },
+    {
+     "id": "E2-C4",
+     "type": "hablante",
+     "method": "Frames",
+     "model": "Quality",
+     "who": "NI",
+     "lines": [
+      5,
+      7
+     ],
+     "desc": "Nico transmite con el celular; detrás, Efraín se toca el audífono"
+    },
+    {
+     "id": "E2-C5",
+     "type": "hablante",
+     "method": "Ingredients",
+     "model": "Fast",
+     "who": "M",
+     "lines": [
+      8
+     ],
+     "desc": "Mariela habla; Nico desenfocado en primer plano"
+    },
+    {
+     "id": "E2-C6",
+     "type": "reacción",
+     "method": "Frames",
+     "model": "Fast",
+     "who": "E",
+     "lines": [],
+     "desc": "CU de Efraín mudo, el audífono pita, se hace el que no oye"
+    },
+    {
+     "id": "E2-C7",
+     "type": "hablante",
+     "method": "Frames",
+     "model": "Quality",
+     "who": "NI",
+     "lines": [
+      11
+     ],
+     "desc": "Nico sonríe al celular: subió un seguidor"
+    }
+   ],
+   "shots": [
+    {
+     "n": 1,
+     "dur": 2.0,
+     "shot": "inserto 100 mm",
+     "camera": "fija",
+     "action": "La cadena se enrosca en los barrotes; clic del candado",
+     "line": null,
+     "intent": "encierro",
+     "sound": "cadena, candado",
+     "clip": "E2-C1"
+    },
+    {
+     "n": 2,
+     "dur": 2.4,
+     "shot": "MCU 50 mm",
+     "camera": "paneo vertical",
+     "action": "Valeria masca chicle y mira a todos",
+     "line": "1",
+     "intent": "autoridad",
+     "sound": "chicle",
+     "clip": "E2-C1"
+    },
+    {
+     "n": 3,
+     "dur": 3.0,
+     "shot": "sobre el hombro 50 mm",
+     "camera": "fija",
+     "action": "Mariela aprieta la carpeta",
+     "line": "2",
+     "intent": "territorio",
+     "sound": "llavero",
+     "clip": "E2-C2"
+    },
+    {
+     "n": 4,
+     "dur": 3.5,
+     "shot": "MCU 50 mm",
+     "camera": "empuje lento",
+     "action": "Valeria no se mueve",
+     "line": "3",
+     "intent": "imponer",
+     "sound": "ventilador",
+     "clip": "E2-C1"
+    },
+    {
+     "n": 5,
+     "dur": 1.8,
+     "shot": "CU 85 mm",
+     "camera": "fija",
+     "action": "Efraín se toca el audífono",
+     "line": null,
+     "intent": "culpa",
+     "sound": "pitido leve",
+     "clip": "E2-C6"
+    },
+    {
+     "n": 6,
+     "dur": 3.8,
+     "shot": "MCU 50 mm",
+     "camera": "fija",
+     "action": "Valeria señala a Efraín",
+     "line": "4",
+     "intent": "acusar",
+     "sound": "murmullo",
+     "clip": "E2-C3"
+    },
+    {
+     "n": 7,
+     "dur": 2.0,
+     "shot": "MCU 50 mm",
+     "camera": "fija",
+     "action": "Mariela mira a Efraín de arriba abajo",
+     "line": null,
+     "intent": "juicio",
+     "sound": "bolígrafo clic",
+     "clip": "E2-C2"
+    },
+    {
+     "n": 8,
+     "dur": 3.2,
+     "shot": "MCU 35 mm",
+     "camera": "cámara en mano",
+     "action": "Nico transmite; Efraín detrás",
+     "line": "5",
+     "intent": "fama",
+     "sound": "notificaciones",
+     "clip": "E2-C4"
+    },
+    {
+     "n": 9,
+     "dur": 2.5,
+     "shot": "sobre el hombro 50 mm",
+     "camera": "fija",
+     "action": "Mariela se gira hacia Nico",
+     "line": "6",
+     "intent": "indignación",
+     "sound": "clic",
+     "clip": "E2-C2"
+    },
+    {
+     "n": 10,
+     "dur": 3.2,
+     "shot": "MCU 35 mm",
+     "camera": "cámara en mano",
+     "action": "Nico sonríe orgulloso",
+     "line": "7",
+     "intent": "presumir",
+     "sound": "notificaciones",
+     "clip": "E2-C4"
+    },
+    {
+     "n": 11,
+     "dur": 1.5,
+     "shot": "CU 85 mm",
+     "camera": "fija",
+     "action": "Valeria truena el chicle",
+     "line": null,
+     "intent": "fastidio",
+     "sound": "chicle",
+     "clip": "E2-C3"
+    },
+    {
+     "n": 12,
+     "dur": 3.0,
+     "shot": "MCU 50 mm",
+     "camera": "fija",
+     "action": "Mariela lo apunta con el bolígrafo",
+     "line": "8",
+     "intent": "regla",
+     "sound": "clic",
+     "clip": "E2-C5"
+    },
+    {
+     "n": 13,
+     "dur": 3.6,
+     "shot": "MCU 50 mm",
+     "camera": "empuje lento",
+     "action": "Valeria se planta frente a Efraín",
+     "line": "9",
+     "intent": "presionar",
+     "sound": "silencio",
+     "clip": "E2-C3"
+    },
+    {
+     "n": 14,
+     "dur": 3.0,
+     "shot": "CU 85 mm",
+     "camera": "fija",
+     "action": "Efraín se hace el sordo; pita el audífono",
+     "line": null,
+     "intent": "evadir",
+     "sound": "pitido",
+     "clip": "E2-C6"
+    },
+    {
+     "n": 15,
+     "dur": 1.5,
+     "shot": "CU 85 mm",
+     "camera": "fija",
+     "action": "Valeria parpadea lento",
+     "line": null,
+     "intent": "no le cree",
+     "sound": "silencio",
+     "clip": "E2-C1"
+    },
+    {
+     "n": 16,
+     "dur": 2.0,
+     "shot": "inserto 100 mm",
+     "camera": "fija",
+     "action": "El dedo de Nico toca la pantalla",
+     "line": null,
+     "intent": "tensión cómica",
+     "sound": "toque",
+     "clip": "E2-C7"
+    },
+    {
+     "n": 17,
+     "dur": 3.0,
+     "shot": "MCU 35 mm",
+     "camera": "empuje rápido",
+     "action": "Nico, feliz, al celular",
+     "line": "11",
+     "intent": "remate",
+     "sound": "notificación",
+     "clip": "E2-C7"
+    }
+   ],
+   "summary": "Valeria encierra el edificio; Nico lo transmite.",
+   "words": 75
+  },
+  {
+   "id": "E3",
+   "thread": "B",
+   "duration": 45,
+   "place": "Colmado de Mingui",
+   "time": "lunes, 4:00 p. m.",
+   "characters": [
+    "PJ_04",
+    "PJ_08",
+    "PJ_05"
+   ],
+   "lines": {
+    "1": {
+     "speaker": "MI",
+     "text": "¿Billete? Aquí lo único que se pierde es la paciencia."
+    },
+    "2": {
+     "speaker": "C",
+     "text": "Yo no digo nada, pero… anoche vi algo."
+    },
+    "3": {
+     "speaker": "MI",
+     "text": "Tú lo ves todo, Caridad. Pero entiendes la mitad."
+    },
+    "4": {
+     "speaker": "C",
+     "text": "Tres y diez. Un flaco entró a la caseta."
+    },
+    "5": {
+     "speaker": "MI",
+     "text": "¿Flaco cómo? ¿Flaco de hambre o flaco de malo?"
+    },
+    "6": {
+     "speaker": "C",
+     "text": "Flaco de… peine en la oreja."
+    },
+    "7": {
+     "speaker": "MI",
+     "text": "¡Diablo, loco! ¿El barberito?"
+    },
+    "8": {
+     "speaker": "C",
+     "text": "Yo no acuso. Yo observo, mi vida."
+    },
+    "9": {
+     "speaker": "Y",
+     "text": "¡Buenas tardes, mis reinas!"
+    }
+   },
+   "clips": [
+    {
+     "id": "E3-C1",
+     "type": "insert",
+     "method": "Ingredients",
+     "model": "Fast",
+     "who": "—",
+     "lines": [],
+     "desc": "Café en tacita sobre el mostrador; entra la mano de Mingui abanicándose con una factura"
+    },
+    {
+     "id": "E3-C2",
+     "type": "hablante",
+     "method": "Frames",
+     "model": "Quality",
+     "who": "MI",
+     "lines": [
+      1,
+      3
+     ],
+     "desc": "Sobre el hombro de Caridad: Mingui tras el mostrador"
+    },
+    {
+     "id": "E3-C3",
+     "type": "hablante",
+     "method": "Frames",
+     "model": "Quality",
+     "who": "C",
+     "lines": [
+      2,
+      4
+     ],
+     "desc": "Sobre el hombro de Mingui: Caridad sorbe café, se sube las gafas"
+    },
+    {
+     "id": "E3-C4",
+     "type": "hablante",
+     "method": "Frames",
+     "model": "Quality",
+     "who": "MI",
+     "lines": [
+      5,
+      7
+     ],
+     "desc": "Mingui deja de abanicarse, se inclina; al final sube el volumen del parlante"
+    },
+    {
+     "id": "E3-C5",
+     "type": "hablante",
+     "method": "Frames",
+     "model": "Quality",
+     "who": "C",
+     "lines": [
+      6,
+      8
+     ],
+     "desc": "Caridad baja la voz, se sube las gafas; al final se queda mirando a la puerta"
+    },
+    {
+     "id": "E3-C6",
+     "type": "hablante",
+     "method": "Ingredients",
+     "model": "Fast",
+     "who": "Y",
+     "lines": [
+      9
+     ],
+     "desc": "General contrapicado: Yeison entra, saluda, se congela y se le cae el peine"
+    }
+   ],
+   "shots": [
+    {
+     "n": 1,
+     "dur": 2.0,
+     "shot": "inserto 100 mm",
+     "camera": "fija",
+     "action": "Café en tacita, sale vapor",
+     "line": null,
+     "intent": "calma falsa",
+     "sound": "cafetera",
+     "clip": "E3-C1"
+    },
+    {
+     "n": 2,
+     "dur": 3.8,
+     "shot": "sobre el hombro 50 mm",
+     "camera": "fija",
+     "action": "Mingui acomoda plátanos",
+     "line": "1",
+     "intent": "burla",
+     "sound": "bachata baja",
+     "clip": "E3-C2"
+    },
+    {
+     "n": 3,
+     "dur": 1.8,
+     "shot": "CU 85 mm",
+     "camera": "fija",
+     "action": "Caridad sorbe y se sube las gafas",
+     "line": null,
+     "intent": "preparar chisme",
+     "sound": "sorbo",
+     "clip": "E3-C3"
+    },
+    {
+     "n": 4,
+     "dur": 3.2,
+     "shot": "MCU 50 mm",
+     "camera": "empuje lento",
+     "action": "Caridad se inclina",
+     "line": "2",
+     "intent": "provocar",
+     "sound": "bachata baja",
+     "clip": "E3-C3"
+    },
+    {
+     "n": 5,
+     "dur": 3.6,
+     "shot": "MCU 50 mm",
+     "camera": "fija",
+     "action": "Mingui la mira de reojo",
+     "line": "3",
+     "intent": "rivalidad",
+     "sound": "bachata",
+     "clip": "E3-C2"
+    },
+    {
+     "n": 6,
+     "dur": 2.0,
+     "shot": "inserto 85 mm",
+     "camera": "fija",
+     "action": "Mingui se abanica con una factura",
+     "line": null,
+     "intent": "impaciencia",
+     "sound": "papel",
+     "clip": "E3-C1"
+    },
+    {
+     "n": 7,
+     "dur": 3.3,
+     "shot": "MCU 50 mm",
+     "camera": "fija",
+     "action": "Caridad baja la voz",
+     "line": "4",
+     "intent": "revelar",
+     "sound": "bachata baja",
+     "clip": "E3-C3"
+    },
+    {
+     "n": 8,
+     "dur": 1.5,
+     "shot": "CU 85 mm",
+     "camera": "fija",
+     "action": "Mingui congela el abanico",
+     "line": null,
+     "intent": "interés",
+     "sound": "silencio",
+     "clip": "E3-C4"
+    },
+    {
+     "n": 9,
+     "dur": 3.6,
+     "shot": "MCU 50 mm",
+     "camera": "fija",
+     "action": "Mingui se acerca",
+     "line": "5",
+     "intent": "sacar más",
+     "sound": "silencio",
+     "clip": "E3-C4"
+    },
+    {
+     "n": 10,
+     "dur": 2.5,
+     "shot": "MCU 50 mm",
+     "camera": "fija",
+     "action": "Caridad hace el gesto del peine",
+     "line": "6",
+     "intent": "insinuar",
+     "sound": "silencio",
+     "clip": "E3-C5"
+    },
+    {
+     "n": 11,
+     "dur": 1.8,
+     "shot": "MCU 50 mm",
+     "camera": "fija",
+     "action": "Mingui abre los ojos",
+     "line": "7",
+     "intent": "escándalo",
+     "sound": "golpe de música",
+     "clip": "E3-C4"
+    },
+    {
+     "n": 12,
+     "dur": 2.8,
+     "shot": "MCU 50 mm",
+     "camera": "fija",
+     "action": "Caridad se acomoda la bata, digna",
+     "line": "8",
+     "intent": "negar",
+     "sound": "bachata",
+     "clip": "E3-C5"
+    },
+    {
+     "n": 13,
+     "dur": 2.5,
+     "shot": "general 24 mm",
+     "camera": "fija",
+     "action": "Yeison entra sonriente con el peine en la oreja",
+     "line": null,
+     "intent": "inocencia",
+     "sound": "campanita de puerta",
+     "clip": "E3-C6"
+    },
+    {
+     "n": 14,
+     "dur": 2.0,
+     "shot": "general 24 mm",
+     "camera": "fija",
+     "action": "Saluda abriendo los brazos",
+     "line": "9",
+     "intent": "coquetería",
+     "sound": "bachata",
+     "clip": "E3-C6"
+    },
+    {
+     "n": 15,
+     "dur": 2.4,
+     "shot": "MCU 50 mm",
+     "camera": "fija",
+     "action": "Caridad lo mira fijo, sin parpadear",
+     "line": null,
+     "intent": "sospecha",
+     "sound": "silencio",
+     "clip": "E3-C5"
+    },
+    {
+     "n": 16,
+     "dur": 2.2,
+     "shot": "MCU 50 mm",
+     "camera": "fija",
+     "action": "Mingui sube el volumen del parlante, disimulando",
+     "line": null,
+     "intent": "disimulo",
+     "sound": "bachata a todo volumen",
+     "clip": "E3-C4"
+    },
+    {
+     "n": 17,
+     "dur": 4.0,
+     "shot": "general contrapicado 24 mm",
+     "camera": "fija",
+     "action": "Yeison se congela; se le cae el peine al piso",
+     "line": null,
+     "intent": "remate",
+     "sound": "peine contra la baldosa",
+     "clip": "E3-C6"
+    }
+   ],
+   "summary": "Caridad apunta, sin decirlo, a Yeison.",
+   "words": 66
+  },
+  {
+   "id": "E4",
+   "thread": "C",
+   "duration": 45,
+   "place": "Oficina de administración",
+   "time": "lunes, 11:00 a. m.",
+   "characters": [
+    "PJ_06",
+    "PJ_03"
+   ],
+   "lines": {
+    "1": {
+     "speaker": "M",
+     "text": "Señor Bermúdez. Tres meses sin pagar el arriendo."
+    },
+    "2": {
+     "speaker": "NI",
+     "text": "Es una estrategia de liquidez, Mariela."
+    },
+    "3": {
+     "speaker": "M",
+     "text": "Es una deuda. Pero hoy estoy generosa."
+    },
+    "4": {
+     "speaker": "NI",
+     "text": "¿Generosa vos? ¿Qué te pasó?"
+    },
+    "5": {
+     "speaker": "M",
+     "text": "Le perdono el arriendo. Usted me cuenta todo."
+    },
+    "6": {
+     "speaker": "NI",
+     "text": "¿Espiar a mis vecinos? Eso es… contenido exclusivo."
+    },
+    "7": {
+     "speaker": "M",
+     "text": "Quién habla con quién. Quién gasta. Quién huye."
+    },
+    "8": {
+     "speaker": "NI",
+     "text": "¿Y para qué querés saber eso?"
+    },
+    "9": {
+     "speaker": "M",
+     "text": "La administración pregunta. No responde."
+    },
+    "10": {
+     "speaker": "NI",
+     "text": "¿Y si me descubren?"
+    },
+    "11": {
+     "speaker": "M",
+     "text": "Artículo catorce: no lo descubren."
+    }
+   },
+   "clips": [
+    {
+     "id": "E4-C1",
+     "type": "hablante",
+     "method": "Frames",
+     "model": "Quality",
+     "who": "M",
+     "lines": [
+      1,
+      3
+     ],
+     "desc": "Sobre el hombro de Nico: Mariela tras el escritorio; aire acondicionado gotea"
+    },
+    {
+     "id": "E4-C2",
+     "type": "hablante",
+     "method": "Frames",
+     "model": "Quality",
+     "who": "NI",
+     "lines": [
+      2,
+      4
+     ],
+     "desc": "Sobre el hombro de Mariela: Nico sentado, se peina el bigote"
+    },
+    {
+     "id": "E4-C3",
+     "type": "hablante",
+     "method": "Frames",
+     "model": "Quality",
+     "who": "M",
+     "lines": [
+      5,
+      7
+     ],
+     "desc": "Mariela desliza una llave sobre el escritorio; contrato asoma bajo la carpeta"
+    },
+    {
+     "id": "E4-C4",
+     "type": "hablante",
+     "method": "Frames",
+     "model": "Quality",
+     "who": "NI",
+     "lines": [
+      6,
+      8
+     ],
+     "desc": "Nico mira la llave, tienta"
+    },
+    {
+     "id": "E4-C5",
+     "type": "hablante",
+     "method": "Frames",
+     "model": "Quality",
+     "who": "M",
+     "lines": [
+      9,
+      11
+     ],
+     "desc": "CU de Mariela, labios rojos, clic de bolígrafo"
+    },
+    {
+     "id": "E4-C6",
+     "type": "hablante",
+     "method": "Frames",
+     "model": "Fast",
+     "who": "NI",
+     "lines": [
+      10
+     ],
+     "desc": "Nico traga saliva"
+    },
+    {
+     "id": "E4-C7",
+     "type": "situación",
+     "method": "Ingredients",
+     "model": "Fast",
+     "who": "M",
+     "lines": [],
+     "desc": "Cenital: Nico sale con la llave; Mariela saca el contrato y marca en el teléfono"
+    }
+   ],
+   "shots": [
+    {
+     "n": 1,
+     "dur": 2.5,
+     "shot": "inserto 100 mm",
+     "camera": "fija",
+     "action": "Gota del aire acondicionado cae en un balde",
+     "line": null,
+     "intent": "tensión",
+     "sound": "goteo",
+     "clip": "E4-C1"
+    },
+    {
+     "n": 2,
+     "dur": 3.2,
+     "shot": "sobre el hombro 50 mm",
+     "camera": "empuje lento",
+     "action": "Mariela revisa una lista",
+     "line": "1",
+     "intent": "presionar",
+     "sound": "aire acondicionado",
+     "clip": "E4-C1"
+    },
+    {
+     "n": 3,
+     "dur": 2.5,
+     "shot": "sobre el hombro 50 mm",
+     "camera": "fija",
+     "action": "Nico sonríe de más",
+     "line": "2",
+     "intent": "evadir",
+     "sound": "aire",
+     "clip": "E4-C2"
+    },
+    {
+     "n": 4,
+     "dur": 2.8,
+     "shot": "MCU 50 mm",
+     "camera": "fija",
+     "action": "Mariela cierra la carpeta",
+     "line": "3",
+     "intent": "cambiar el juego",
+     "sound": "clic",
+     "clip": "E4-C1"
+    },
+    {
+     "n": 5,
+     "dur": 2.0,
+     "shot": "MCU 50 mm",
+     "camera": "fija",
+     "action": "Nico se peina el bigote",
+     "line": "4",
+     "intent": "desconfiar",
+     "sound": "aire",
+     "clip": "E4-C2"
+    },
+    {
+     "n": 6,
+     "dur": 2.0,
+     "shot": "inserto 85 mm",
+     "camera": "fija",
+     "action": "La mano de Mariela desliza una llave",
+     "line": null,
+     "intent": "tentación",
+     "sound": "metal sobre madera",
+     "clip": "E4-C3"
+    },
+    {
+     "n": 7,
+     "dur": 3.2,
+     "shot": "sobre el hombro 85 mm",
+     "camera": "empuje lento",
+     "action": "Mariela suelta la llave",
+     "line": "5",
+     "intent": "comprar",
+     "sound": "silencio",
+     "clip": "E4-C3"
+    },
+    {
+     "n": 8,
+     "dur": 2.0,
+     "shot": "inserto 85 mm",
+     "camera": "fija",
+     "action": "Un contrato doblado asoma bajo la carpeta",
+     "line": null,
+     "intent": "pista",
+     "sound": "aire",
+     "clip": "E4-C3"
+    },
+    {
+     "n": 9,
+     "dur": 3.2,
+     "shot": "MCU 50 mm",
+     "camera": "fija",
+     "action": "Nico mira la llave",
+     "line": "6",
+     "intent": "negociar",
+     "sound": "aire",
+     "clip": "E4-C4"
+    },
+    {
+     "n": 10,
+     "dur": 3.2,
+     "shot": "MCU 50 mm",
+     "camera": "fija",
+     "action": "Mariela enumera con los dedos",
+     "line": "7",
+     "intent": "ordenar",
+     "sound": "aire",
+     "clip": "E4-C3"
+    },
+    {
+     "n": 11,
+     "dur": 2.5,
+     "shot": "MCU 50 mm",
+     "camera": "fija",
+     "action": "Nico se inclina",
+     "line": "8",
+     "intent": "sospechar",
+     "sound": "aire",
+     "clip": "E4-C4"
+    },
+    {
+     "n": 12,
+     "dur": 2.0,
+     "shot": "CU 85 mm",
+     "camera": "fija",
+     "action": "Mariela no parpadea",
+     "line": "9",
+     "intent": "cerrar",
+     "sound": "clic",
+     "clip": "E4-C5"
+    },
+    {
+     "n": 13,
+     "dur": 2.0,
+     "shot": "CU 85 mm",
+     "camera": "fija",
+     "action": "Nico traga saliva y se peina el bigote",
+     "line": null,
+     "intent": "miedo",
+     "sound": "silencio",
+     "clip": "E4-C4"
+    },
+    {
+     "n": 14,
+     "dur": 1.8,
+     "shot": "MCU 50 mm",
+     "camera": "fija",
+     "action": "Nico, bajito",
+     "line": "10",
+     "intent": "miedo",
+     "sound": "silencio",
+     "clip": "E4-C6"
+    },
+    {
+     "n": 15,
+     "dur": 1.5,
+     "shot": "CU 85 mm",
+     "camera": "fija",
+     "action": "Mariela, un segundo de silencio",
+     "line": null,
+     "intent": "pausa",
+     "sound": "silencio",
+     "clip": "E4-C5"
+    },
+    {
+     "n": 16,
+     "dur": 2.0,
+     "shot": "CU 85 mm",
+     "camera": "fija",
+     "action": "Mariela sonríe apenas",
+     "line": "11",
+     "intent": "remate",
+     "sound": "clic",
+     "clip": "E4-C5"
+    },
+    {
+     "n": 17,
+     "dur": 2.6,
+     "shot": "inserto 100 mm",
+     "camera": "fija",
+     "action": "Labios rojos sonríen; clic del bolígrafo",
+     "line": null,
+     "intent": "poder",
+     "sound": "clic",
+     "clip": "E4-C5"
+    },
+    {
+     "n": 18,
+     "dur": 4.0,
+     "shot": "cenital 24 mm",
+     "camera": "fija",
+     "action": "Nico sale con la llave; Mariela saca el contrato y marca el teléfono",
+     "line": null,
+     "intent": "conspiración",
+     "sound": "tono de llamada",
+     "clip": "E4-C7"
+    }
+   ],
+   "summary": "Mariela compra a Nico como espía; se ve el contrato de venta.",
+   "words": 70
+  },
+  {
+   "id": "E5",
+   "thread": "A",
+   "duration": 45,
+   "place": "Azotea",
+   "time": "lunes, 6:00 p. m. (atardecer)",
+   "characters": [
+    "PJ_02",
+    "PJ_05"
+   ],
+   "lines": {
+    "1": {
+     "speaker": "V",
+     "text": "¿Dónde estabas el domingo a las tres y diez?"
+    },
+    "2": {
+     "speaker": "Y",
+     "text": "¿Yo? Durmiendo. Bueno, casi. Bueno, despierto."
+    },
+    "3": {
+     "speaker": "V",
+     "text": "En el colmado dicen que entraste a la caseta."
+    },
+    "4": {
+     "speaker": "Y",
+     "text": "En el colmado dicen hasta lo que no pasa, chama."
+    },
+    "5": {
+     "speaker": "V",
+     "text": "No me late. Nada me late."
+    },
+    "6": {
+     "speaker": "Y",
+     "text": "Te queda bello el casco. O sea… el casco."
+    },
+    "7": {
+     "speaker": "V",
+     "text": "No traigo casco, Yeison."
+    },
+    "8": {
+     "speaker": "V",
+     "text": "¡Perro! ¡Un perro!"
+    },
+    "9": {
+     "speaker": "Y",
+     "text": "¡Qué molleja! Es un chihuahua, Valeria."
+    },
+    "10": {
+     "speaker": "V",
+     "text": "Ni una palabra a nadie."
+    }
+   },
+   "clips": [
+    {
+     "id": "E5-C1",
+     "type": "hablante",
+     "method": "Frames",
+     "model": "Quality",
+     "who": "V",
+     "lines": [
+      1,
+      3
+     ],
+     "desc": "Valeria aparta una sábana tendida; sobre el hombro de Yeison"
+    },
+    {
+     "id": "E5-C2",
+     "type": "hablante",
+     "method": "Frames",
+     "model": "Quality",
+     "who": "Y",
+     "lines": [
+      2,
+      4
+     ],
+     "desc": "Sobre el hombro de Valeria: Yeison suda, sonríe de más"
+    },
+    {
+     "id": "E5-C3",
+     "type": "hablante",
+     "method": "Frames",
+     "model": "Quality",
+     "who": "V",
+     "lines": [
+      5,
+      7
+     ],
+     "desc": "MCU de Valeria, masca chicle; luego lo mira confundida"
+    },
+    {
+     "id": "E5-C4",
+     "type": "hablante",
+     "method": "Frames",
+     "model": "Quality",
+     "who": "Y",
+     "lines": [
+      6
+     ],
+     "desc": "CU de Yeison, nervioso, se pasa el peine por la ceja"
+    },
+    {
+     "id": "E5-C5",
+     "type": "situación",
+     "method": "Frames + Extend",
+     "model": "Fast",
+     "who": "—",
+     "lines": [],
+     "desc": "Respiro: los dos en el borde de la azotea, ciudad al atardecer; él la mira, ella mira la ciudad"
+    },
+    {
+     "id": "E5-C6",
+     "type": "hablante",
+     "method": "Frames",
+     "model": "Quality",
+     "who": "V",
+     "lines": [
+      8,
+      10
+     ],
+     "desc": "Chihuahua a ras de suelo ladra; Valeria salta a los brazos de Yeison"
+    },
+    {
+     "id": "E5-C7",
+     "type": "hablante",
+     "method": "Frames",
+     "model": "Quality",
+     "who": "Y",
+     "lines": [
+      9
+     ],
+     "desc": "CU de Yeison cargando a Valeria, sonrisa enorme"
+    }
+   ],
+   "shots": [
+    {
+     "n": 1,
+     "dur": 2.0,
+     "shot": "inserto 50 mm",
+     "camera": "fija",
+     "action": "La mano de Valeria aparta una sábana tendida",
+     "line": null,
+     "intent": "entrar",
+     "sound": "viento, ropa",
+     "clip": "E5-C1"
+    },
+    {
+     "n": 2,
+     "dur": 3.3,
+     "shot": "sobre el hombro 50 mm",
+     "camera": "fija",
+     "action": "Valeria lo encara",
+     "line": "1",
+     "intent": "interrogar",
+     "sound": "viento",
+     "clip": "E5-C1"
+    },
+    {
+     "n": 3,
+     "dur": 2.8,
+     "shot": "sobre el hombro 50 mm",
+     "camera": "fija",
+     "action": "Yeison se rasca la oreja",
+     "line": "2",
+     "intent": "mentir mal",
+     "sound": "viento",
+     "clip": "E5-C2"
+    },
+    {
+     "n": 4,
+     "dur": 3.6,
+     "shot": "MCU 50 mm",
+     "camera": "empuje lento",
+     "action": "Valeria da un paso",
+     "line": "3",
+     "intent": "presionar",
+     "sound": "viento",
+     "clip": "E5-C1"
+    },
+    {
+     "n": 5,
+     "dur": 3.6,
+     "shot": "MCU 50 mm",
+     "camera": "fija",
+     "action": "Yeison sonríe de más",
+     "line": "4",
+     "intent": "defenderse",
+     "sound": "viento",
+     "clip": "E5-C2"
+    },
+    {
+     "n": 6,
+     "dur": 1.5,
+     "shot": "CU 85 mm",
+     "camera": "fija",
+     "action": "Valeria truena el chicle",
+     "line": null,
+     "intent": "duda",
+     "sound": "chicle",
+     "clip": "E5-C3"
+    },
+    {
+     "n": 7,
+     "dur": 2.4,
+     "shot": "MCU 50 mm",
+     "camera": "fija",
+     "action": "Valeria lo estudia",
+     "line": "5",
+     "intent": "desconfiar",
+     "sound": "viento",
+     "clip": "E5-C3"
+    },
+    {
+     "n": 8,
+     "dur": 4.0,
+     "shot": "general 28 mm",
+     "camera": "travelling lateral lento",
+     "action": "Respiro: los dos en el borde, ciudad al atardecer",
+     "line": null,
+     "intent": "pausa",
+     "sound": "música suave, ciudad",
+     "clip": "E5-C5"
+    },
+    {
+     "n": 9,
+     "dur": 4.0,
+     "shot": "CU 85 mm",
+     "camera": "fija",
+     "action": "Él la mira; ella mira la ciudad",
+     "line": null,
+     "intent": "amor callado",
+     "sound": "música suave",
+     "clip": "E5-C5"
+    },
+    {
+     "n": 10,
+     "dur": 3.6,
+     "shot": "CU 85 mm",
+     "camera": "fija",
+     "action": "Yeison se pasa el peine por la ceja",
+     "line": "6",
+     "intent": "coquetear",
+     "sound": "música baja",
+     "clip": "E5-C4"
+    },
+    {
+     "n": 11,
+     "dur": 1.6,
+     "shot": "MCU 50 mm",
+     "camera": "fija",
+     "action": "Valeria lo mira confundida",
+     "line": "7",
+     "intent": "desarmar",
+     "sound": "silencio",
+     "clip": "E5-C3"
+    },
+    {
+     "n": 12,
+     "dur": 2.0,
+     "shot": "a ras de suelo 24 mm",
+     "camera": "fija",
+     "action": "Un chihuahua aparece y ladra",
+     "line": null,
+     "intent": "sorpresa",
+     "sound": "ladrido",
+     "clip": "E5-C6"
+    },
+    {
+     "n": 13,
+     "dur": 1.5,
+     "shot": "inserto a ras de suelo 50 mm",
+     "camera": "fija",
+     "action": "El chihuahua ladea la cabeza",
+     "line": null,
+     "intent": "absurdo",
+     "sound": "gruñido chiquito",
+     "clip": "E5-C6"
+    },
+    {
+     "n": 14,
+     "dur": 2.2,
+     "shot": "plano a dos 35 mm",
+     "camera": "cámara en mano",
+     "action": "Valeria salta a los brazos de Yeison",
+     "line": "8",
+     "intent": "pánico",
+     "sound": "ladridos",
+     "clip": "E5-C6"
+    },
+    {
+     "n": 15,
+     "dur": 2.4,
+     "shot": "CU 85 mm",
+     "camera": "fija",
+     "action": "Yeison la carga, sorprendido",
+     "line": "9",
+     "intent": "felicidad",
+     "sound": "ladridos",
+     "clip": "E5-C7"
+    },
+    {
+     "n": 16,
+     "dur": 2.0,
+     "shot": "plano a dos 35 mm",
+     "camera": "fija",
+     "action": "Valeria, todavía en sus brazos, le advierte",
+     "line": "10",
+     "intent": "orgullo",
+     "sound": "ladrido lejano",
+     "clip": "E5-C6"
+    },
+    {
+     "n": 17,
+     "dur": 2.5,
+     "shot": "CU 85 mm",
+     "camera": "empuje lento",
+     "action": "Yeison sonríe enorme, sin decir nada",
+     "line": null,
+     "intent": "remate",
+     "sound": "música sube",
+     "clip": "E5-C7"
+    }
+   ],
+   "summary": "Yeison no tiene coartada; Valeria le tiene pánico a un chihuahua.",
+   "words": 67
+  },
+  {
+   "id": "E6",
+   "thread": "D",
+   "duration": 45,
+   "place": "Lobby",
+   "time": "lunes, 9:00 p. m.",
+   "characters": [
+    "PJ_09",
+    "PJ_08",
+    "PJ_01"
+   ],
+   "lines": {
+    "1": {
+     "speaker": "JF",
+     "text": "Buenas noches. Que mi Dios me los bendiga."
+    },
+    "2": {
+     "speaker": "MI",
+     "text": "Cerrado, papi. El colmado abre a las seis."
+    },
+    "3": {
+     "speaker": "JF",
+     "text": "No vengo por plátanos. Vengo por don Efraín."
+    },
+    "4": {
+     "speaker": "E",
+     "text": "Don Efraín no está. Se fue… a Barranquilla."
+    },
+    "5": {
+     "speaker": "JF",
+     "text": "Raro. Lo vi en el en vivo del argentino."
+    },
+    "6": {
+     "speaker": "MI",
+     "text": "¡Ese muchacho! Le voy a quitar el wifi."
+    },
+    "7": {
+     "speaker": "JF",
+     "text": "Felicitaciones, don Efraín. Millonario y todo."
+    },
+    "8": {
+     "speaker": "E",
+     "text": "Eso es un chisme, mijo. Chisme de cubana."
+    },
+    "9": {
+     "speaker": "JF",
+     "text": "Yo no amenazo, yo recuerdo. Cuatro mil dólares."
+    },
+    "10": {
+     "speaker": "MI",
+     "text": "¿Cuatro mil? ¿Y mi pan fiado qué?"
+    },
+    "11": {
+     "speaker": "JF",
+     "text": "Qué bonito el Niño. ¿Y lo mío?"
+    }
+   },
+   "clips": [
+    {
+     "id": "E6-C1",
+     "type": "hablante",
+     "method": "Frames",
+     "model": "Quality",
+     "who": "JF",
+     "lines": [
+      1,
+      3
+     ],
+     "desc": "A ras de suelo: zapatos cruzan la reja, sube a Jhon Fredy con el casco, palillo en la boca"
+    },
+    {
+     "id": "E6-C2",
+     "type": "hablante",
+     "method": "Frames",
+     "model": "Quality",
+     "who": "MI",
+     "lines": [
+      2,
+      6
+     ],
+     "desc": "Mingui en la puerta del colmado, brazos en jarra"
+    },
+    {
+     "id": "E6-C3",
+     "type": "hablante",
+     "method": "Frames",
+     "model": "Quality",
+     "who": "E",
+     "lines": [
+      4,
+      8
+     ],
+     "desc": "Efraín asoma la cabeza detrás del pesebre del lobby"
+    },
+    {
+     "id": "E6-C4",
+     "type": "hablante",
+     "method": "Frames",
+     "model": "Quality",
+     "who": "JF",
+     "lines": [
+      5,
+      7
+     ],
+     "desc": "MCU de Jhon Fredy sonriendo, celular en la mano"
+    },
+    {
+     "id": "E6-C5",
+     "type": "hablante",
+     "method": "Frames",
+     "model": "Quality",
+     "who": "JF",
+     "lines": [
+      9
+     ],
+     "desc": "CU de Jhon Fredy, voz bajita; se persigna al final"
+    },
+    {
+     "id": "E6-C6",
+     "type": "hablante",
+     "method": "Frames",
+     "model": "Fast",
+     "who": "MI",
+     "lines": [
+      10
+     ],
+     "desc": "Mingui le habla bajito a Efraín, de lado"
+    },
+    {
+     "id": "E6-C7",
+     "type": "hablante",
+     "method": "Frames",
+     "model": "Quality",
+     "who": "JF",
+     "lines": [
+      11
+     ],
+     "desc": "Jhon Fredy levanta el Niño Dios de yeso del pesebre y lo admira"
+    }
+   ],
+   "shots": [
+    {
+     "n": 1,
+     "dur": 2.0,
+     "shot": "inserto a ras de suelo 24 mm",
+     "camera": "paneo vertical",
+     "action": "Zapatos cruzan la reja; el casco se balancea",
+     "line": null,
+     "intent": "amenaza",
+     "sound": "moto apagándose",
+     "clip": "E6-C1"
+    },
+    {
+     "n": 2,
+     "dur": 3.2,
+     "shot": "contrapicado 24 mm",
+     "camera": "empuje lento",
+     "action": "Jhon Fredy entra al lobby",
+     "line": "1",
+     "intent": "cortesía",
+     "sound": "pasos",
+     "clip": "E6-C1"
+    },
+    {
+     "n": 3,
+     "dur": 3.2,
+     "shot": "MCU 50 mm",
+     "camera": "fija",
+     "action": "Mingui se planta en la puerta del colmado",
+     "line": "2",
+     "intent": "proteger",
+     "sound": "bachata baja",
+     "clip": "E6-C2"
+    },
+    {
+     "n": 4,
+     "dur": 3.2,
+     "shot": "MCU 50 mm",
+     "camera": "fija",
+     "action": "Jhon Fredy sonríe",
+     "line": "3",
+     "intent": "ir al grano",
+     "sound": "silencio",
+     "clip": "E6-C1"
+    },
+    {
+     "n": 5,
+     "dur": 1.6,
+     "shot": "CU 85 mm",
+     "camera": "fija",
+     "action": "Efraín asoma detrás del pesebre",
+     "line": null,
+     "intent": "miedo",
+     "sound": "pitido leve",
+     "clip": "E6-C3"
+    },
+    {
+     "n": 6,
+     "dur": 3.2,
+     "shot": "CU 85 mm",
+     "camera": "fija",
+     "action": "Efraín habla escondido",
+     "line": "4",
+     "intent": "mentir",
+     "sound": "silencio",
+     "clip": "E6-C3"
+    },
+    {
+     "n": 7,
+     "dur": 3.6,
+     "shot": "MCU 50 mm",
+     "camera": "fija",
+     "action": "Jhon Fredy muestra el celular",
+     "line": "5",
+     "intent": "atrapar",
+     "sound": "silencio",
+     "clip": "E6-C4"
+    },
+    {
+     "n": 8,
+     "dur": 3.2,
+     "shot": "MCU 50 mm",
+     "camera": "fija",
+     "action": "Mingui se indigna",
+     "line": "6",
+     "intent": "rabia",
+     "sound": "bachata",
+     "clip": "E6-C2"
+    },
+    {
+     "n": 9,
+     "dur": 2.4,
+     "shot": "MCU 50 mm",
+     "camera": "fija",
+     "action": "Jhon Fredy aplaude despacio",
+     "line": "7",
+     "intent": "ironía",
+     "sound": "aplausos",
+     "clip": "E6-C4"
+    },
+    {
+     "n": 10,
+     "dur": 3.2,
+     "shot": "CU 85 mm",
+     "camera": "fija",
+     "action": "Efraín sale a medias, se toca el audífono",
+     "line": "8",
+     "intent": "minimizar",
+     "sound": "pitido",
+     "clip": "E6-C3"
+    },
+    {
+     "n": 11,
+     "dur": 3.2,
+     "shot": "CU 85 mm",
+     "camera": "empuje lento",
+     "action": "Jhon Fredy, bajito",
+     "line": "9",
+     "intent": "amenazar",
+     "sound": "silencio",
+     "clip": "E6-C5"
+    },
+    {
+     "n": 12,
+     "dur": 2.8,
+     "shot": "MCU 50 mm",
+     "camera": "fija",
+     "action": "Mingui, de lado, a Efraín",
+     "line": "10",
+     "intent": "reclamo cómico",
+     "sound": "silencio",
+     "clip": "E6-C6"
+    },
+    {
+     "n": 13,
+     "dur": 2.0,
+     "shot": "CU 85 mm",
+     "camera": "fija",
+     "action": "Jhon Fredy se persigna",
+     "line": null,
+     "intent": "amenaza",
+     "sound": "silencio",
+     "clip": "E6-C5"
+    },
+    {
+     "n": 14,
+     "dur": 1.9,
+     "shot": "inserto 85 mm",
+     "camera": "fija",
+     "action": "La mano con quemadura levanta el Niño Dios",
+     "line": null,
+     "intent": "pista",
+     "sound": "yeso sobre madera",
+     "clip": "E6-C7"
+    },
+    {
+     "n": 15,
+     "dur": 2.8,
+     "shot": "CU 85 mm",
+     "camera": "fija",
+     "action": "Jhon Fredy admira la estatua",
+     "line": "11",
+     "intent": "remate",
+     "sound": "silencio",
+     "clip": "E6-C7"
+    },
+    {
+     "n": 16,
+     "dur": 1.5,
+     "shot": "CU 85 mm",
+     "camera": "fija",
+     "action": "Efraín frunce el ceño, como si recordara algo",
+     "line": null,
+     "intent": "duda",
+     "sound": "pitido leve",
+     "clip": "E6-C3"
+    },
+    {
+     "n": 17,
+     "dur": 2.0,
+     "shot": "CU 85 mm",
+     "camera": "fija",
+     "action": "Jhon Fredy sonríe con el Niño, palillo en la boca",
+     "line": null,
+     "intent": "amenaza dulce",
+     "sound": "golpe musical",
+     "clip": "E6-C7"
+    }
+   ],
+   "summary": "El cobrador sabe del premio; el Niño Dios pasa por sus manos.",
+   "words": 85
+  },
+  {
+   "id": "E7",
+   "thread": "A",
+   "duration": 35,
+   "place": "Caseta del portero",
+   "time": "lunes, 11:00 p. m.",
+   "characters": [
+    "PJ_02",
+    "PJ_01"
+   ],
+   "lines": {
+    "1": {
+     "speaker": "V",
+     "text": "Las cámaras de la caseta graban, ¿verdad?"
+    },
+    "2": {
+     "speaker": "E",
+     "text": "Esa cámara es de adorno, mija. Como el Niño."
+    },
+    "3": {
+     "speaker": "V",
+     "text": "Pues el adorno grabó. Tres y diez."
+    },
+    "4": {
+     "speaker": "V",
+     "text": "Guayabera beige. Bolígrafo en el bolsillo."
+    },
+    "5": {
+     "speaker": "V",
+     "text": "Don Efraín… ¿dónde estaba usted a las tres y diez?"
+    },
+    "6": {
+     "speaker": "E",
+     "text": "¿Ah? No le escucho. El audífono…"
+    }
+   },
+   "clips": [
+    {
+     "id": "E7-C1",
+     "type": "hablante",
+     "method": "Frames",
+     "model": "Quality",
+     "who": "V",
+     "lines": [
+      1,
+      3
+     ],
+     "desc": "Sobre el hombro de Valeria, iluminada por un monitor de seguridad viejo"
+    },
+    {
+     "id": "E7-C2",
+     "type": "hablante",
+     "method": "Frames",
+     "model": "Quality",
+     "who": "E",
+     "lines": [
+      2
+     ],
+     "desc": "Efraín en la puerta de la caseta, sonrisa forzada, sudor"
+    },
+    {
+     "id": "E7-C3",
+     "type": "insert",
+     "method": "Ingredients",
+     "model": "Fast",
+     "who": "—",
+     "lines": [],
+     "desc": "Monitor de seguridad granulado: un dedo rebobina; un hombre de guayabera beige entra de espaldas y toma la caja; la imagen se congela"
+    },
+    {
+     "id": "E7-C4",
+     "type": "hablante",
+     "method": "Frames",
+     "model": "Quality",
+     "who": "V",
+     "lines": [
+      4,
+      5
+     ],
+     "desc": "CU de Valeria que se gira lento hacia Efraín"
+    },
+    {
+     "id": "E7-C5",
+     "type": "insert",
+     "method": "Ingredients",
+     "model": "Fast",
+     "who": "—",
+     "lines": [],
+     "desc": "Inserto: bolígrafo en el bolsillo de la guayabera beige; un dedo toca el audífono"
+    },
+    {
+     "id": "E7-C6",
+     "type": "hablante",
+     "method": "Frames",
+     "model": "Quality",
+     "who": "E",
+     "lines": [
+      6
+     ],
+     "desc": "ECU de Efraín, pita el audífono, mira a cámara"
+    }
+   ],
+   "shots": [
+    {
+     "n": 1,
+     "dur": 1.5,
+     "shot": "inserto 100 mm",
+     "camera": "fija",
+     "action": "Un dedo rebobina el grabador viejo",
+     "line": null,
+     "intent": "buscar",
+     "sound": "zumbido de equipo",
+     "clip": "E7-C3"
+    },
+    {
+     "n": 2,
+     "dur": 2.8,
+     "shot": "sobre el hombro 50 mm",
+     "camera": "fija",
+     "action": "Valeria mira el monitor",
+     "line": "1",
+     "intent": "tender trampa",
+     "sound": "zumbido",
+     "clip": "E7-C1"
+    },
+    {
+     "n": 3,
+     "dur": 3.6,
+     "shot": "MCU 50 mm",
+     "camera": "fija",
+     "action": "Efraín sonríe forzado en la puerta",
+     "line": "2",
+     "intent": "despistar",
+     "sound": "ventilador",
+     "clip": "E7-C2"
+    },
+    {
+     "n": 4,
+     "dur": 2.8,
+     "shot": "sobre el hombro 50 mm",
+     "camera": "empuje lento",
+     "action": "Valeria no se voltea",
+     "line": "3",
+     "intent": "atrapar",
+     "sound": "zumbido",
+     "clip": "E7-C1"
+    },
+    {
+     "n": 5,
+     "dur": 4.0,
+     "shot": "inserto pantalla 50 mm",
+     "camera": "fija",
+     "action": "Monitor: hombre de guayabera entra de espaldas y toma la caja",
+     "line": null,
+     "intent": "revelación",
+     "sound": "estática",
+     "clip": "E7-C3"
+    },
+    {
+     "n": 6,
+     "dur": 1.5,
+     "shot": "CU 85 mm",
+     "camera": "fija",
+     "action": "Valeria entrecierra los ojos",
+     "line": null,
+     "intent": "conclusión",
+     "sound": "silencio",
+     "clip": "E7-C4"
+    },
+    {
+     "n": 7,
+     "dur": 2.4,
+     "shot": "CU 85 mm",
+     "camera": "fija",
+     "action": "Valeria, sin mirarlo",
+     "line": "4",
+     "intent": "describir",
+     "sound": "silencio",
+     "clip": "E7-C4"
+    },
+    {
+     "n": 8,
+     "dur": 1.5,
+     "shot": "inserto 100 mm",
+     "camera": "fija",
+     "action": "Bolígrafo en el bolsillo de la guayabera",
+     "line": null,
+     "intent": "prueba",
+     "sound": "golpe grave",
+     "clip": "E7-C5"
+    },
+    {
+     "n": 9,
+     "dur": 2.0,
+     "shot": "CU 85 mm",
+     "camera": "fija",
+     "action": "Efraín traga saliva, suda",
+     "line": null,
+     "intent": "culpa",
+     "sound": "respiración",
+     "clip": "E7-C2"
+    },
+    {
+     "n": 10,
+     "dur": 4.0,
+     "shot": "CU 85 mm",
+     "camera": "empuje lento",
+     "action": "Valeria se gira despacio hacia él",
+     "line": "5",
+     "intent": "acusar",
+     "sound": "silencio",
+     "clip": "E7-C4"
+    },
+    {
+     "n": 11,
+     "dur": 1.5,
+     "shot": "inserto 100 mm",
+     "camera": "fija",
+     "action": "Su dedo toca el audífono",
+     "line": null,
+     "intent": "evadir",
+     "sound": "roce",
+     "clip": "E7-C5"
+    },
+    {
+     "n": 12,
+     "dur": 2.4,
+     "shot": "ECU 100 mm",
+     "camera": "fija",
+     "action": "Efraín se hace el sordo",
+     "line": "6",
+     "intent": "huir",
+     "sound": "pitido",
+     "clip": "E7-C6"
+    },
+    {
+     "n": 13,
+     "dur": 2.0,
+     "shot": "inserto pantalla 50 mm",
+     "camera": "fija",
+     "action": "La imagen del monitor se congela en el hombre de guayabera",
+     "line": null,
+     "intent": "pregunta",
+     "sound": "estática corta",
+     "clip": "E7-C3"
+    },
+    {
+     "n": 14,
+     "dur": 3.0,
+     "shot": "ECU 100 mm",
+     "camera": "empuje lento",
+     "action": "Pita el audífono; Efraín mira a cámara",
+     "line": null,
+     "intent": "cliffhanger",
+     "sound": "pitido y golpe final",
+     "clip": "E7-C6"
+    }
+   ],
+   "summary": "La cámara apunta a Efraín.",
+   "words": 45
+  }
+ ],
+ "checks": {
+  "duracion_total": 300,
+  "palabras": 447,
+  "planos": 114,
+  "clips": 45,
+  "mediana_plano": 2.5,
+  "palabras_por_escena": {
+   "E1": 39,
+   "E2": 75,
+   "E3": 66,
+   "E4": 70,
+   "E5": 67,
+   "E6": 85,
+   "E7": 45
+  },
+  "errores": []
+ }
+}
