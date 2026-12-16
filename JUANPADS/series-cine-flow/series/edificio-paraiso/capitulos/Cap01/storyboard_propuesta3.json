@@ -1,0 +1,194 @@
+{
+  "project_type": "cinematic_series_episode_storyboard",
+  "serie_id": "edificio-paraiso",
+  "episode": 1,
+  "title": "Doce sospechosos",
+  "target_duration_seconds": 300,
+  "panel_aspect_ratio": "9:16",
+  "sheet": "ONE single image: 12 vertical 9:16 panels in a 4x3 grid (4 columns, 3 rows), thin black gutters, reading left-to-right, top-to-bottom",
+  "era": "December 2026, Panama City, working-class neighborhood: humid heat, sweat, ceiling fans, iron bars, peeling mint-green 1960s building, cheap Christmas lights, motorcycles. No real brands.",
+  "visual_style": "Photoreal live-action feature film, vertical 9:16: real human skin with pores and natural asymmetry, lived-in sweaty tropical wardrobe, anamorphic-style lens, shallow depth of field, motivated practical light (fluorescent tubes, sodium street lamps, window sun), rich contrast, fine film grain, over-the-shoulder framing with foreground elements.",
+  "cast_map": [
+    {
+      "id": "PJ_01",
+      "name": "Don Efraín Mosquera",
+      "look": "EFRAIN: 63-year-old dark-skinned Afro-Colombian man, short and pot-bellied, bald top with short white sides, white three-day stubble, gold front tooth, beige hearing aid in left ear, beige guayabera shirt with a pen in the pocket, grey trousers"
+    },
+    {
+      "id": "PJ_02",
+      "name": "Valeria Ríos",
+      "look": "VALERIA: 34-year-old tan-skinned Mexican woman, athletic, scar cutting through her left eyebrow, long thick black braid over right shoulder, small mole under right eye, worn orange delivery jacket over black t-shirt, jeans"
+    },
+    {
+      "id": "PJ_03",
+      "name": "Nico Bermúdez",
+      "look": "NICO: 29-year-old pale-tanned Argentine man, tall and skinny, bleached blond curls with dark roots, thin pencil mustache, gap between front teeth, open turquoise palm-print shirt over white tee, sunglasses on his head, always holding a phone"
+    },
+    {
+      "id": "PJ_04",
+      "name": "Doña Caridad Valdés",
+      "look": "CARIDAD: 71-year-old fair rosy-skinned Cuban woman, short and stout, huge round red-framed glasses, pink hair rollers in dyed auburn hair, big mole on her chin, yellow floral housecoat with white apron, binoculars around her neck"
+    },
+    {
+      "id": "PJ_05",
+      "name": "Yeison Arteaga",
+      "look": "YEISON: 24-year-old light-brown-skinned Venezuelan man, very tall and skinny, big ears, low fade haircut with a lightning-bolt design, two shaved lines in right eyebrow, 'MAMA YOLI' tattoo on forearm, red tank top, black trousers, comb behind his ear"
+    },
+    {
+      "id": "PJ_06",
+      "name": "Mariela Cedeño",
+      "look": "MARIELA: 41-year-old brown-skinned Panamanian woman, tall, thin and rigid, tight black bun with a white streak at the front, pencil behind her ear, intense red lipstick, crisp white blouse, navy pencil skirt, clipboard and a huge keyring"
+    },
+    {
+      "id": "PJ_07",
+      "name": "Licenciado Rodrigo Saldaña",
+      "look": "SALDANA: 52-year-old Peruvian lawyer, medium build with a belly, slicked-back grey hair, thin gold glasses, big signet ring on his pinky, light beige suit with sweat stains, mustard tie, old leather briefcase"
+    },
+    {
+      "id": "PJ_08",
+      "name": "Mingui Peralta",
+      "look": "MINGUI: 45-year-old Black Dominican woman, big and curvy, green-and-orange patterned headwrap, huge gold hoop earrings, fuchsia dress, loud head-back laugh"
+    }
+  ],
+  "panels_sequence": [
+    {
+      "panel": 1,
+      "scene": "E1",
+      "thread": "A",
+      "shot": "insert, 100mm",
+      "camera": "fast push-in",
+      "action": "EFRAIN's hands open an empty cookie tin",
+      "location": "old 1960s apartment building lobby in Panama City: grey granite floor, rusty mailboxes, small Christmas nativity scene with a plaster baby Jesus statue in the corner, doorman booth with an old TV, ceiling fan, night",
+      "grade": "verde de tubo fluorescente y rojo de luz de Navidad, sombras duras",
+      "emotion": "horror"
+    },
+    {
+      "panel": 2,
+      "scene": "E1",
+      "thread": "A",
+      "shot": "low angle, 24mm",
+      "camera": "static",
+      "action": "VALERIA locks the lobby gate with a heavy chain and padlock, staring at the camera",
+      "location": "old 1960s apartment building lobby in Panama City: grey granite floor, rusty mailboxes, small Christmas nativity scene with a plaster baby Jesus statue in the corner, doorman booth with an old TV, ceiling fan, night",
+      "grade": "verde de tubo fluorescente y rojo de luz de Navidad, sombras duras",
+      "emotion": "determination"
+    },
+    {
+      "panel": 3,
+      "scene": "E2",
+      "thread": "A",
+      "shot": "over-the-shoulder close-up, 50mm",
+      "camera": "static",
+      "action": "CARIDAD offers a tiny coffee cup to VALERIA across a folding table, binoculars around her neck",
+      "location": "old 1960s apartment building lobby in Panama City: grey granite floor, rusty mailboxes, small Christmas nativity scene with a plaster baby Jesus statue in the corner, doorman booth with an old TV, ceiling fan, morning",
+      "grade": "verde de tubo fluorescente y rojo de luz de Navidad, sombras duras",
+      "emotion": "sweet poison"
+    },
+    {
+      "panel": 4,
+      "scene": "E2",
+      "thread": "A",
+      "shot": "close-up, 85mm",
+      "camera": "static",
+      "action": "VALERIA's unimpressed face, scar on eyebrow, cracking her gum",
+      "location": "old 1960s apartment building lobby in Panama City: grey granite floor, rusty mailboxes, small Christmas nativity scene with a plaster baby Jesus statue in the corner, doorman booth with an old TV, ceiling fan, morning",
+      "grade": "verde de tubo fluorescente y rojo de luz de Navidad, sombras duras",
+      "emotion": "suspicion"
+    },
+    {
+      "panel": 5,
+      "scene": "E3",
+      "thread": "B",
+      "shot": "medium shot, 35mm",
+      "camera": "handheld",
+      "action": "NICO being interrogated while streaming the interrogation on his phone",
+      "location": "old 1960s apartment building lobby in Panama City: grey granite floor, rusty mailboxes, small Christmas nativity scene with a plaster baby Jesus statue in the corner, doorman booth with an old TV, ceiling fan, morning",
+      "grade": "dorado cálido de tarde, colores saturados del colmado",
+      "emotion": "comic narcissism"
+    },
+    {
+      "panel": 6,
+      "scene": "E4",
+      "thread": "C",
+      "shot": "over-the-shoulder, 50mm",
+      "camera": "slow push-in",
+      "action": "MARIELA crosses her arms as SALDANA enters, wiping his glasses with his tie",
+      "location": "small administration office with a dripping window air conditioner, filing cabinets, building blueprints, cold fluorescent light, day",
+      "grade": "azul frío y blanco de oficina con aire acondicionado",
+      "emotion": "alliance of interests"
+    },
+    {
+      "panel": 7,
+      "scene": "E4",
+      "thread": "C",
+      "shot": "close-up, 85mm",
+      "camera": "static",
+      "action": "SALDANA smiling, signet ring raised, sweat on his forehead",
+      "location": "small administration office with a dripping window air conditioner, filing cabinets, building blueprints, cold fluorescent light, day",
+      "grade": "azul frío y blanco de oficina con aire acondicionado",
+      "emotion": "slick menace"
+    },
+    {
+      "panel": 8,
+      "scene": "E5",
+      "thread": "A",
+      "shot": "wide, 28mm",
+      "camera": "slow lateral dolly",
+      "action": "VALERIA questions YEISON among hanging laundry, he holds his comb like a microphone",
+      "location": "rooftop with water tanks, laundry lines with colorful clothes, Panama City skyline at dusk",
+      "grade": "verde de tubo fluorescente y rojo de luz de Navidad, sombras duras",
+      "emotion": "nervous romance"
+    },
+    {
+      "panel": 9,
+      "scene": "E5",
+      "thread": "A",
+      "shot": "close-up, 85mm",
+      "camera": "static",
+      "action": "YEISON looks at VALERIA while she looks at the skyline, silent",
+      "location": "rooftop with water tanks, laundry lines with colorful clothes, Panama City skyline at dusk",
+      "grade": "verde de tubo fluorescente y rojo de luz de Navidad, sombras duras",
+      "emotion": "tender pause"
+    },
+    {
+      "panel": 10,
+      "scene": "E6",
+      "thread": "D",
+      "shot": "two-shot, 35mm",
+      "camera": "static",
+      "action": "MINGUI shows EFRAIN her handwritten debt notebook across the counter",
+      "location": "cramped ground-floor corner store: shelves of plantains, rum bottles without labels, hanging bags of chips, small speaker, handwritten debt notebook on the counter, night",
+      "grade": "naranja de farola de sodio, noche, contraluz de moto",
+      "emotion": "guilt and loyalty"
+    },
+    {
+      "panel": 11,
+      "scene": "E7",
+      "thread": "A",
+      "shot": "insert from above, 50mm",
+      "camera": "fast push-in",
+      "action": "VALERIA's hands pull an empty envelope out of her own orange delivery bag",
+      "location": "old 1960s apartment building lobby in Panama City: grey granite floor, rusty mailboxes, small Christmas nativity scene with a plaster baby Jesus statue in the corner, doorman booth with an old TV, ceiling fan, night",
+      "grade": "verde de tubo fluorescente y rojo de luz de Navidad, sombras duras",
+      "emotion": "shock"
+    },
+    {
+      "panel": 12,
+      "scene": "E7",
+      "thread": "A",
+      "shot": "close-up, 85mm",
+      "camera": "slow push-in",
+      "action": "VALERIA looks up at the camera, realizing someone is framing her",
+      "location": "old 1960s apartment building lobby in Panama City: grey granite floor, rusty mailboxes, small Christmas nativity scene with a plaster baby Jesus statue in the corner, doorman booth with an old TV, ceiling fan, night",
+      "grade": "verde de tubo fluorescente y rojo de luz de Navidad, sombras duras",
+      "emotion": "fear"
+    }
+  ],
+  "strict_rules": [
+    "No text, speech bubbles, subtitles, numbers, logos or watermarks.",
+    "Same faces and wardrobe for each character in every panel.",
+    "Every face clearly different from the others; no celebrity likeness.",
+    "Nothing that does not belong to the stated era.",
+    "No real brands."
+  ]
+}
