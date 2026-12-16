@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Dulce Aroma · video promo</title>
+<meta name="viewport" content="width=540">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Video vertical 9:16 de Dulce Aroma (540x960 CSS px, se graba a 1080x1920).
+   render(t) dibuja el cuadro del segundo t; audio.py usa los mismos tiempos. Cierra con el logo de JR Clic Anuncios. */
+:root{--gold:#d9b25f;--gold2:#f3dc9a;--gold3:#8a6a2e;--bg:#16110c;--card:#221a12;--cream:#f5ead2;--wa:#25d366}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:540px;height:960px;overflow:hidden;background:#000;font-family:Montserrat,system-ui,sans-serif}
+#stage{position:relative;width:540px;height:960px;overflow:hidden}
+.sc{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.sc.dark{background:radial-gradient(90% 60% at 50% 55%,#4a3519 0%,#22180e 50%,var(--bg) 100%);color:var(--cream)}
+.sc.gold{background:radial-gradient(110% 80% at 50% 45%,#f7e3a8 0%,var(--gold) 55%,#a37d34 100%);color:#2a1d0e}
+.sc.cream{background:radial-gradient(110% 80% at 50% 55%,#fffaf0 0%,#f5ead2 60%,#e6d3a8 100%);color:#2a1d0e}
+.rings{position:absolute;left:50%;top:58%;width:900px;height:900px;translate:-50% -50%;border-radius:50%;
+ background:repeating-radial-gradient(circle,transparent 0 88px,currentColor 89px 90px);opacity:.07;pointer-events:none}
+.sp{position:absolute;color:var(--gold2);font-size:18px;pointer-events:none}
+.cream .sp,.gold .sp{color:#fff}
+.head{position:absolute;left:0;right:0;top:86px;text-align:center;font-family:Cinzel;font-weight:900;text-transform:uppercase;line-height:1.08;z-index:3}
+.head .l{display:block;font-size:36px;letter-spacing:1px}
+.dark .head .l{color:#fff}.cream .head .l,.gold .head .l{color:#2a1d0e}
+.head .a .w{background:linear-gradient(180deg,var(--gold2),var(--gold) 50%,var(--gold3));-webkit-background-clip:text;color:transparent!important}
+.cream .head .a .w,.gold .head .a .w{background:none;color:#7a5a1e!important}
+.gold .head .a .w{color:#fff!important}
+.head .w{display:inline-block}
+.mark{position:absolute;right:20px;top:20px;width:58px;height:58px;border-radius:50%;z-index:4;box-shadow:0 0 0 2px #d9b25f88}
+/* frasco sobre disco blanco, como en el catálogo */
+.disc{position:absolute;border-radius:50%;background:#fff;box-shadow:0 0 0 7px #d9b25f66,0 0 70px #d9b25f66;display:grid;place-items:center;overflow:hidden}
+.disc img{max-height:78%;max-width:70%;mix-blend-mode:multiply}
+.ph{position:absolute;width:250px;height:510px;border-radius:44px;padding:9px;background:linear-gradient(145deg,#4a3a24,#120d08 40%,#3a2c18);box-shadow:0 0 0 1.5px #8a6a2e inset,0 40px 70px -25px #000c}
+.scr{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:var(--bg);color:var(--cream)}
+.scr:before{content:"";position:absolute;z-index:9;top:9px;left:50%;translate:-50%;width:78px;height:22px;background:#000;border-radius:14px}
+.bar{height:74px;padding:38px 12px 0;display:flex;align-items:center;gap:7px;border-bottom:1px solid #d9b25f33}
+.bar img{width:26px;height:26px;border-radius:50%}
+.bar b{font-family:Cinzel;color:var(--gold);font-size:12.5px}
+.cartb{margin-left:auto;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#2a1d0e;border-radius:20px;padding:4px 8px;font-size:9px;font-weight:800}
+.view{position:absolute;inset:74px 0 0;padding:9px}
+.tabs{display:flex;gap:4px;margin-bottom:7px}
+.tab{border:1px solid #d9b25f66;border-radius:20px;padding:4px 8px;font-size:8.5px;font-weight:700}
+.tab.on{background:var(--gold);color:#2a1d0e}
+.q{border:1px solid #d9b25f66;border-radius:20px;padding:6px 10px;font-size:9.5px;margin-bottom:7px;background:#221a12;height:26px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.card{background:var(--card);border:1px solid #d9b25f22;border-radius:10px;padding:5px}
+.card .im{background:#fff;border-radius:7px;height:72px;display:grid;place-items:center}
+.card .im img{max-height:64px;max-width:80%;mix-blend-mode:multiply}
+.card h3{font-family:Cinzel;font-size:9px;color:var(--gold2);margin:4px 0 0}
+.card .sz{display:flex;gap:3px;margin-top:4px}
+.card .sz span{flex:1;border:1px solid #d9b25f55;border-radius:6px;font-size:7px;text-align:center;padding:2px 0;line-height:1.2}
+.card .sz b{display:block;font-size:8px;color:var(--gold2)}
+.chip{position:absolute;display:flex;gap:8px;align-items:center;padding:12px 22px;border-radius:999px;font-weight:800;font-size:16px;box-shadow:0 14px 28px -10px #0008;white-space:nowrap;z-index:3}
+.chip svg{width:18px;height:18px}
+.gbtn{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#2a1d0e}
+.price{position:absolute;width:210px;border:2px solid var(--gold);border-radius:22px;background:#221a12ee;text-align:center;padding:16px 10px;box-shadow:0 30px 50px -20px #000}
+.price small{display:block;font:700 16px Montserrat;letter-spacing:2px;color:var(--cream)}
+.price b{display:block;font:900 46px/1.1 Cinzel;background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,var(--gold3));-webkit-background-clip:text;color:transparent}
+.toast{position:absolute;left:14px;right:14px;bottom:70px;background:var(--gold);color:#2a1d0e;border-radius:20px;padding:7px 10px;font-size:9.5px;font-weight:800;text-align:center;z-index:5}
+.bub{background:#fff;color:#111;border-radius:12px 12px 3px 12px;padding:8px;font-size:9.5px;line-height:1.35;box-shadow:0 1px 2px #0002;margin-left:auto;max-width:92%;background:#d9fdd3}
+.gift{position:absolute;left:150px;top:420px;width:240px;height:220px}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const lerp=(a,b,x)=>a+(b-a)*x;
+const css=(el,o)=>{for(const k in o)el.style[k]=o[k]};
+const P=n=>`assets/perfumes/${n}.png`;
+const LOGO='assets/logo-dulce-aroma.png';
+const WA='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg>';
+const disc=(id,img,size,x,y)=>`<div class="disc" id="${id}" style="width:${size}px;height:${size}px;left:${x}px;top:${y}px"><img src="${P(img)}" alt=""></div>`;
+const sparks=n=>{let h='',s=5;for(let i=0;i<n;i++){s=(s*9301+49297)%233280;const x=s/233280*100;s=(s*9301+49297)%233280;const y=s/233280*100;h+=`<span class="sp" data-k="${i}" style="left:${x}%;top:${y}%">✦</span>`}return h};
+const head=(lines,top=86)=>`<div class="head" style="top:${top}px">${lines.map(l=>`<span class="l${l[1]?' a':''}">${l[0].split(' ').map(w=>`<span class="w">${w}</span>`).join(' ')}</span>`).join('')}</div>`;
+const mark=`<img class="mark" src="${LOGO}" alt="">`;
+const cards=[['vicaro','Vicaro'],['explosiva','Explosiva'],['kurat','Kurat'],['valeria','Valeria'],['wild-deep','Wild Deep'],['pink-dune','Pink Dune']];
+const grid=`<div class="grid">${cards.map((c,i)=>`<div class="card" data-i="${i}"><div class="im"><img src="${P(c[0])}"></div><h3>${c[1]}</h3><div class="sz"><span>50 ml<b>$14.99</b></span><span class="s100">100 ml<b>$19.99</b></span></div></div>`).join('')}</div>`;
+const scr=inner=>`<div class="bar"><img src="${LOGO}"><b>Dulce Aroma</b><span class="cartb">🛍 Pedido (<span class="cc">0</span>)</span></div><div class="view">${inner}</div>`;
+// arco de frascos del carrusel
+const ARC=['vicaro','explosiva','veros','gold','kurat','valeria','milxmil','pink-dune','wild-deep','godina','diore','gloria-por-siempre'];
+
+const S=[
+ [0,4.8,'dark',`<div class="rings"></div>${sparks(16)}
+  ${head([['¿Te encantan los'],['grandes perfumes?']],90)}
+  ${disc('d1a','kurat',190,175,390)}${disc('d1b','explosiva',130,40,560)}${disc('d1c','wild-deep',130,370,560)}
+  <div id="h1" style="position:absolute;left:0;right:0;top:760px;text-align:center;font:900 40px/1.1 Cinzel;color:#fff">Tu aroma,<br><span style="background:linear-gradient(180deg,#f3dc9a,#d9b25f 55%,#8a6a2e);-webkit-background-clip:text;color:transparent">tu esencia.</span></div>`],
+ [4.8,7,'gold',`<div class="rings"></div>${sparks(14)}
+  <div id="lg2" style="position:absolute;left:120px;top:250px;width:300px;height:300px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 8px #fff8,0 40px 80px -20px #0009"><img src="${LOGO}" style="width:100%;height:100%" alt=""></div>
+  <div id="t2" style="position:absolute;left:0;right:0;top:600px;text-align:center;font:900 52px Cinzel;color:#2a1d0e;letter-spacing:2px">DULCE AROMA</div>
+  <div id="t2b" style="position:absolute;left:0;right:0;top:664px;text-align:center;font:700 17px Montserrat;color:#2a1d0e;letter-spacing:6px">PERFUMES PERSONALES</div>`],
+ [7,12.2,'dark',`<div class="rings"></div>${sparks(16)}${mark}
+  <div id="n3" style="position:absolute;left:0;right:0;top:96px;text-align:center;font:900 120px/1 Cinzel;background:linear-gradient(180deg,#f3dc9a,#d9b25f 55%,#8a6a2e);-webkit-background-clip:text;color:transparent">+0</div>
+  <div id="n3b" style="position:absolute;left:0;right:0;top:226px;text-align:center;font:800 26px Cinzel;color:#fff;letter-spacing:2px">FRAGANCIAS</div>
+  <div id="n3c" style="position:absolute;left:0;right:0;top:268px;text-align:center;font:500 16px/1.4 Montserrat;color:var(--cream)">inspiradas en los grandes<br>perfumes del mundo</div>
+  <div id="arc3">${ARC.map((n,i)=>disc('a3'+i,n,120,0,0)).join('')}</div>`],
+ [12.2,15.2,'cream',`<div class="rings"></div>${sparks(12)}${mark}
+  ${head([['Para todos'],['los gustos',1]],100)}
+  ${[['HOMBRE','veros',300],['MUJER','gold',480],['UNISEX','kurat',660]].map((c,i)=>`<div id="g4${i}" style="position:absolute;left:60px;top:${c[2]}px;display:flex;align-items:center;gap:18px;background:#16110c;border-radius:100px;padding:10px 34px 10px 10px;box-shadow:0 20px 40px -18px #0008"><div class="disc" style="position:relative;width:110px;height:110px;box-shadow:0 0 0 4px #d9b25f88"><img src="${P(c[1])}"></div><span style="font:900 34px Cinzel;color:var(--gold2);letter-spacing:2px">${c[0]}</span></div>`).join('')}`],
+ [15.2,18.4,'dark',`<div class="rings"></div>${sparks(14)}
+  ${head([['Tu catálogo'],['digital',1]],90)}
+  <div class="ph" id="p5"><div class="scr">${scr(`<div class="tabs"><span class="tab on">Todos</span><span class="tab">Hombre</span><span class="tab">Mujer</span><span class="tab">Unisex</span></div><div class="q" id="q5"></div>${grid}`)}</div></div>
+  <div class="chip gbtn" id="c5">✦ Más de 600 opciones</div>`],
+ [18.4,25.2,'gold',`<div class="rings"></div>${sparks(14)}
+  ${head([['Precios'],['únicos',1]],90)}
+  <div class="price" id="pr6a" style="left:40px;top:330px"><small>50 ML</small><b>$14.99</b></div>
+  <div class="price" id="pr6b" style="left:290px;top:330px"><small>100 ML</small><b>$19.99</b></div>
+  ${disc('d6a','valeria',150,70,560)}${disc('d6b','vicaro',190,300,540)}
+  <div id="t6" style="position:absolute;left:0;right:0;top:800px;text-align:center;font:800 19px Montserrat;color:#2a1d0e">Elige el tamaño que prefieras</div>`],
+ [25.2,29,'cream',`<div class="rings"></div>${sparks(12)}${mark}
+  ${head([['Pide por'],['WhatsApp',1]],90)}
+  <div class="ph" id="p7"><div class="scr">
+   <div id="cat7" style="position:absolute;inset:0">${scr(`<div class="tabs"><span class="tab on">Todos</span><span class="tab">Hombre</span><span class="tab">Mujer</span></div>${grid}`)}<div class="toast" id="toast7">✓ Explosiva 100 ml agregado</div></div>
+   <div id="wa7" style="position:absolute;inset:0;background:#efe7de"><div style="height:74px;padding:38px 12px 0;background:#075e54;color:#fff;font:700 12px Montserrat;display:flex;gap:7px;align-items:center"><img src="${LOGO}" style="width:24px;height:24px;border-radius:50%">Dulce Aroma</div>
+    <div style="padding:12px"><div class="bub" id="b7">Hola Dulce Aroma, quiero hacer este pedido:<br>• Explosiva 100 ml — $19.99<br>• Vicaro 50 ml — $14.99<br><b>Total: $34.98</b> ✓✓</div>
+    <div id="b7b" style="background:#fff;color:#111;border-radius:12px 12px 12px 3px;padding:8px;font-size:9.5px;margin-top:8px;max-width:80%">¡Hola! Con gusto, ya preparamos tu pedido 💛</div></div></div>
+  </div></div>
+  <div class="chip" id="c7" style="background:var(--wa);color:#fff"><span style="width:20px;height:20px;display:inline-block">${WA}</span> Enviar pedido</div>`],
+ [29,31.8,'dark',`<div class="rings"></div>${sparks(22)}
+  ${head([['Este diciembre'],['regala aroma',1]],100)}
+  <svg class="gift" id="gift8" viewBox="0 0 240 220"><rect x="20" y="80" width="200" height="140" rx="10" fill="#8b1d2c"/><rect x="10" y="60" width="220" height="40" rx="8" fill="#a3263a"/><rect x="108" y="60" width="24" height="160" fill="#d9b25f"/><path d="M120 60c-30-40-70-30-56-6 8 13 56 6 56 6zm0 0c30-40 70-30 56-6-8 13-56 6-56 6z" fill="#f3dc9a" stroke="#d9b25f" stroke-width="4"/></svg>
+  ${disc('d8','pink-dune',150,195,330)}`],
+ [31.8,40.5,'dark',`<div class="rings"></div>${sparks(20)}
+  <div id="e1" style="position:absolute;left:130px;top:150px;width:280px;height:280px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 6px #d9b25f66,0 0 90px #d9b25f55"><img src="${LOGO}" style="width:100%;height:100%" alt=""></div>
+  <div id="e2" style="position:absolute;left:0;right:0;top:470px;text-align:center;font:900 46px Cinzel;color:#fff;letter-spacing:2px">DULCE <span style="background:linear-gradient(180deg,#f3dc9a,#d9b25f 55%,#8a6a2e);-webkit-background-clip:text;color:transparent">AROMA</span></div>
+  <div id="e3" style="position:absolute;left:0;right:0;top:530px;text-align:center;font:600 17px Montserrat;color:var(--cream);letter-spacing:4px">PERFUMES PERSONALES</div>
+  <div id="e4" style="position:absolute;left:0;right:0;top:585px;text-align:center;font:700 16px Montserrat;color:var(--gold2)">50 ml $14.99 · 100 ml $19.99</div>
+  <div id="e5" style="position:absolute;left:0;right:0;top:660px;display:flex;justify-content:center"><div class="chip" style="position:static;background:var(--wa);color:#fff;font-size:22px;padding:16px 30px"><span style="width:26px;height:26px;display:inline-block">${WA}</span> WhatsApp 0983 170 190</div></div>
+  <div id="e6" style="position:absolute;left:0;right:0;top:760px;display:flex;justify-content:center;gap:10px">${['kurat','explosiva','vicaro','valeria','gold'].map(n=>`<div class="disc" style="position:relative;width:70px;height:70px;box-shadow:0 0 0 3px #d9b25f88"><img src="${P(n)}"></div>`).join('')}</div>`],
+ [40.5,44,'jr',`<div style="position:absolute;inset:0;background:#fff"></div>
+  <div id="j0" style="position:absolute;left:0;right:0;top:330px;text-align:center;font:600 18px Montserrat;color:#888;letter-spacing:2px">CREADO POR</div>
+  <img id="j1" src="assets/logo-jr-clic-anuncios.png" style="position:absolute;left:40px;top:380px;width:460px" alt="JR Clic Anuncios">
+  <div id="ripple" style="position:absolute;width:20px;height:20px;border-radius:50%;border:3px solid #335eff"></div>`]
+];
+$('#stage').innerHTML=S.map((s,i)=>`<section class="sc ${s[2]}" id="s${i}">${s[3]}</section>`).join('');
+
+function words(sc,t,t0){sc.querySelectorAll('.head .w').forEach((w,i)=>{const k=eo(p(t,t0+i*.07,t0+i*.07+.45));css(w,{opacity:k,transform:`translateY(${(1-k)*26}px) scale(${lerp(.85,1,k)})`})})}
+function twinkle(sc,t){sc.querySelectorAll('.sp').forEach(s=>{const k=+s.dataset.k;const v=.5+.5*Math.sin(t*2.2+k*1.7);css(s,{opacity:.15+v*.85,transform:`scale(${.5+v*.7})`})})}
+function pop(el,t,t0,{x=null,y=null,float=0,r=0}={}){const k=p(t,t0,t0+.5),b=k?back(k):0;css(el,{opacity:cl(k*3),transform:`translateY(${Math.sin(t*2+r)*float}px) rotate(${r*(1-k)}deg) scale(${b})`});if(x!=null){el.style.left=x+'px';el.style.top=y+'px'}}
+function place(el,x,y,{rx=0,ry=0,rz=0,s=1}={}){css(el,{left:x+'px',top:y+'px',transform:`perspective(1400px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${s})`})}
+function cardsIn(root,t,t0){root.querySelectorAll('.card').forEach((c,i)=>{const k=eo(p(t,t0+i*.1,t0+i*.1+.4));css(c,{opacity:k,transform:`translateY(${(1-k)*20}px)`})})}
+
+const A=[
+ (t,sc)=>{twinkle(sc,t);words(sc,t,.2);
+  pop($('#d1a'),t,.6,{float:6});pop($('#d1b'),t,1,{float:5,r:-12});pop($('#d1c'),t,1.2,{float:5,r:12});
+  const k=eo(p(t,2.2,2.8));css($('#h1'),{opacity:k,transform:`translateY(${(1-k)*30}px)`});},
+ (t,sc)=>{twinkle(sc,t);const k=back(p(t,0,.7));css($('#lg2'),{transform:`scale(${k}) rotate(${(1-eo(p(t,0,1)))*-20}deg)`});
+  [['#t2',.5],['#t2b',.8]].forEach(([id,a])=>{const q=eo(p(t,a,a+.5));css($(id),{opacity:q,transform:`translateY(${(1-q)*20}px)`,letterSpacing:lerp(14,id==='#t2'?2:6,q)+'px'})});},
+ (t,sc)=>{twinkle(sc,t);$('#n3').textContent='+'+Math.round(600*eo(p(t,.2,2)));
+  css($('#n3'),{transform:`scale(${back(p(t,.1,.6))})`});
+  [['#n3b',.9],['#n3c',1.3]].forEach(([id,a])=>{const q=eo(p(t,a,a+.5));css($(id),{opacity:q,transform:`translateY(${(1-q)*20}px)`})});
+  // carrusel en arco que gira
+  const n=ARC.length,rot=t*.45;ARC.forEach((_,i)=>{const a=rot+i/n*Math.PI*2;const x=270+Math.sin(a)*230,y=600+Math.cos(a)*-90;const z=(Math.cos(a)+1)/2;const k=eo(p(t,.3+i*.06,.8+i*.06));
+   css($('#a3'+i),{left:(x-60)+'px',top:(y-60+(1-z)*-60)+'px',zIndex:Math.round(z*10),opacity:k*(.35+z*.65),transform:`scale(${(.55+z*.6)*k})`})});},
+ (t,sc)=>{twinkle(sc,t);words(sc,t,.1);[0,1,2].forEach(i=>{const k=eo(p(t,.4+i*.4,.9+i*.4));css($('#g4'+i),{opacity:k,transform:`translateX(${(1-k)*-500}px)`})});},
+ (t,sc)=>{twinkle(sc,t);words(sc,t,.1);
+  const e=eo(p(t,.05,.9));place($('#p5'),145,lerp(960,270,e),{ry:lerp(-25,-10,e)+Math.sin(t)*4,rx:lerp(20,4,e)});
+  cardsIn($('#p5'),t,.7);const q='Buscar: Kurat',nq=Math.round(q.length*p(t,1.6,2.4));$('#q5').textContent=q.slice(0,nq)||'Busca por nombre…';
+  pop($('#c5'),t,1.5,{x:120,y:835,float:3});},
+ (t,sc)=>{twinkle(sc,t);words(sc,t,.1);
+  pop($('#pr6a'),t,.6,{float:4,r:-8});pop($('#pr6b'),t,2.7,{float:4,r:8});
+  pop($('#d6a'),t,1,{float:5});pop($('#d6b'),t,3,{float:5});
+  const q=eo(p(t,4.4,4.9));css($('#t6'),{opacity:q,transform:`translateY(${(1-q)*20}px)`});},
+ (t,sc)=>{twinkle(sc,t);words(sc,t,.1);
+  const e=eo(p(t,.05,.8));place($('#p7'),145,lerp(960,260,e),{ry:Math.sin(t*1.1)*8,rx:lerp(20,4,e)});
+  cardsIn($('#p7'),t,.3);
+  const s100=$$('#p7 .card')[1].querySelector('.s100');s100.style.background=t>1&&t<1.4?'#d9b25f':'';s100.style.color=t>1&&t<1.4?'#2a1d0e':'';
+  const tk=eo(p(t,1.05,1.3))*(1-p(t,1.9,2.1));css($('#toast7'),{opacity:tk,transform:`translateY(${(1-tk)*20}px)`});
+  $$('#p7 .cc').forEach(c=>c.textContent=t>1.6?'2':t>1.1?'1':'0');
+  const w=eo(p(t,2,2.35));css($('#wa7'),{opacity:w,transform:`translateX(${(1-w)*100}%)`});
+  css($('#b7'),{transform:`scale(${t<2.3?0:back(p(t,2.3,2.65))})`,transformOrigin:'right bottom'});
+  css($('#b7b'),{transform:`scale(${t<3.1?0:back(p(t,3.1,3.4))})`,transformOrigin:'left bottom'});
+  pop($('#c7'),t,1.8,{x:150,y:835,float:3});},
+ (t,sc)=>{twinkle(sc,t);words(sc,t,.1);
+  const g=back(p(t,.4,.9));css($('#gift8'),{transform:`scale(${g})`});
+  const d=eo(p(t,.9,1.6));css($('#d8'),{opacity:cl(d*2),transform:`translateY(${(1-d)*120}px) scale(${lerp(.5,1,d)})`});},
+ (t,sc)=>{twinkle(sc,t);css($('#e1'),{transform:`scale(${back(p(t,.2,.8))}) rotate(${(1-eo(p(t,.2,1.2)))*-15}deg)`,opacity:cl(p(t,.2,.3))});
+  [['#e2',.6],['#e3',.9],['#e4',1.2],['#e5',2.6],['#e6',1.6]].forEach(([id,a])=>{const q=eo(p(t,a,a+.5));css($(id),{opacity:q,transform:`translateY(${(1-q)*24}px)`})});
+  $('#e5').style.scale=t>3.2?1+Math.sin((t-3.2)*5)*.03:1;},
+ (t,sc)=>{css($('#j1'),{transform:`scale(${back(p(t,.25,.8))})`,opacity:cl(p(t,.25,.4))});css($('#j0'),{opacity:eo(p(t,.6,1))});
+  const r=p(t,1.2,1.9);css($('#ripple'),{opacity:r>0&&r<1?1-r:0,transform:`translate(-50%,-50%) scale(${1+r*6})`,left:'170px',top:'512px'});}
+];
+
+const DUR=44;
+async function render(T){
+ S.forEach((s,i)=>{const sc=$('#s'+i);const on=T>=s[0]&&T<s[1]+.55;sc.style.visibility=on?'visible':'hidden';if(!on)return;
+  const lt=T-s[0];const k=i?eio(p(lt,0,.5)):1;sc.style.clipPath=k<1?`circle(${k*120}% at 50% 55%)`:'none';A[i](lt,sc)});
+}
+window.render=render;window.DUR=DUR;
+if(!location.search.includes('still')){const t0=performance.now();(function loop(){render(((performance.now()-t0)/1000)%DUR);requestAnimationFrame(loop)})()}
+</script>
+</body>
+</html>
