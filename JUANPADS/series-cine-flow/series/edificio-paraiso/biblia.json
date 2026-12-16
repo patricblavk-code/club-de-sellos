@@ -1,0 +1,595 @@
+{
+  "SERIE_ID": "edificio-paraiso",
+  "SERIE_TITLE": "EDIFICIO PARAÍSO",
+  "LOGLINE": "En un edificio viejo de Ciudad de Panamá, diez vecinos de seis países ganan la lotería con la 'vaca' de todos… y el billete desaparece. Faltan 90 días para cobrarlo y cualquiera puede ser el ladrón.",
+  "GENRE_MIX": {
+    "crimen": 45,
+    "comedia": 45,
+    "romance": 10
+  },
+  "LANG": "español",
+  "ACCENT": "mezcla: costeño colombiano, chilango, porteño, habanero, caraqueño, panameño, limeño, dominicano, paisa",
+  "FORMAT": "9:16 vertical completo, 1080x1920, 24 fps",
+  "VIDEO_TOOL": "Google Flow / Veo 3.1",
+  "EPISODE": 1,
+  "ERA_LOCK": {
+    "year_place": "diciembre de 2026, Ciudad de Panamá, barrio popular cerca del centro (calle inventada)",
+    "look": "calor húmedo, sudor, ventiladores de techo, rejas, edificio de 5 pisos de los años 60 con balcones de baldosa y pintura descascarada verde agua, lobby con piso de granito y buzones oxidados, colmado en la planta baja, luces de Navidad mal colgadas",
+    "tech": "celulares actuales, motos de reparto, aires acondicionados de ventana que gotean, cámaras de seguridad baratas",
+    "money": "dólares estadounidenses en efectivo; billete de lotería de papel con número de 4 cifras",
+    "forbidden": [
+      "marcas reales",
+      "logos de apps reales",
+      "policía con uniforme de otro país",
+      "nieve o ropa de invierno",
+      "autos de lujo en el barrio"
+    ],
+    "anachronistic_humor": "no"
+  },
+  "STYLE_LOCK": "Photoreal live-action feature film, vertical 9:16: real human skin with pores and natural asymmetry, lived-in sweaty tropical wardrobe, anamorphic-style lens, shallow depth of field, motivated practical light (fluorescent tubes, sodium street lamps, window sun), rich contrast, fine film grain, over-the-shoulder framing with foreground elements.",
+  "THREAD_GRADE": {
+    "A_crimen": "verde de tubo fluorescente y rojo de luz de Navidad, sombras duras",
+    "B_comedia": "dorado cálido de tarde, colores saturados del colmado",
+    "C_poder": "azul frío y blanco de oficina con aire acondicionado",
+    "D_deuda": "naranja de farola de sodio, noche, contraluz de moto"
+  },
+  "CAST_MAP": [
+    {
+      "id": "PJ_01",
+      "name": "Don Efraín Mosquera",
+      "age": 63,
+      "origin": "Colombia (Barranquilla, costeño)",
+      "role": "protagonista · conserje del edificio y guardián del billete",
+      "traits": [
+        "diente frontal de oro",
+        "barba de tres días completamente blanca",
+        "audífono beige en la oreja izquierda"
+      ],
+      "body": "bajo, barrigón, brazos fuertes, piel morena oscura",
+      "hair": "calvo arriba, canas cortas a los lados",
+      "wardrobe": "guayabera beige #D8C9A3 con bolígrafo en el bolsillo, pantalón gris #5A5A5A, chancletas de cuero",
+      "short_tag": "EFRAIN: 63-year-old dark-skinned Afro-Colombian man, short and pot-bellied, bald top with short white sides, white three-day stubble, gold front tooth, beige hearing aid in left ear, beige guayabera shirt with a pen in the pocket, grey trousers",
+      "wants": "cobrar su parte e irse a vivir frente al mar en Barranquilla",
+      "fears": "que lo echen del edificio y quedar solo",
+      "secret": "esa noche se emborrachó, escondió el billete para protegerlo y no recuerda dónde; además le debe 4 000 USD a un cobrador gota a gota",
+      "contradiction": "jura que tiene memoria de elefante y no recuerda dónde dejó las llaves",
+      "pressure": "habla más fuerte y culpa al audífono",
+      "tic": "se toca el audífono cuando miente",
+      "speech": {
+        "region": "costeño barranquillero",
+        "register": "popular, cariñoso",
+        "speed": "rápida",
+        "catchphrase": "¡Ajá, y entonces!",
+        "never_says": [
+          "disculpe usted",
+          "bro"
+        ],
+        "examples": [
+          "Yo no perdí nada, mija. El billete se perdió solo.",
+          "Ajá, ¿y yo tengo cara de ladrón? No me responda.",
+          "En cuarenta años no se me ha perdido ni un tornillo."
+        ]
+      },
+      "voice_tag": "warm raspy male voice, early 60s, fast, Colombian Caribbean coastal accent",
+      "voice": {
+        "provider": null,
+        "voice_id": null,
+        "settings": null,
+        "sample": null
+      }
+    },
+    {
+      "id": "PJ_02",
+      "name": "Valeria Ríos",
+      "age": 34,
+      "origin": "México (Ciudad de México)",
+      "role": "protagonista · repartidora en moto, expolicía, detective por su cuenta",
+      "traits": [
+        "cicatriz que corta la ceja izquierda",
+        "trenza larga y gruesa sobre el hombro derecho",
+        "lunar pequeño bajo el ojo derecho"
+      ],
+      "body": "mediana, atlética, piel trigueña",
+      "hair": "negro, trenza larga",
+      "wardrobe": "chaqueta de repartidora naranja #F26B1D gastada, camiseta negra #1A1A1A, jeans, casco colgado del brazo",
+      "short_tag": "VALERIA: 34-year-old tan-skinned Mexican woman, athletic, scar cutting through her left eyebrow, long thick black braid over right shoulder, small mole under right eye, worn orange delivery jacket over black t-shirt, jeans",
+      "wants": "encontrar al ladrón y demostrar que sigue siendo buena policía",
+      "fears": "los perros (todos, incluso los chiquitos)",
+      "secret": "no renunció a la policía en México: la expulsaron por un caso que salió mal",
+      "contradiction": "dura e intimidante, pero se sube a una silla si ve un chihuahua",
+      "pressure": "se pone fría y hace preguntas cortas",
+      "tic": "mastica chicle y lo truena antes de acusar",
+      "speech": {
+        "region": "chilanga",
+        "register": "seco, irónico",
+        "speed": "media",
+        "catchphrase": "Nadie sale de aquí.",
+        "never_says": [
+          "mi amor",
+          "ajá"
+        ],
+        "examples": [
+          "¿A qué hora? Hora exacta, no 'como a las tres'.",
+          "Todos tienen coartada. Eso es lo sospechoso.",
+          "No me late. Nada me late."
+        ]
+      },
+      "voice_tag": "low dry female voice, mid 30s, measured, Mexico City accent",
+      "voice": {
+        "provider": null,
+        "voice_id": null,
+        "settings": null,
+        "sample": null
+      }
+    },
+    {
+      "id": "PJ_03",
+      "name": "Nico Bermúdez",
+      "age": 29,
+      "origin": "Argentina (Buenos Aires)",
+      "role": "cómico · 'influencer de finanzas' con 312 seguidores, siempre sin plata",
+      "traits": [
+        "rizos teñidos de rubio con raíces oscuras",
+        "bigote delgado de lápiz",
+        "separación entre los dientes de adelante"
+      ],
+      "body": "flaco, alto, piel clara bronceada",
+      "hair": "rizos rubios teñidos",
+      "wardrobe": "camisa estampada de palmeras turquesa #2BB3A8 abierta, camiseta blanca, gafas de sol en la cabeza, celular con aro de luz",
+      "short_tag": "NICO: 29-year-old pale-tanned Argentine man, tall and skinny, bleached blond curls with dark roots, thin pencil mustache, gap between front teeth, open turquoise palm-print shirt over white tee, sunglasses on his head, always holding a phone",
+      "wants": "hacerse viral y que lo tomen en serio",
+      "fears": "que se sepa que vive del préstamo de su mamá",
+      "secret": "no puso su parte de la vaca las últimas 6 semanas",
+      "contradiction": "da consejos de inversión y debe el arriendo de tres meses",
+      "pressure": "empieza a transmitir en vivo",
+      "tic": "se peina el bigote con el dedo",
+      "speech": {
+        "region": "porteño",
+        "register": "canchero, exagerado",
+        "speed": "rápida",
+        "catchphrase": "Esto es contenido, hermano.",
+        "never_says": [
+          "usted",
+          "parce"
+        ],
+        "examples": [
+          "Chicos, esto es histórico. Somos 312.",
+          "Yo no robé, yo diversifico.",
+          "¿Me lo repetís? Que no grabé."
+        ]
+      },
+      "voice_tag": "nasal energetic male voice, late 20s, fast, Buenos Aires accent",
+      "voice": {
+        "provider": null,
+        "voice_id": null,
+        "settings": null,
+        "sample": null
+      }
+    },
+    {
+      "id": "PJ_04",
+      "name": "Doña Caridad Valdés",
+      "age": 71,
+      "origin": "Cuba (La Habana)",
+      "role": "cómica · la chismosa del tercer piso, vende cafecito y lo ve todo con binoculares",
+      "traits": [
+        "gafas enormes redondas de montura roja",
+        "rulos rosados en el pelo",
+        "lunar grande en la barbilla"
+      ],
+      "body": "bajita, robusta, piel clara rosada",
+      "hair": "pelo teñido caoba con rulos",
+      "wardrobe": "bata floreada amarilla #F4C430, delantal blanco, binoculares colgados al cuello",
+      "short_tag": "CARIDAD: 71-year-old fair rosy-skinned Cuban woman, short and stout, huge round red-framed glasses, pink hair rollers in dyed auburn hair, big mole on her chin, yellow floral housecoat with white apron, binoculars around her neck",
+      "wants": "ser la primera en saberlo todo",
+      "fears": "volverse invisible para los vecinos",
+      "secret": "juega por su cuenta los mismos números de la vaca y no se lo ha dicho a nadie",
+      "contradiction": "dice que no le gusta el chisme mientras ajusta los binoculares",
+      "pressure": "ofrece café y cambia de tema",
+      "tic": "se sube las gafas con un dedo",
+      "speech": {
+        "region": "habanera",
+        "register": "dulce y venenoso",
+        "speed": "rápida, se come las eses",
+        "catchphrase": "Yo no digo nada, pero…",
+        "never_says": [
+          "wey",
+          "che"
+        ],
+        "examples": [
+          "Mi vida, yo no miro. Yo observo.",
+          "Ese muchacho entró a las tres y diez. Y salió contento.",
+          "¿Un cafecito? Pa' que hables mejor."
+        ]
+      },
+      "voice_tag": "sweet high elderly female voice, early 70s, fast, Havana Cuban accent",
+      "voice": {
+        "provider": null,
+        "voice_id": null,
+        "settings": null,
+        "sample": null
+      }
+    },
+    {
+      "id": "PJ_05",
+      "name": "Yeison Arteaga",
+      "age": 24,
+      "origin": "Venezuela (Caracas)",
+      "role": "secundario · barbero con una silla en el lobby, romántico y nervioso",
+      "traits": [
+        "dos rayas afeitadas en la ceja derecha",
+        "tatuaje 'MAMÁ YOLI' en el antebrazo",
+        "orejas grandes y separadas"
+      ],
+      "body": "alto, muy flaco, piel morena clara",
+      "hair": "fade bajo con diseño de rayo",
+      "wardrobe": "camiseta sin mangas roja #C8102E, pantalón negro, peine en la oreja, cadena delgada",
+      "short_tag": "YEISON: 24-year-old light-brown-skinned Venezuelan man, very tall and skinny, big ears, low fade haircut with a lightning-bolt design, two shaved lines in right eyebrow, 'MAMA YOLI' tattoo on forearm, red tank top, black trousers, comb behind his ear",
+      "wants": "que Valeria lo vea como algo más que 'el barberito'",
+      "fears": "que deporten a su mamá",
+      "secret": "la noche del robo estaba en la caseta del portero: usaba su wifi para llamar a su mamá",
+      "contradiction": "corta el pelo con pulso perfecto pero le tiemblan las manos frente a Valeria",
+      "pressure": "habla sin parar y suda",
+      "tic": "se pasa el peine por la ceja",
+      "speech": {
+        "region": "caraqueño",
+        "register": "juvenil",
+        "speed": "rápida",
+        "catchphrase": "¡Qué molleja!",
+        "never_says": [
+          "che",
+          "órale"
+        ],
+        "examples": [
+          "Chama, yo solo estaba usando el wifi. Lo juro por mi mamá.",
+          "Te queda bello el casco. O sea, el casco.",
+          "Eso no es un corte, eso es un crimen."
+        ]
+      },
+      "voice_tag": "bright nervous male voice, mid 20s, fast, Caracas Venezuelan accent",
+      "voice": {
+        "provider": null,
+        "voice_id": null,
+        "settings": null,
+        "sample": null
+      }
+    },
+    {
+      "id": "PJ_06",
+      "name": "Mariela Cedeño",
+      "age": 41,
+      "origin": "Panamá (Ciudad de Panamá)",
+      "role": "antagonista · administradora estricta del edificio",
+      "traits": [
+        "moño muy apretado con mechón blanco al frente",
+        "lápiz siempre detrás de la oreja",
+        "labios rojo intenso"
+      ],
+      "body": "alta, delgada, postura rígida, piel morena",
+      "hair": "negro en moño, mechón blanco",
+      "wardrobe": "blusa blanca impecable #FFFFFF, falda lápiz azul marino #1F2A44, carpeta de pinza, llavero enorme",
+      "short_tag": "MARIELA: 41-year-old brown-skinned Panamanian woman, tall, thin and rigid, tight black bun with a white streak at the front, pencil behind her ear, intense red lipstick, crisp white blouse, navy pencil skirt, clipboard and a huge keyring",
+      "wants": "vender el edificio a una constructora y salir del barrio",
+      "fears": "que la vean como pobre",
+      "secret": "ya firmó una promesa de venta del edificio sin consultar a los dueños",
+      "contradiction": "exige reglas a todos y se parquea en el puesto de discapacitados",
+      "pressure": "cita el reglamento con número de artículo",
+      "tic": "hace clic con el bolígrafo",
+      "speech": {
+        "region": "panameña",
+        "register": "formal y cortante",
+        "speed": "media",
+        "catchphrase": "Artículo catorce.",
+        "never_says": [
+          "mi amor",
+          "pana"
+        ],
+        "examples": [
+          "Artículo catorce: prohibido robar en zonas comunes.",
+          "Esto no es un mercado, es una propiedad horizontal.",
+          "Firme aquí. Y aquí. Y no pregunte."
+        ]
+      },
+      "voice_tag": "crisp cold female voice, early 40s, precise, Panamanian accent",
+      "voice": {
+        "provider": null,
+        "voice_id": null,
+        "settings": null,
+        "sample": null
+      }
+    },
+    {
+      "id": "PJ_07",
+      "name": "Licenciado Rodrigo Saldaña",
+      "age": 52,
+      "origin": "Perú (Lima)",
+      "role": "antagonista · abogado que aparece 'para ayudar' a cobrar el premio",
+      "traits": [
+        "lentes delgados dorados",
+        "pelo gris engominado hacia atrás",
+        "anillo de sello enorme en el meñique"
+      ],
+      "body": "mediano, panzón, piel mestiza clara",
+      "hair": "gris engominado",
+      "wardrobe": "traje beige claro #C9B79C con sudor en las axilas, corbata mostaza, maletín de cuero viejo",
+      "short_tag": "SALDANA: 52-year-old Peruvian lawyer, medium build with a belly, slicked-back grey hair, thin gold glasses, big signet ring on his pinky, light beige suit with sweat stains, mustard tie, old leather briefcase",
+      "wants": "quedarse con un porcentaje del premio",
+      "fears": "que le revisen la licencia de abogado",
+      "secret": "su licencia está suspendida",
+      "contradiction": "habla de ética mientras pide el 30 %",
+      "pressure": "se pone más amable y más lento",
+      "tic": "se limpia los lentes con la corbata",
+      "speech": {
+        "region": "limeña",
+        "register": "ceremonioso",
+        "speed": "lenta",
+        "catchphrase": "Con todo respeto…",
+        "never_says": [
+          "wey",
+          "ajá"
+        ],
+        "examples": [
+          "Con todo respeto, sin papel no hay plata.",
+          "Mis honorarios son simbólicos. Un treinta por ciento simbólico.",
+          "Yo solo vengo a servir."
+        ]
+      },
+      "voice_tag": "smooth slow male voice, early 50s, ceremonious, Lima Peruvian accent",
+      "voice": {
+        "provider": null,
+        "voice_id": null,
+        "settings": null,
+        "sample": null
+      }
+    },
+    {
+      "id": "PJ_08",
+      "name": "Mingui Peralta",
+      "age": 45,
+      "origin": "República Dominicana (Santo Domingo)",
+      "role": "cómica · dueña del colmado de la planta baja, rival de chisme de Caridad",
+      "traits": [
+        "turbante de colores",
+        "aros dorados enormes",
+        "risa estruendosa con cabeza hacia atrás"
+      ],
+      "body": "grande, curvilínea, piel negra",
+      "hair": "bajo un turbante",
+      "wardrobe": "turbante estampado verde y naranja #2E8B57 #FF8C00, vestido fucsia #D81B60, chanclas",
+      "short_tag": "MINGUI: 45-year-old Black Dominican woman, big and curvy, green-and-orange patterned headwrap, huge gold hoop earrings, fuchsia dress, loud head-back laugh",
+      "wants": "que su colmado sea el centro del chisme, no el balcón de Caridad",
+      "fears": "que la constructora le cierre el colmado",
+      "secret": "le fía comida a Efraín desde hace un año y nunca le ha cobrado",
+      "contradiction": "dice que no fía y tiene un cuaderno lleno de deudas",
+      "pressure": "sube la música del colmado",
+      "tic": "se abanica con una factura",
+      "speech": {
+        "region": "dominicana capitaleña",
+        "register": "escandaloso",
+        "speed": "muy rápida",
+        "catchphrase": "¡Diablo, loco!",
+        "never_says": [
+          "che",
+          "usted perdone"
+        ],
+        "examples": [
+          "¿Billete? Aquí lo único que se pierde es la paciencia.",
+          "Caridad ve todo, pero entiende la mitad.",
+          "Eso a mí no me lo cuente fiao."
+        ]
+      },
+      "voice_tag": "loud husky female voice, mid 40s, very fast, Dominican accent",
+      "voice": {
+        "provider": null,
+        "voice_id": null,
+        "settings": null,
+        "sample": null
+      }
+    },
+    {
+      "id": "PJ_09",
+      "name": "Jhon Fredy Ospina",
+      "age": 40,
+      "origin": "Colombia (Medellín, paisa)",
+      "role": "antagonista · cobrador gota a gota, muy educado y muy religioso",
+      "traits": [
+        "cruz de plata enorme sobre la camisa",
+        "palillo de dientes siempre en la boca",
+        "cicatriz de quemadura en el dorso de la mano derecha"
+      ],
+      "body": "delgado, fibroso, piel blanca",
+      "hair": "corto, engominado con raya al lado",
+      "wardrobe": "camisa de botones blanca #F5F5F5 metida, pantalón de dril caqui, casco de moto en la mano",
+      "short_tag": "JHON FREDY: 40-year-old pale Colombian man, lean and wiry, short side-parted gelled hair, toothpick in mouth, huge silver cross over a tucked white button shirt, burn scar on back of right hand, khaki trousers, motorcycle helmet in hand",
+      "wants": "cobrar, siempre con buenos modales",
+      "fears": "decepcionar a su mamá",
+      "secret": "el jefe para el que cobra es socio de la constructora de Mariela",
+      "contradiction": "amenaza y bendice en la misma frase",
+      "pressure": "habla más bajito y más dulce",
+      "tic": "se persigna antes de amenazar",
+      "speech": {
+        "region": "paisa",
+        "register": "dulce y amenazante",
+        "speed": "lenta",
+        "catchphrase": "Que mi Dios me lo bendiga.",
+        "never_says": [
+          "groserías",
+          "che"
+        ],
+        "examples": [
+          "Don Efraín, que mi Dios me lo bendiga. ¿Y lo mío?",
+          "Yo no amenazo, yo recuerdo.",
+          "Tranquilo, que la paciencia también tiene fecha."
+        ]
+      },
+      "voice_tag": "soft calm male voice, around 40, slow and polite, Medellin paisa accent",
+      "voice": {
+        "provider": null,
+        "voice_id": null,
+        "settings": null,
+        "sample": null
+      }
+    },
+    {
+      "id": "PJ_10",
+      "name": "Inspector Tobías Garrido",
+      "age": 48,
+      "origin": "Panamá",
+      "role": "secundario · policía del barrio, perezoso y glotón (entra en el Cap. 2)",
+      "traits": [
+        "bigote de morsa canoso",
+        "camisa de uniforme que no cierra en la barriga",
+        "siempre con una empanada en la mano"
+      ],
+      "body": "grande, barrigón, piel morena",
+      "hair": "corto, entradas",
+      "wardrobe": "uniforme beige de policía con manchas, gorra en la mano",
+      "short_tag": "GARRIDO: 48-year-old brown-skinned Panamanian police inspector, big belly straining a stained beige uniform shirt, grey walrus mustache, receding hairline, always holding an empanada",
+      "wants": "cerrar el caso sin trabajar",
+      "fears": "el papeleo",
+      "secret": "también puso dos dólares en la vaca a escondidas",
+      "contradiction": "dice que está a dieta",
+      "pressure": "pide otra empanada",
+      "tic": "se limpia el bigote con el dorso de la mano",
+      "speech": {
+        "region": "panameña",
+        "register": "perezoso",
+        "speed": "lenta",
+        "catchphrase": "Eso no es delito, eso es chisme.",
+        "never_says": [
+          "che",
+          "wey"
+        ],
+        "examples": [
+          "Sin cadáver no hay apuro.",
+          "¿Alguien vio algo? Perfecto, nadie. Caso cerrado.",
+          "Eso no es delito, eso es chisme."
+        ]
+      },
+      "voice_tag": "lazy deep male voice, late 40s, slow, Panamanian accent",
+      "voice": {
+        "provider": null,
+        "voice_id": null,
+        "settings": null,
+        "sample": null
+      }
+    }
+  ],
+  "THREADS": [
+    {
+      "id": "A",
+      "name": "¿Quién se robó el billete?",
+      "characters": [
+        "PJ_02",
+        "PJ_01",
+        "PJ_05",
+        "PJ_04"
+      ],
+      "open_question": "¿Dónde está el billete y quién lo tiene?",
+      "next_step": "Valeria interroga vecinos"
+    },
+    {
+      "id": "B",
+      "name": "El edificio en vivo",
+      "characters": [
+        "PJ_03",
+        "PJ_04",
+        "PJ_08"
+      ],
+      "open_question": "¿Nico va a hacer público el premio?",
+      "next_step": "Nico transmite y Caridad y Mingui compiten por el chisme"
+    },
+    {
+      "id": "C",
+      "name": "La venta secreta",
+      "characters": [
+        "PJ_06",
+        "PJ_07"
+      ],
+      "open_question": "¿Qué quieren Mariela y Saldaña del premio y del edificio?",
+      "next_step": "Saldaña ofrece 'ayuda legal'"
+    },
+    {
+      "id": "D",
+      "name": "La deuda de Efraín",
+      "characters": [
+        "PJ_01",
+        "PJ_09",
+        "PJ_08"
+      ],
+      "open_question": "¿Cuánto le debe Efraín a Jhon Fredy y qué pasa si no paga?",
+      "next_step": "Jhon Fredy se entera del premio"
+    }
+  ],
+  "RELATIONS": [
+    "Yeison ama a Valeria (ella no se ha dado cuenta)",
+    "Caridad y Mingui: rivales de chisme, se necesitan",
+    "Mingui le fía a Efraín",
+    "Efraín le debe a Jhon Fredy",
+    "Mariela y Saldaña: aliados por interés",
+    "Nico le debe el arriendo a Mariela",
+    "Valeria desconfía de todos, menos de Efraín (error)"
+  ],
+  "KNOWLEDGE_MAP": {
+    "premio": "todos lo saben al final de E1",
+    "billete_perdido": "todos lo saben en E2",
+    "verdad_escondite": "nadie (ni Efraín la recuerda)",
+    "deuda_efrain": "Mingui y Jhon Fredy",
+    "venta_edificio": "Mariela y Saldaña",
+    "yeison_en_caseta": "solo Yeison y Caridad (lo vio con binoculares)"
+  },
+  "SECRET_TRUTH_WRITERS_ONLY": "Efraín escondió el billete borracho dentro de la estatua de yeso del Niño Dios del pesebre del lobby. Mariela manda a botar el pesebre en el Cap. 3. Saldaña se entera por Caridad en el Cap. 5 y la estatua cambia de manos varias veces. Revelación del lugar en el Cap. 10.",
+  "SEASON_MAP": {
+    "1": "Premio y desaparición del billete.",
+    "2": "Interrogatorios; llega el inspector Garrido.",
+    "3": "Mariela bota el pesebre del lobby (el público ve la estatua).",
+    "4": "Nico se hace viral y llegan curiosos y estafadores.",
+    "5": "GIRO: aparece un billete… es una copia falsa hecha por Saldaña.",
+    "6": "Valeria descubre que Yeison estaba en la caseta.",
+    "7": "Jhon Fredy toma a Efraín como 'garantía'.",
+    "8": "Se revela la venta secreta del edificio.",
+    "9": "Caridad confiesa que tiene un billete propio con los mismos números.",
+    "10": "GIRO FINAL: el billete estaba en el Niño Dios; quedan 24 horas para cobrar y la estatua no está."
+  },
+  "STORY_SO_FAR": [],
+  "PLANTS": [
+    {
+      "plant": "Estatua del Niño Dios del pesebre del lobby, siempre visible al fondo",
+      "payoff": "Cap. 10",
+      "status": "pendiente"
+    },
+    {
+      "plant": "Audífono de Efraín pita cuando miente",
+      "payoff": "recurrente",
+      "status": "pendiente"
+    },
+    {
+      "plant": "Binoculares de Caridad",
+      "payoff": "Cap. 6",
+      "status": "pendiente"
+    }
+  ],
+  "RUNNING_GAGS": [
+    "Seguidores de Nico (312 y bajando o subiendo)",
+    "Artículo catorce de Mariela, que cambia cada vez",
+    "Valeria y los perros",
+    "Café de Caridad que nadie quiere tomar"
+  ],
+  "CLIFFHANGER": null,
+  "WORLD_LOCK": [
+    "LUG_01 lobby (buzones, pesebre, silla de barbero de Yeison, caseta del portero)",
+    "LUG_02 colmado de Mingui",
+    "LUG_03 balcón de Caridad (3.º piso)",
+    "LUG_04 oficina de administración de Mariela",
+    "LUG_05 calle frente al edificio de noche",
+    "LUG_06 azotea con tanques de agua y ropa tendida"
+  ],
+  "PROP_LOCK": {
+    "billete": "perdido (verdad: dentro del Niño Dios)",
+    "estatua_nino_dios": "pesebre del lobby",
+    "binoculares": "Caridad",
+    "cuaderno_fiados": "Mingui",
+    "sobre_vaca": "caja de galletas de Efraín en la caseta"
+  },
+  "STATE_LOG": {}
+}
