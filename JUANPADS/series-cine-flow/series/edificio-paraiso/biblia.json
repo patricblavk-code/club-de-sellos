@@ -76,7 +76,9 @@
         "voice_id": null,
         "settings": null,
         "sample": null
-      }
+      },
+      "face_detail_en": "63-year-old Afro-Colombian man, round broad face, deep dark-brown skin with age spots on the cheeks, warm brown eyes with heavy lower lids and deep crow's feet, wide flat nose, full lips, ONE gold front tooth (upper left incisor), bald top with short white hair on the sides, completely white three-day stubble, beige hearing aid in the LEFT ear",
+      "wardrobe_en": "beige guayabera shirt (#D8C9A3) with a blue pen in the chest pocket, grey trousers (#5A5A5A), brown leather sandals"
     },
     {
       "id": "PJ_02",
@@ -120,7 +122,9 @@
         "voice_id": null,
         "settings": null,
         "sample": null
-      }
+      },
+      "face_detail_en": "34-year-old Mexican mestiza woman, oval face with strong cheekbones, warm tan skin, dark brown almond eyes, straight nose with a slight bump, medium lips, a clear pale SCAR cutting vertically through her LEFT eyebrow, a small mole under her RIGHT eye, long thick black hair in ONE braid over her right shoulder, no makeup",
+      "wardrobe_en": "worn orange delivery jacket WITHOUT reflective stripes (#F26B1D), black t-shirt, faded jeans, scuffed boots, motorcycle helmet hanging from her arm"
     },
     {
       "id": "PJ_03",
@@ -164,7 +168,9 @@
         "voice_id": null,
         "settings": null,
         "sample": null
-      }
+      },
+      "face_detail_en": "29-year-old Argentine man of Italian descent, long narrow face, pale skin with a light tan and a sunburnt nose, light hazel eyes, thin long nose, wide grin with a visible GAP between the front teeth, thin pencil mustache, BLEACHED BLOND tight curls with 2 cm of dark brown roots",
+      "wardrobe_en": "open turquoise palm-print shirt (#2BB3A8) over a white t-shirt, beige shorts, white sneakers, sunglasses on his head, phone with a ring light"
     },
     {
       "id": "PJ_04",
@@ -208,7 +214,9 @@
         "voice_id": null,
         "settings": null,
         "sample": null
-      }
+      },
+      "face_detail_en": "71-year-old Cuban woman, round chubby face, fair rosy skin with soft wrinkles and double chin, small brown eyes magnified behind HUGE ROUND RED-FRAMED glasses, small upturned nose, thin lips with coral lipstick, a BIG MOLE on her chin, dyed auburn hair rolled in PINK plastic curlers",
+      "wardrobe_en": "yellow floral housecoat (#F4C430), white apron, house slippers, binoculars around her neck"
     },
     {
       "id": "PJ_05",
@@ -252,7 +260,9 @@
         "voice_id": null,
         "settings": null,
         "sample": null
-      }
+      },
+      "face_detail_en": "24-year-old Venezuelan man, young baby face, light-brown skin, big dark eyes, wide nose, full lips, BIG protruding ears, very tall and very skinny, low fade haircut with a LIGHTNING-BOLT shaved design on the side, TWO shaved lines in his RIGHT eyebrow, no wrinkles, sparse thin mustache fuzz",
+      "wardrobe_en": "red tank top (#C8102E), black trousers, white sneakers, thin silver chain, comb behind his ear, 'MAMA YOLI' tattoo on the right forearm"
     },
     {
       "id": "PJ_06",
@@ -296,7 +306,9 @@
         "voice_id": null,
         "settings": null,
         "sample": null
-      }
+      },
+      "face_detail_en": "41-year-old Panamanian woman, long angular face with a sharp jaw, smooth brown skin, dark narrow eyes with thin arched eyebrows, aquiline nose, INTENSE RED lipstick, black hair pulled into a very tight high bun with a distinct WHITE STREAK at the front, a pencil behind her right ear",
+      "wardrobe_en": "crisp white blouse (#FFFFFF), navy pencil skirt (#1F2A44), black low heels, clipboard, huge keyring"
     },
     {
       "id": "PJ_07",
@@ -384,7 +396,9 @@
         "voice_id": null,
         "settings": null,
         "sample": null
-      }
+      },
+      "face_detail_en": "45-year-old Black Dominican woman, wide round face, deep brown skin with a few freckles on the cheeks, big expressive dark eyes, wide nose, full lips, big bright smile, a GREEN-AND-ORANGE patterned headwrap covering her hair, HUGE GOLD HOOP earrings",
+      "wardrobe_en": "green-and-orange headwrap (#2E8B57 #FF8C00), fuchsia dress (#D81B60), flip-flops, gold hoops"
     },
     {
       "id": "PJ_09",
@@ -428,7 +442,9 @@
         "voice_id": null,
         "settings": null,
         "sample": null
-      }
+      },
+      "face_detail_en": "40-year-old pale Colombian man from Medellin, gaunt face with HOLLOW CHEEKS and a long chin, very pale skin with visible forehead lines and crow's feet that make him look exactly 40, small cold grey-green eyes, thin straight nose, very thin lips, short gelled hair with a sharp side part, a TOOTHPICK in the corner of his mouth, a burn SCAR on the back of his right hand, a HUGE SILVER CROSS on a chain",
+      "wardrobe_en": "tucked white button shirt (#F5F5F5), khaki chino trousers, brown belt, black loafers, black motorcycle helmet in hand, huge silver cross"
     },
     {
       "id": "PJ_10",
@@ -579,12 +595,12 @@
   ],
   "CLIFFHANGER": null,
   "WORLD_LOCK": [
-    "LUG_01 lobby (buzones, pesebre, silla de barbero de Yeison, caseta del portero)",
-    "LUG_02 colmado de Mingui",
-    "LUG_03 balcón de Caridad (3.º piso)",
-    "LUG_04 oficina de administración de Mariela",
-    "LUG_05 calle frente al edificio de noche",
-    "LUG_06 azotea con tanques de agua y ropa tendida"
+    "LUG_01 Lobby del edificio",
+    "LUG_07 Caseta del portero",
+    "LUG_02 Colmado de Mingui",
+    "LUG_03 Balcón de Caridad",
+    "LUG_04 Oficina de administración",
+    "LUG_06 Azotea"
   ],
   "PROP_LOCK": {
     "billete": "perdido (verdad: dentro del Niño Dios)",
@@ -598,5 +614,280 @@
   "VISUAL_NOTES": [
     "Valeria: chaqueta de reparto naranja SIN franjas reflectivas",
     "Sin marcas en el televisor ni en los equipos"
+  ],
+  "MANIFEST": [
+    {
+      "id": "PJ_01_FACE",
+      "archivo": "referencias/PJ_01_FACE.png",
+      "fija": "identidad",
+      "en_flow": false,
+      "estado": "pendiente"
+    },
+    {
+      "id": "PJ_01_RETRATO",
+      "archivo": "referencias/PJ_01_RETRATO.png",
+      "fija": "identidad + vestuario (se carga en Flow)",
+      "en_flow": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "PJ_01_CUERPO",
+      "archivo": "referencias/PJ_01_CUERPO.png",
+      "fija": "cuerpo y vestuario",
+      "en_flow": false,
+      "estado": "pendiente"
+    },
+    {
+      "id": "PJ_02_FACE",
+      "archivo": "referencias/PJ_02_FACE.png",
+      "fija": "identidad",
+      "en_flow": false,
+      "estado": "pendiente"
+    },
+    {
+      "id": "PJ_02_RETRATO",
+      "archivo": "referencias/PJ_02_RETRATO.png",
+      "fija": "identidad + vestuario (se carga en Flow)",
+      "en_flow": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "PJ_02_CUERPO",
+      "archivo": "referencias/PJ_02_CUERPO.png",
+      "fija": "cuerpo y vestuario",
+      "en_flow": false,
+      "estado": "pendiente"
+    },
+    {
+      "id": "PJ_03_FACE",
+      "archivo": "referencias/PJ_03_FACE.png",
+      "fija": "identidad",
+      "en_flow": false,
+      "estado": "pendiente"
+    },
+    {
+      "id": "PJ_03_RETRATO",
+      "archivo": "referencias/PJ_03_RETRATO.png",
+      "fija": "identidad + vestuario (se carga en Flow)",
+      "en_flow": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "PJ_03_CUERPO",
+      "archivo": "referencias/PJ_03_CUERPO.png",
+      "fija": "cuerpo y vestuario",
+      "en_flow": false,
+      "estado": "pendiente"
+    },
+    {
+      "id": "PJ_04_FACE",
+      "archivo": "referencias/PJ_04_FACE.png",
+      "fija": "identidad",
+      "en_flow": false,
+      "estado": "pendiente"
+    },
+    {
+      "id": "PJ_04_RETRATO",
+      "archivo": "referencias/PJ_04_RETRATO.png",
+      "fija": "identidad + vestuario (se carga en Flow)",
+      "en_flow": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "PJ_04_CUERPO",
+      "archivo": "referencias/PJ_04_CUERPO.png",
+      "fija": "cuerpo y vestuario",
+      "en_flow": false,
+      "estado": "pendiente"
+    },
+    {
+      "id": "PJ_05_FACE",
+      "archivo": "referencias/PJ_05_FACE.png",
+      "fija": "identidad",
+      "en_flow": false,
+      "estado": "pendiente"
+    },
+    {
+      "id": "PJ_05_RETRATO",
+      "archivo": "referencias/PJ_05_RETRATO.png",
+      "fija": "identidad + vestuario (se carga en Flow)",
+      "en_flow": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "PJ_05_CUERPO",
+      "archivo": "referencias/PJ_05_CUERPO.png",
+      "fija": "cuerpo y vestuario",
+      "en_flow": false,
+      "estado": "pendiente"
+    },
+    {
+      "id": "PJ_06_FACE",
+      "archivo": "referencias/PJ_06_FACE.png",
+      "fija": "identidad",
+      "en_flow": false,
+      "estado": "pendiente"
+    },
+    {
+      "id": "PJ_06_RETRATO",
+      "archivo": "referencias/PJ_06_RETRATO.png",
+      "fija": "identidad + vestuario (se carga en Flow)",
+      "en_flow": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "PJ_06_CUERPO",
+      "archivo": "referencias/PJ_06_CUERPO.png",
+      "fija": "cuerpo y vestuario",
+      "en_flow": false,
+      "estado": "pendiente"
+    },
+    {
+      "id": "PJ_08_FACE",
+      "archivo": "referencias/PJ_08_FACE.png",
+      "fija": "identidad",
+      "en_flow": false,
+      "estado": "pendiente"
+    },
+    {
+      "id": "PJ_08_RETRATO",
+      "archivo": "referencias/PJ_08_RETRATO.png",
+      "fija": "identidad + vestuario (se carga en Flow)",
+      "en_flow": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "PJ_08_CUERPO",
+      "archivo": "referencias/PJ_08_CUERPO.png",
+      "fija": "cuerpo y vestuario",
+      "en_flow": false,
+      "estado": "pendiente"
+    },
+    {
+      "id": "PJ_09_FACE",
+      "archivo": "referencias/PJ_09_FACE.png",
+      "fija": "identidad",
+      "en_flow": false,
+      "estado": "pendiente"
+    },
+    {
+      "id": "PJ_09_RETRATO",
+      "archivo": "referencias/PJ_09_RETRATO.png",
+      "fija": "identidad + vestuario (se carga en Flow)",
+      "en_flow": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "PJ_09_CUERPO",
+      "archivo": "referencias/PJ_09_CUERPO.png",
+      "fija": "cuerpo y vestuario",
+      "en_flow": false,
+      "estado": "pendiente"
+    },
+    {
+      "id": "LUG_01",
+      "archivo": "referencias/LUG_01.png",
+      "fija": "arquitectura",
+      "en_flow": false,
+      "estado": "pendiente"
+    },
+    {
+      "id": "LUG_07",
+      "archivo": "referencias/LUG_07.png",
+      "fija": "arquitectura",
+      "en_flow": false,
+      "estado": "pendiente"
+    },
+    {
+      "id": "LUG_02",
+      "archivo": "referencias/LUG_02.png",
+      "fija": "arquitectura",
+      "en_flow": false,
+      "estado": "pendiente"
+    },
+    {
+      "id": "LUG_03",
+      "archivo": "referencias/LUG_03.png",
+      "fija": "arquitectura",
+      "en_flow": false,
+      "estado": "pendiente"
+    },
+    {
+      "id": "LUG_04",
+      "archivo": "referencias/LUG_04.png",
+      "fija": "arquitectura",
+      "en_flow": false,
+      "estado": "pendiente"
+    },
+    {
+      "id": "LUG_06",
+      "archivo": "referencias/LUG_06.png",
+      "fija": "arquitectura",
+      "en_flow": false,
+      "estado": "pendiente"
+    },
+    {
+      "id": "LUG_01_VISTA",
+      "archivo": "referencias/LUG_01_VISTA.png",
+      "fija": "lugar (se carga en Flow)",
+      "en_flow": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "LUG_07_VISTA",
+      "archivo": "referencias/LUG_07_VISTA.png",
+      "fija": "lugar (se carga en Flow)",
+      "en_flow": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "LUG_02_VISTA",
+      "archivo": "referencias/LUG_02_VISTA.png",
+      "fija": "lugar (se carga en Flow)",
+      "en_flow": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "LUG_03_VISTA",
+      "archivo": "referencias/LUG_03_VISTA.png",
+      "fija": "lugar (se carga en Flow)",
+      "en_flow": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "LUG_04_VISTA",
+      "archivo": "referencias/LUG_04_VISTA.png",
+      "fija": "lugar (se carga en Flow)",
+      "en_flow": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "LUG_06_VISTA",
+      "archivo": "referencias/LUG_06_VISTA.png",
+      "fija": "lugar (se carga en Flow)",
+      "en_flow": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "OBJ_01",
+      "archivo": "referencias/OBJ_01.png",
+      "fija": "objetos",
+      "en_flow": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "OBJ_02_CHIHUAHUA",
+      "archivo": "referencias/OBJ_02_CHIHUAHUA.png",
+      "fija": "perro",
+      "en_flow": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "ELENCO_CONTROL",
+      "archivo": "referencias/ELENCO_CONTROL.png",
+      "fija": "control",
+      "en_flow": false,
+      "estado": "pendiente"
+    }
   ]
 }
