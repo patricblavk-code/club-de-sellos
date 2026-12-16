@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>ViajaSeguro · video promo</title>
+<meta name="viewport" content="width=540">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Video vertical 9:16 de ViajaSeguro (540x960 CSS px, se graba a 1080x1920).
+   render(t) dibuja el cuadro del segundo t; audio.py usa los mismos tiempos. Cierra con el logo de JR Clic Anuncios. */
+:root{--g:#f5c04a;--g2:#e5a02a;--nv:#0b1a3d;--nv2:#050b1f;--ink:#141b33;--lt:#eef2fa;--ok:#22c55e;--wa:#25d366;--jr:#335eff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:540px;height:960px;overflow:hidden;background:#000;font-family:Poppins,system-ui,sans-serif}
+#stage{position:relative;width:540px;height:960px;overflow:hidden}
+.sc{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.sc.dark{background:radial-gradient(100% 70% at 50% 50%,#143070 0%,var(--nv) 50%,var(--nv2) 100%)}
+.sc.light{background:radial-gradient(110% 80% at 50% 55%,#fff 0%,var(--lt) 60%,#dfe6f3 100%)}
+.sc.gold{background:radial-gradient(110% 80% at 50% 45%,#ffd77a 0%,var(--g) 50%,var(--g2) 100%)}
+.rings{position:absolute;left:50%;top:58%;width:900px;height:900px;translate:-50% -50%;border-radius:50%;
+ background:repeating-radial-gradient(circle,transparent 0 88px,currentColor 89px 90px);opacity:.07;pointer-events:none}
+.dark{color:#fff}.light,.gold{color:var(--ink)}
+.dots{position:absolute;inset:0;pointer-events:none}
+.dots i{position:absolute;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.22}
+.light .dots i{background:var(--g);opacity:.7}
+.head{position:absolute;left:0;right:0;top:76px;text-align:center;font-weight:900;text-transform:uppercase;line-height:1.05;letter-spacing:-.5px;z-index:3}
+.head .l{display:block;font-size:38px}
+.dark .head .l{color:#fff}.light .head .l,.gold .head .l{color:var(--ink)}
+.head .a{color:var(--g)}.light .head .a{color:#c98a12}.gold .head .a{color:#fff}
+.head .w{display:inline-block}
+.tag{position:absolute;left:50%;top:40px;translate:-50%;background:var(--g);color:var(--ink);font:800 13px Poppins;padding:5px 16px;border-radius:999px;z-index:4;letter-spacing:.5px}
+.gold .tag{background:var(--ink);color:var(--g)}
+/* teléfono */
+.ph{position:absolute;width:250px;height:510px;border-radius:44px;padding:9px;
+ background:linear-gradient(145deg,#3a3f52,#0d1020 40%,#2a2f40);box-shadow:0 0 0 1.5px #555a6f inset,0 40px 70px -25px #000c,0 0 0 1px #0006}
+.ph.white{background:linear-gradient(145deg,#fafafa,#d8dce4 50%,#f0f2f6);box-shadow:0 0 0 1.5px #fff inset,0 40px 70px -25px #0006}
+.scr{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:#f4f6fb;color:var(--ink)}
+.scr:before{content:"";position:absolute;z-index:9;top:9px;left:50%;translate:-50%;width:78px;height:22px;background:#000;border-radius:14px}
+.bar{height:76px;padding:40px 16px 0;background:var(--nv);color:#fff;font-weight:700;font-size:13.5px;display:flex;gap:7px;align-items:center}
+.bar svg{width:16px;height:16px;color:var(--g)}
+.view{position:absolute;inset:76px 0 0;padding:12px}
+.fld{font-size:9.5px;font-weight:600;color:#6b7280;margin:9px 0 3px}
+.inp{height:32px;border-radius:9px;border:1.5px solid #e1e5ee;background:#fff;padding:0 10px;font-size:12px;display:flex;align-items:center;font-weight:700;justify-content:space-between}
+.inp.f{border-color:var(--g);background:#fdf3dc}
+.inp .ok{width:16px;height:16px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center}
+.inp .ok svg{width:10px;height:10px}
+.caret{display:inline-block;width:1.5px;height:14px;background:var(--ink);margin-left:1px}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;height:40px;border-radius:999px;background:var(--ink);color:#fff;font-weight:800;font-size:12.5px}
+.btn.g{background:var(--g);color:var(--ink)}
+.tile{position:absolute;width:58px;height:58px;border-radius:16px;display:grid;place-items:center;box-shadow:0 14px 28px -10px #0008;z-index:2}
+.tile svg{width:28px;height:28px}
+.tile.g{background:linear-gradient(145deg,var(--g),var(--g2));color:var(--ink)}.tile.w{background:#fff;color:var(--nv)}.tile.n{background:var(--nv);color:var(--g)}
+.chip{position:absolute;display:flex;gap:8px;align-items:center;padding:11px 20px;border-radius:999px;font-weight:800;font-size:15px;box-shadow:0 14px 28px -10px #0007;white-space:nowrap;z-index:3}
+.chip svg{width:18px;height:18px}
+.steps{position:absolute;left:50%;top:78px;translate:-50%;display:flex;align-items:center;z-index:4}
+.steps b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:800 12px Poppins;background:#2a3557;color:#fff}
+.steps b.on{background:var(--g);color:var(--ink)}
+.steps u{width:30px;height:3px;background:#2a3557}.steps u.on{background:var(--g)}
+.drv{display:flex;align-items:center;gap:10px;border-radius:12px;padding:10px 12px;margin-top:9px;background:#1a2a55;color:#fff;font-weight:700;font-size:14px;position:relative}
+.drv .n{width:24px;height:24px;border-radius:50%;background:#2a3a6a;display:grid;place-items:center;font-size:11px}
+.drv.first .n{background:var(--g);color:var(--ink)}
+.drv svg.car{width:44px;height:20px}
+.drv small{display:block;font-size:9px;color:#f87171;font-weight:700}
+.req{position:absolute;right:8px;top:50%;translate:0 -50%;background:#fff;color:var(--ink);border-radius:8px;padding:4px 8px;font-size:9px;font-weight:800;line-height:1.25;box-shadow:0 6px 14px #0006}
+.req span{display:block;font-weight:500;color:#666;font-size:8px}
+.trip{display:flex;align-items:center;justify-content:space-between;background:#f1f4fa;border-radius:10px;padding:8px 10px;margin-top:7px;font-size:11px;font-weight:700}
+.trip small{display:block;font-size:8.5px;color:#888;font-weight:500}
+.trip .ok{width:18px;height:18px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center}
+.trip .ok svg{width:11px;height:11px}
+.ben{position:absolute;left:0;display:flex;align-items:center;gap:14px;padding:14px 26px 14px 16px;border-radius:18px;background:var(--nv);color:#fff;font:800 24px Poppins;box-shadow:0 20px 40px -16px #0007}
+.ben i{width:44px;height:44px;border-radius:50%;background:linear-gradient(145deg,var(--g),var(--g2));display:grid;place-items:center;color:var(--ink)}
+.ben i svg{width:24px;height:24px}
+.road{position:absolute;left:-20px;right:-20px;height:4px;background:repeating-linear-gradient(90deg,#ffffff55 0 40px,transparent 40px 70px)}
+.cam{position:absolute;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#5b8cff,#0b1a3d 70%);box-shadow:0 0 0 8px #000,0 0 0 11px #444}
+.scanl{position:absolute;left:18%;right:18%;height:3px;background:var(--g);box-shadow:0 0 14px 3px #f5c04aaa}
+.vf{position:absolute;left:18%;right:18%;aspect-ratio:1;border:3px solid #fff;border-radius:18px;box-shadow:0 0 0 999px #0007}
+.qr{background:#fff;border-radius:8px;padding:5px}.qr svg{display:block;width:100%;height:100%;fill:#111}
+.tent{position:absolute;background:#fff;border-radius:14px;box-shadow:0 30px 50px -20px #0006;padding:16px;text-align:center;color:var(--ink)}
+.vs{font:800 50px/1 Poppins;letter-spacing:-1px;color:#fff}.vs span{color:var(--g)}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const lerp=(a,b,x)=>a+(b-a)*x;
+const css=(el,o)=>{for(const k in o)el.style[k]=o[k]};
+const sv=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const I={
+ check:sv('<path d="M5 12l5 5 9-10"/>').replace('stroke-width="2.2"','stroke-width="3.2"'),
+ qr:sv('<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3M21 14v7h-4"/>'),
+ cal:sv('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
+ pin:sv('<path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>'),
+ user:sv('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'),
+ clock:sv('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+ list:sv('<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>'),
+ shield:sv('<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>'),
+ star:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg>',
+ wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg>'
+};
+// escudo de ViajaSeguro
+const SHIELD=(w=120)=>`<svg viewBox="0 0 100 120" width="${w}" height="${w*1.2}"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7cc5c"/><stop offset="1" stop-color="#e39a22"/></linearGradient></defs><path d="M50 4 92 18v38c0 28-19 48-42 60C27 104 8 84 8 56V18z" fill="url(#sg)"/><path d="M29 60l15 15 29-32" fill="none" stroke="#141b33" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const CAR=(c='#1d2436',w=170)=>`<svg class="car" viewBox="0 0 170 70" width="${w}"><path d="M10 50c0-8 4-12 14-14l26-4 22-18c4-3 8-4 13-4h28c6 0 10 2 14 6l16 16 20 4c5 1 7 5 7 10v6H10z" fill="${c}"/><path d="M76 18h22v14H60zM104 18h12c3 0 5 1 7 3l11 11h-30z" fill="#9fb3d9"/><circle cx="42" cy="58" r="12" fill="#0b0f1a"/><circle cx="42" cy="58" r="5" fill="#ddd"/><circle cx="130" cy="58" r="12" fill="#0b0f1a"/><circle cx="130" cy="58" r="5" fill="#ddd"/><rect x="158" y="40" width="8" height="5" rx="2" fill="#f5c04a"/></svg>`;
+function QR(seed=7){let h='<svg viewBox="0 0 21 21" shape-rendering="crispEdges">';for(let y=0;y<21;y++)for(let x=0;x<21;x++){seed=(seed*9301+49297)%233280;const f=(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);const on=f?((x%14<7&&y%14<7)&&(Math.max(Math.abs((x%14)-3),Math.abs((y%14)-3))!==2)):seed/233280>.5;if(on)h+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}return h+'</svg>'}
+const phone=(id,inner,cls='')=>`<div class="ph ${cls}" id="${id}"><div class="scr">${inner}</div></div>`;
+const bar=(icon,txt)=>`<div class="bar">${icon}<span>${txt}</span></div>`;
+const dots=n=>{let h='<div class="dots">',s=3;for(let i=0;i<n;i++){s=(s*9301+49297)%233280;const x=s/233280*100;s=(s*9301+49297)%233280;const y=s/233280*100;h+=`<i style="left:${x}%;top:${y}%"></i>`}return h+'</div>'};
+const head=(lines,top=76)=>`<div class="head" style="top:${top}px">${lines.map(l=>`<span class="l${l[1]?' a':''}">${l[0].split(' ').map(w=>`<span class="w">${w}</span>`).join(' ')}</span>`).join('')}</div>`;
+const steps=n=>`<div class="steps">${[1,2,3,4].map(i=>`<b class="${i<=n?'on':''}">${i}</b>`).join('<u></u>')}</div>`;
+const drivers=['Andrés','Carlos','Diego','Mateo'];
+const queue=id=>`<div id="${id}" style="position:absolute;left:40px;right:40px;top:300px">${drivers.map((d,i)=>`<div class="drv${i?'':' first'}"><span class="n">${i+1}</span>${CAR('#cfd8ec',44)}<span>${d}<small></small></span></div>`).join('')}</div>`;
+
+// ---------- escenas ----------
+const S=[
+ [0,4.8,'dark',`<div class="rings"></div>${dots(20)}
+  ${head([['Transporte'],['ejecutivo exclusivo',1]],120)}
+  <div id="h1s" style="position:absolute;left:0;right:0;top:232px;text-align:center;font:600 20px Poppins;color:#cfd8ec">ahora más fácil que nunca</div>
+  <div class="road" id="road1" style="top:612px"></div>
+  <div id="car1" style="position:absolute;top:470px;left:0">${CAR('#dfe5f2',300)}</div>
+  <div id="lights1" style="position:absolute;top:530px;width:220px;height:60px;background:radial-gradient(ellipse at left,#f5c04a88,transparent 70%)"></div>
+  <div class="tile g" id="t1a">${I.shield}</div><div class="tile w" id="t1b">${I.clock}</div>`],
+ [4.8,7.4,'gold',`<div class="rings"></div>
+  <div id="s2ph" style="position:absolute;left:50%;top:50%;width:620px;height:1000px;border-radius:120px;background:linear-gradient(150deg,#2a2f40,#0b0f1a 50%,#2a2f40);box-shadow:0 60px 120px -30px #0009">
+   <div style="position:absolute;left:70px;top:70px;width:250px;height:250px;border-radius:70px;background:#121625;box-shadow:inset 0 0 0 3px #333">
+    <div class="cam" style="left:30px;top:30px"></div><div class="cam" style="left:30px;top:140px"></div>
+    <div style="position:absolute;left:160px;top:60px;width:40px;height:40px;border-radius:50%;background:#fff6"></div></div>
+   <div style="position:absolute;left:200px;top:470px;opacity:.85">${SHIELD(150)}</div></div>
+  <div id="s2t" style="position:absolute;left:0;right:0;top:90px;text-align:center">
+   <div style="font:600 20px Poppins;color:var(--ink);opacity:.8;margin-bottom:6px">Así funciona</div>
+   ${SHIELD(84)}<div class="vs" style="color:var(--ink);margin-top:8px">Viaja<span style="color:#fff">Seguro</span></div></div>`],
+ [7.4,12.2,'light',`<div class="rings"></div>${dots(14)}<div class="tag">PARA EL CLIENTE</div>
+  ${head([['Escanea y'],['reserva tu viaje',1]],120)}
+  <div class="tent" id="tent" style="left:36px;top:500px;width:180px"><div style="font:800 14px Poppins">ViajaSeguro</div><div style="font-size:10px;color:#666;margin:2px 0 8px">Escanea y reserva</div><div class="qr" style="width:124px;height:124px;margin:auto;padding:0">${QR(11)}</div></div>
+  ${phone('p3',`<div style="position:absolute;inset:0;background:#222"><div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#fff 0 22%,#ddd 23% 30%,#555 60%,#222)"></div><div class="vf" style="top:130px"></div><div class="qr" style="position:absolute;left:30%;right:30%;top:160px;aspect-ratio:1;padding:0">${QR(11)}</div><div class="scanl" id="scan3" style="top:150px"></div><div style="position:absolute;bottom:70px;left:0;right:0;text-align:center;color:#fff;font:700 12px Poppins">Escanea el código QR</div></div>
+   <div id="form3" style="position:absolute;inset:0;background:#f4f6fb">${bar(I.cal,'Tu reserva')}<div class="view">
+    <div class="fld">Día</div><div class="inp" id="i3a"></div><div class="fld">Hora</div><div class="inp" id="i3b"></div><div class="fld">Destino</div><div class="inp" id="i3c"></div>
+    <div class="btn g" style="margin-top:18px">Continuar</div></div></div>`,'white')}
+  <div class="tile g" id="t3a">${I.qr}</div><div class="tile n" id="t3b">${I.pin}</div>`],
+ [12.2,17.2,'dark',`<div class="rings"></div>${dots(18)}<div class="tag">PARA EL CLIENTE</div>
+  ${head([['Tu conductor'],['al instante',1]],120)}
+  ${phone('p4',`<div id="conf4" style="position:absolute;inset:0;background:#f4f6fb">${bar(I.check,'Confirmar')}<div class="view" style="text-align:center">
+    <div style="margin-top:30px;font:800 17px Poppins">Aeropuerto UIO</div><div style="font-size:11px;color:#666">Viernes 20 · 5:00 a. m.</div>
+    <div class="btn" id="b4" style="margin-top:28px">Confirmar reserva</div></div></div>
+   <div id="drv4" style="position:absolute;inset:0;background:#f4f6fb">${bar(I.user,'Tu conductor')}<div class="view" style="text-align:center">
+    <div style="width:70px;height:70px;border-radius:50%;background:var(--nv);color:#fff;margin:8px auto 0;display:grid;place-items:center"><span style="width:38px;height:38px">${I.user}</span></div>
+    <div style="font:800 17px Poppins;margin-top:8px">Andrés M.</div><div style="font:700 10.5px Poppins;color:#c98a12">★ 5.0 · Conductor verificado</div>
+    <div style="margin:14px auto 0;width:150px">${CAR('#1d2436',150)}</div>
+    <div style="font:600 10.5px Poppins;color:#555">Sedán negro · PBA-1234</div>
+    <div class="btn" id="eta4" style="margin-top:14px;background:var(--ok)">Llega 4:50 a. m.</div></div></div>`,'white')}
+  <div class="chip" id="c4" style="background:var(--g);color:var(--ink)">${I.check} Reserva confirmada</div>
+  <div class="tile w" id="t4">${I.shield}</div>`],
+ [17.2,21.8,'gold',`<div class="rings"></div>${dots(10)}<div class="tag">PARA EL CONDUCTOR</div>
+  ${head([['La carrera llega'],['por turno',1]],120)}
+  <div style="position:absolute;left:0;right:0;top:256px;text-align:center;font:700 15px Poppins;color:var(--ink);opacity:.75">Fila de turnos</div>
+  ${queue('q5')}
+  <div id="act5" style="position:absolute;left:120px;top:640px;width:300px;background:#fff;border-radius:16px;padding:8px;display:flex;gap:8px;box-shadow:0 20px 40px -14px #0007">
+   <div class="btn" id="acc5" style="flex:1;background:var(--ok)">Aceptar</div><div class="btn" style="flex:1;background:#f1f1f1;color:#c62828">Rechazar</div></div>`],
+ [21.8,25.6,'dark',`<div class="rings"></div>${dots(18)}<div class="tag">PARA EL CONDUCTOR</div>
+  ${head([['¿No puede?'],['pasa al siguiente',1]],120)}
+  <div style="position:absolute;left:0;right:0;top:256px;text-align:center;font:700 15px Poppins;color:#cfd8ec">Fila de turnos</div>
+  ${queue('q6')}
+  <div id="auto6" style="position:absolute;left:0;right:0;top:640px;text-align:center;font:800 17px Poppins;color:var(--g)">Pasa automáticamente al siguiente</div>`],
+ [25.6,28.8,'light',`<div class="rings"></div>${dots(14)}<div class="tag">PARA EL CONDUCTOR</div>
+  ${head([['Cada viaje'],['queda registrado',1]],120)}
+  ${phone('p7',`${bar(I.list,'Viajes registrados')}<div class="view" id="list7">
+   ${[['Aeropuerto UIO','Carlos · 5:00 a. m.'],['Hotel Quito','Diego · 8:30 a. m.'],['Cumbayá','Andrés · 11:00 a. m.'],['La Carolina','Mateo · 2:15 p. m.'],['Tumbaco','Carlos · 6:40 p. m.']].map(r=>`<div class="trip"><span>${r[0]}<small>${r[1]}</small></span><span class="ok">${I.check}</span></div>`).join('')}</div>`,'white')}
+  <div class="tile g" id="t7a">${I.list}</div><div class="tile n" id="t7b">${I.check}</div>`],
+ [28.8,33,'dark',`<div class="rings"></div>${dots(18)}
+  ${head([['En cada viaje'],['todo bajo control',1]],120)}
+  <div class="ben" id="b8a"><i>${I.clock}</i>Puntualidad</div>
+  <div class="ben" id="b8b"><i>${I.shield}</i>Seguridad</div>
+  <div class="ben" id="b8c"><i>${I.list}</i>Orden</div>`],
+ [33,42.4,'dark',`<div class="rings"></div>${dots(20)}
+  <div id="e1" style="position:absolute;left:0;right:0;top:200px;text-align:center">${SHIELD(130)}</div>
+  <div id="e2" class="vs" style="position:absolute;left:0;right:0;top:380px;text-align:center;font-size:60px">Viaja<span>Seguro</span></div>
+  <div id="e3" style="position:absolute;left:0;right:0;top:460px;text-align:center;font:500 22px/1.35 Poppins;color:#fff">Tu transporte exclusivo,<br><b style="color:var(--g);font-weight:800">a un toque.</b></div>
+  <div id="e4" style="position:absolute;left:0;right:0;top:610px;display:flex;justify-content:center"><div class="chip" style="position:static;background:var(--wa);color:#fff;font-size:22px;padding:16px 30px"><span style="width:26px;height:26px;display:inline-block">${I.wa}</span> WhatsApp 0984 493 030</div></div>
+  <div id="car9" style="position:absolute;top:770px;left:0">${CAR('#2a3557',150)}</div><div class="road" style="top:838px"></div>`],
+ [42.4,46,'jr',`<div style="position:absolute;inset:0;background:#fff"></div>
+  <div id="j0" style="position:absolute;left:0;right:0;top:330px;text-align:center;font:600 18px Poppins;color:#888;letter-spacing:2px">CREADO POR</div>
+  <img id="j1" src="assets/logo-jr-clic-anuncios.png" style="position:absolute;left:40px;top:380px;width:460px" alt="JR Clic Anuncios">
+  <div id="ripple" style="position:absolute;left:186px;top:500px;width:20px;height:20px;border-radius:50%;border:3px solid var(--jr)"></div>`]
+];
+$('#stage').innerHTML=S.map((s,i)=>`<section class="sc ${s[2]}" id="s${i}">${s[3]}</section>`).join('');
+
+function words(sc,t,t0){sc.querySelectorAll('.head .w').forEach((w,i)=>{const k=eo(p(t,t0+i*.07,t0+i*.07+.45));css(w,{opacity:k,transform:`translateY(${(1-k)*26}px) scale(${lerp(.85,1,k)})`})})}
+function tagIn(sc,t){const g=sc.querySelector('.tag');if(g){const k=back(p(t,.05,.45));g.style.transform=`scale(${k})`}}
+function pop(el,t,t0,{x=0,y=0,r=0,float=0}={}){const k=p(t,t0,t0+.45),b=k?back(k):0;css(el,{left:'0',top:'0',opacity:cl(k*3),transform:`translate(${x}px,${y+Math.sin(t*2+r)*float}px) rotate(${r*(1-k)}deg) scale(${b})`})}
+function place(el,x,y,{rx=0,ry=0,rz=0,s=1,o=1}={}){css(el,{left:x+'px',top:y+'px',opacity:o,transform:`perspective(1400px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${s})`})}
+const okI=`<span class="ok">${I.check}</span>`;
+function typed(el,txt,t,t0,t1){const n=Math.round(txt.length*p(t,t0,t1));const act=t>=t0-.25&&t<t1+.3;el.innerHTML=`<span>${txt.slice(0,n)}${act&&Math.floor(t*3)%2===0?'<span class="caret"></span>':''}</span>${t>t1+.3?okI:''}`;el.classList.toggle('f',act)}
+function rowsIn(rows,t,t0,step=.12){rows.forEach((r,i)=>{const k=eo(p(t,t0+i*step,t0+i*step+.4));css(r,{opacity:k,transform:`translateX(${(1-k)*-60}px)`})})}
+
+const A=[
+ (t,sc)=>{words(sc,t,.2);css($('#h1s'),{opacity:eo(p(t,1.2,1.7))});
+  const x=lerp(-330,110,eo(p(t,0,1.6)))+Math.max(0,t-1.6)*12;css($('#car1'),{transform:`translateX(${x}px) translateY(${Math.sin(t*18)*1}px)`});
+  css($('#lights1'),{top:'510px',transform:`translateX(${x+285}px)`,opacity:.9});
+  $('#road1').style.backgroundPosition=(-t*400)+'px 0';
+  pop($('#t1a'),t,1.8,{x:60,y:700,r:-20,float:6});pop($('#t1b'),t,2,{x:420,y:380,r:20,float:5});},
+ (t,sc)=>{const e=eio(p(t,0,2.4));css($('#s2ph'),{transform:`translate(-50%,-50%) translate(${lerp(260,60,e)}px,${lerp(560,330,e)}px) rotate(${lerp(-24,-14,e)}deg) scale(${lerp(1.25,.82,e)})`});
+  css($('#s2t'),{opacity:cl(p(t,.3,.5)),transform:`scale(${back(p(t,.3,.8))})`});},
+ (t,sc)=>{words(sc,t,.2);tagIn(sc,t);
+  const e=eo(p(t,.2,1));css($('#tent'),{opacity:e,transform:`translateY(${(1-e)*60}px) rotate(-6deg)`});
+  const m=eio(p(t,.3,1.2));place($('#p3'),lerp(560,250,m),lerp(380,300,m),{ry:lerp(-40,-18,m)+Math.sin(t)*3,rz:lerp(8,3,m)});
+  $('#scan3').style.top=(150+Math.abs(Math.sin(t*3))*120)+'px';
+  const f=eo(p(t,1.6,1.95));css($('#form3'),{opacity:f,transform:`translateY(${(1-f)*30}px)`});
+  typed($('#i3a'),'Viernes 20',t,2.1,2.5);typed($('#i3b'),'5:00 a. m.',t,2.7,3.1);typed($('#i3c'),'Aeropuerto UIO',t,3.3,3.9);
+  pop($('#t3a'),t,1,{x:430,y:270,r:20,float:6});pop($('#t3b'),t,3.3,{x:440,y:780,r:-15,float:5});},
+ (t,sc)=>{words(sc,t,.2);tagIn(sc,t);
+  const e=eo(p(t,.1,1));place($('#p4'),145,lerp(960,290,e),{ry:Math.sin(t*1.1)*8,rx:lerp(20,4,e)});
+  css($('#b4'),{transform:`scale(${1-Math.sin(p(t,1.1,1.35)*Math.PI)*.1})`});
+  const d=eo(p(t,1.5,1.9));css($('#drv4'),{opacity:d,transform:`translateX(${(1-d)*100}%)`});
+  css($('#eta4'),{transform:`scale(${t<3?0:back(p(t,3,3.4))})`});
+  pop($('#c4'),t,1.4,{x:130,y:835,float:3});pop($('#t4'),t,2.4,{x:430,y:330,r:15,float:5});},
+ (t,sc)=>{words(sc,t,.2);tagIn(sc,t);rowsIn($$('#q5 .drv'),t,.6);
+  const r=$('#q5 .drv');let q=r.querySelector('.req');if(!q){q=document.createElement('div');q.className='req';q.innerHTML='Aeropuerto<span>Vie 5:00 a. m.</span>';r.appendChild(q)}
+  css(q,{transform:`scale(${t<1.4?0:back(p(t,1.4,1.8))})`});
+  r.style.boxShadow=t>1.4?`0 0 0 ${2+Math.sin(t*8)*1.5}px #fff`:'';
+  const a=eo(p(t,2.2,2.6));css($('#act5'),{opacity:a,transform:`translateY(${(1-a)*40}px)`});
+  css($('#acc5'),{transform:`scale(${1-Math.sin(p(t,3.2,3.45)*Math.PI)*.12})`});$('#acc5').textContent=t>3.35?'✓ Aceptada':'Aceptar';},
+ (t,sc)=>{words(sc,t,.2);tagIn(sc,t);rowsIn($$('#q6 .drv'),t,.5,.08);
+  const rows=$$('#q6 .drv');const off=t>1.6;
+  rows[0].querySelector('small').textContent=off?'No disponible':'';rows[0].style.opacity=off?.55:rows[0].style.opacity;
+  [0,1].forEach(i=>{let q=rows[i].querySelector('.req');if(!q){q=document.createElement('div');q.className='req';rows[i].appendChild(q)}});
+  const q0=rows[0].querySelector('.req'),q1=rows[1].querySelector('.req');
+  q0.innerHTML='Aeropuerto<span>Vie 5:00 a. m.</span>';
+  const mv=eio(p(t,1.7,2.3));css(q0,{transform:`translateY(${mv*52}px) scale(${t<.9?0:1})`,opacity:mv>=1?0:1});
+  q1.innerHTML='✓ Aceptado<span style="color:#e8fff0">Vie 5:00 a. m.</span>';css(q1,{background:'var(--ok)',color:'#fff',transform:`scale(${t<2.3?0:back(p(t,2.3,2.6))})`});
+  rows[1].querySelector('.n').style.cssText=t>2.3?'background:var(--g);color:var(--ink)':'';
+  rows[1].style.boxShadow=t>2.3?'0 0 0 2px var(--g)':'';
+  css($('#auto6'),{opacity:eo(p(t,2.4,2.8))});},
+ (t,sc)=>{words(sc,t,.2);tagIn(sc,t);
+  const e=eo(p(t,.1,.9));place($('#p7'),145,lerp(960,300,e),{ry:lerp(-25,-10,e)+Math.sin(t)*4,rx:lerp(20,4,e)});
+  $$('#list7 .trip').forEach((r,i)=>{const k=eo(p(t,.9+i*.25,1.3+i*.25));css(r,{opacity:k,transform:`translateY(${(1-k)*20}px)`});r.querySelector('.ok').style.transform=`scale(${back(p(t,1.2+i*.25,1.5+i*.25))})`});
+  pop($('#t7a'),t,1,{x:52,y:420,r:-18,float:6});pop($('#t7b'),t,1.4,{x:432,y:700,r:18,float:5});},
+ (t,sc)=>{words(sc,t,.2);
+  [['#b8a',.5,330,70],['#b8b',1.2,450,110],['#b8c',1.9,570,150]].forEach(([id,a,y,x])=>{const k=eo(p(t,a,a+.5));css($(id),{top:y+'px',transform:`translateX(${lerp(-400,x,k)}px) scale(${lerp(.8,1,k)})`,opacity:k})});},
+ (t,sc)=>{css($('#e1'),{transform:`scale(${back(p(t,.2,.7))})`,opacity:cl(p(t,.2,.3))});
+  [['#e2',.5],['#e3',.8],['#e4',4.4]].forEach(([id,a])=>{const q=eo(p(t,a,a+.5));css($(id),{opacity:q,transform:`translateY(${(1-q)*24}px)`})});
+  $('#e4').style.scale=t>5?1+Math.sin((t-5)*5)*.03:1;
+  css($('#car9'),{transform:`translateX(${lerp(-200,620,p(t,1,6))}px)`});},
+ (t,sc)=>{const l=back(p(t,.25,.8));css($('#j1'),{transform:`scale(${l})`,opacity:cl(p(t,.25,.4))});
+  css($('#j0'),{opacity:eo(p(t,.6,1))});
+  // "clic" del cursor del logo: onda que se expande
+  const r=p(t,1.2,1.9);css($('#ripple'),{opacity:r>0&&r<1?1-r:0,transform:`translate(-50%,-50%) scale(${1+r*6})`,left:'170px',top:'512px'});}
+];
+
+const DUR=46;
+async function render(T){
+ S.forEach((s,i)=>{const sc=$('#s'+i);const on=T>=s[0]&&T<s[1]+.55;sc.style.visibility=on?'visible':'hidden';if(!on)return;
+  const lt=T-s[0];const k=i?eio(p(lt,0,.5)):1;sc.style.clipPath=k<1?`circle(${k*120}% at 50% 55%)`:'none';A[i](lt,sc)});
+}
+window.render=render;window.DUR=DUR;
+if(!location.search.includes('still')){const t0=performance.now();(function loop(){render(((performance.now()-t0)/1000)%DUR);requestAnimationFrame(loop)})()}
+</script>
+</body>
+</html>
