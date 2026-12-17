@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Cartypel – Animación</title>
+<style>
+  @font-face{font-family:"Disp";src:local("Inter Display Black"),local("InterDisplay-Black");font-weight:900}
+  @font-face{font-family:"Disp";src:local("Inter Display ExtraBold"),local("InterDisplay-ExtraBold");font-weight:800}
+  @font-face{font-family:"Disp";src:local("Inter Display SemiBold"),local("InterDisplay-SemiBold");font-weight:600}
+  @font-face{font-family:"Disp";src:local("Inter Display Medium"),local("InterDisplay-Medium");font-weight:500}
+  :root{--blue:#2F7DC1;--sky:#51B7E8;--yel:#F6B42C;--grn:#3E964A;--org:#F08A1E;--lime:#8DC13F;--ink:#1d3557}
+  html,body{margin:0;background:#111;height:100%}
+  body{display:flex;align-items:center;justify-content:center;overflow:hidden}
+  #stage{width:1080px;height:1920px;position:relative;overflow:hidden;background:#FFFDF8;font-family:"Disp","Inter",sans-serif;color:var(--ink);transform-origin:center}
+  .abs{position:absolute}
+  .c{left:50%;top:50%}
+  .hex{position:absolute;width:220px;height:254px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+  .big{font-weight:900;letter-spacing:-2px;line-height:.95}
+  .chip{display:inline-block;padding:14px 30px;border-radius:60px;font-weight:800;font-size:40px;color:#fff}
+  .ptitle{font-weight:900;font-size:118px;letter-spacing:-3px;line-height:.92;text-align:center;width:1000px;left:40px}
+  .plabel{font-weight:600;font-size:44px;letter-spacing:8px;text-transform:uppercase;text-align:center;width:1080px;left:0}
+  .ben{width:860px;left:110px;height:200px;border-radius:40px;background:#fff;box-shadow:0 20px 50px rgba(29,53,87,.12);display:flex;align-items:center;gap:36px;padding:0 44px;box-sizing:border-box}
+  .ben .ic{width:120px;height:120px;border-radius:30px;display:flex;align-items:center;justify-content:center;flex:none}
+  .ben b{display:block;font-size:52px;font-weight:900;letter-spacing:-1px}
+  .ben span{font-size:34px;font-weight:500;color:#4a5b75}
+  .info{width:940px;left:70px;text-align:center}
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- fondo: hexágonos flotantes -->
+  <div id="bg"></div>
+
+  <!-- ESCENA 1: logo se arma -->
+  <div id="s1" class="abs" style="inset:0">
+    <img id="cube" class="abs" src="img/cubo.png" style="width:560px;left:260px;top:640px">
+    <img id="word" class="abs" src="img/texto.png" style="width:1000px;left:40px;top:1130px">
+  </div>
+
+  <!-- ESCENA 2: titular -->
+  <div id="s2" class="abs" style="inset:0">
+    <div id="h1" class="abs big" style="left:80px;top:700px;font-size:150px;width:920px">Empaques<br>de calidad</div>
+    <div id="h2" class="abs big" style="left:80px;top:1030px;font-size:110px;width:920px;color:var(--org)">para cada<br>creación.</div>
+    <div id="h3" class="abs" style="left:80px;top:1330px;width:920px;display:flex;gap:18px;flex-wrap:wrap">
+      <span class="chip" style="background:var(--blue)">Pirotinas</span>
+      <span class="chip" style="background:var(--grn)">Capacillos</span>
+      <span class="chip" style="background:var(--org)">Cajas</span>
+    </div>
+  </div>
+
+  <!-- ESCENA 3: productos -->
+  <div id="s3" class="abs" style="inset:0">
+    <div id="ph" class="abs plabel" style="top:150px;color:var(--blue)">Catálogo destacado</div>
+    <div id="products"></div>
+  </div>
+
+  <!-- ESCENA 4: beneficios -->
+  <div id="s4" class="abs" style="inset:0">
+    <div id="bt" class="abs big" style="left:110px;top:430px;font-size:96px;width:860px">¿Por qué<br><span style="color:var(--blue)">Cartypel</span>?</div>
+    <div class="abs ben" id="b1" style="top:780px"><div class="ic" style="background:var(--grn)"><svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><div><b>Calidad certificada</b><span>Materiales de grado alimenticio</span></div></div>
+    <div class="abs ben" id="b2" style="top:1010px"><div class="ic" style="background:var(--blue)"><svg width="74" height="74" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h13v10H1z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="5.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/></svg></div><div><b>Distribución nacional</b><span>Quito y todo el Ecuador</span></div></div>
+    <div class="abs ben" id="b3" style="top:1240px"><div class="ic" style="background:var(--org)"><svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-1.3-1-1.5-1-2.6 0-.9.7-1.6 1.6-1.6H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2" fill="#fff"/><circle cx="10.5" cy="7.2" r="1.2" fill="#fff"/><circle cx="15" cy="7.5" r="1.2" fill="#fff"/></svg></div><div><b>Personalización</b><span>Diseños únicos para tu marca</span></div></div>
+  </div>
+
+  <!-- ESCENA 5: cierre -->
+  <div id="s5" class="abs" style="inset:0">
+    <img id="flogo" class="abs" src="img/logo.png" style="width:820px;left:130px;top:300px">
+    <div id="fline" class="abs" style="left:240px;top:900px;width:600px;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--sky),var(--blue),var(--grn),var(--lime),var(--yel),var(--org))"></div>
+    <div id="faddr" class="abs info" style="top:980px">
+      <div style="font-weight:600;font-size:36px;letter-spacing:6px;color:var(--org);text-transform:uppercase">Visítanos</div>
+      <div style="font-weight:800;font-size:58px;line-height:1.15;margin-top:14px">Av. Humberto Albornoz<br>Oe6-155 y Diego Narváez</div>
+      <div style="font-weight:500;font-size:36px;color:#4a5b75;margin-top:10px">Sector Las Casas · Quito</div>
+    </div>
+    <div id="fph" class="abs info" style="top:1330px">
+      <div style="font-weight:600;font-size:36px;letter-spacing:6px;color:var(--grn);text-transform:uppercase">Pedidos y cotizaciones</div>
+      <div id="ph1" style="font-weight:900;font-size:84px;letter-spacing:1px;color:var(--blue);margin-top:14px">099 882 3844</div>
+      <div id="ph2" style="font-weight:900;font-size:84px;letter-spacing:1px;color:var(--blue)">098 375 4896</div>
+    </div>
+    <div id="fweb" class="abs info" style="top:1700px;font-weight:600;font-size:38px;color:#4a5b75">cartypelec.com</div>
+  </div>
+</div>
+
+<script>
+const S = document.getElementById('stage');
+const $ = id => document.getElementById(id);
+const DUR = 28;
+
+// ---------- utilidades ----------
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const prog=(t,a,b)=>clamp((t-a)/(b-a));
+const eOut=x=>1-Math.pow(1-x,3);
+const eIn=x=>x*x*x;
+const eIO=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eBack=x=>{const c=1.70158,c3=c+1;return 1+c3*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const eEl=x=>x===0?0:x===1?1:Math.pow(2,-10*x)*Math.sin((x*10-.75)*(2*Math.PI/3))+1;
+const lerp=(a,b,x)=>a+(b-a)*x;
+function set(el,{x=0,y=0,s=1,r=0,o=1,sx,sy}={}){
+  el.style.transform=`translate(${x}px,${y}px) rotate(${r}deg) scale(${sx??s},${sy??s})`;
+  el.style.opacity=o;
+}
+// aparece (in) y desaparece (out) dentro de una ventana
+function win(t,a,b,fin=.5,fout=.45){ return {i:prog(t,a,a+fin), o:prog(t,b-fout,b), on:t>=a&&t<=b}; }
+
+// ---------- fondo ----------
+const COLS=['#51B7E8','#2F7DC1','#F6B42C','#3E964A','#F08A1E','#8DC13F'];
+const bg=$('bg'); const hexes=[];
+for(let i=0;i<14;i++){
+  const h=document.createElement('div'); h.className='hex';
+  const sz=90+((i*53)%160);
+  h.style.width=sz+'px'; h.style.height=sz*1.155+'px';
+  h.style.background=COLS[i%6];
+  bg.appendChild(h);
+  hexes.push({el:h,x:((i*389)%1080)-60,y:((i*743)%1920),sp:20+(i%5)*9,rot:(i%2?1:-1)*(6+i%4*3),ph:i*1.3});
+}
+function drawBg(t){
+  for(const h of hexes){
+    const y=((h.y - t*h.sp*3) % 2100 + 2100)%2100 - 180;
+    const x=h.x+Math.sin(t*.6+h.ph)*30;
+    set(h.el,{x,y,r:t*h.rot+h.ph*20,o:.10});
+  }
+}
+
+// ---------- productos ----------
+const PRODUCTS=[
+  {img:'p2_rayas.png',    name:'Rayas',            n:'#2',   col:'#51B7E8'},
+  {img:'p2_corazones.png',name:'Corazones rojos',  n:'#2',   col:'#F08A1E'},
+  {img:'p2_zebra.png',    name:'Zebra',            n:'#2',   col:'#8DC13F'},
+  {img:'p2_puntos.png',   name:'Puntos blancos',   n:'#2',   col:'#F6B42C'},
+  {img:'p2_cuadros.png',  name:'Cuadros',          n:'#2',   col:'#3E964A'},
+  {img:'p35_graduacion.png',name:'Graduación',     n:'#3.5', col:'#2F7DC1'},
+];
+const P0=7.2, PD=2.25; // inicio y duración por producto
+const pw=$('products'); const pel=[];
+PRODUCTS.forEach((p,i)=>{
+  const g=document.createElement('div'); g.className='abs'; g.style.inset='0';
+  g.innerHTML=`
+    <div class="abs blob" style="left:140px;top:330px;width:800px;height:800px;border-radius:50%;background:${p.col}"></div>
+    <div class="abs ring" style="left:110px;top:300px;width:860px;height:860px;border-radius:50%;border:6px dashed ${p.col};box-sizing:border-box"></div>
+    <img class="abs pimg" src="img/${p.img}" style="left:190px;top:360px;width:700px;height:740px;object-fit:contain;filter:drop-shadow(0 40px 40px rgba(0,0,0,.28))">
+    <div class="abs plabel lab" style="top:1250px;color:${p.col}">Pirotina temática</div>
+    <div class="abs ptitle ttl" style="top:1320px">${p.name}</div>
+    <div class="abs num" style="left:0;width:1080px;top:${p.name.length>12?1580:1480}px;text-align:center"><span class="chip" style="background:${p.col};font-size:46px">Medida ${p.n}</span></div>`;
+  pw.appendChild(g);
+  pel.push({g,blob:g.querySelector('.blob'),ring:g.querySelector('.ring'),img:g.querySelector('.pimg'),lab:g.querySelector('.lab'),ttl:g.querySelector('.ttl'),num:g.querySelector('.num')});
+});
+// título largo en dos líneas
+pel.forEach((e,i)=>{ if(PRODUCTS[i].name.length>12) e.ttl.innerHTML=PRODUCTS[i].name.replace(' ','<br>'); });
+
+// ---------- render por tiempo ----------
+function render(t){
+  drawBg(t);
+
+  // S1 logo 0 - 3.6
+  {
+    const on=t<3.7; $('s1').style.display=on?'block':'none';
+    if(on){
+      const a=prog(t,.1,1.1), b=prog(t,.9,1.8), out=prog(t,3.1,3.6);
+      set($('cube'),{y:lerp(-700,0,eOut(a))-out*120, s:lerp(.4,1,eEl(prog(t,.1,1.6)))*(1-out*.3), r:lerp(-180,0,eOut(a)), o:clamp(a*3)*(1-out)});
+      $('word').style.clipPath=`inset(0 ${100-eOut(b)*100}% 0 0)`;
+      set($('word'),{y:lerp(60,0,eOut(b))+out*120, o:(1-out)});
+    }
+  }
+  // S2 titular 3.4 - 7.2
+  {
+    const on=t>3.3&&t<7.3; $('s2').style.display=on?'block':'none';
+    if(on){
+      const out=eIn(prog(t,6.7,7.2));
+      const a=eBack(prog(t,3.5,4.2)), b=eBack(prog(t,3.9,4.6)), c=eOut(prog(t,4.4,5.0));
+      set($('h1'),{x:lerp(-1100,0,a)-out*1100, o:1});
+      set($('h2'),{x:lerp(1100,0,b)+out*1100, o:1});
+      [...$('h3').children].forEach((ch,k)=>{const q=eBack(prog(t,4.5+k*.18,5.0+k*.18)); set(ch,{y:lerp(80,0,q)+out*200, s:lerp(.3,1,q), o:clamp(q*2)*(1-out)});});
+    }
+  }
+  // S3 productos
+  const P1=P0+PRODUCTS.length*PD;
+  {
+    const on=t>P0-.1&&t<P1+.1; $('s3').style.display=on?'block':'none';
+    if(on){
+      const hi=eOut(prog(t,P0,P0+.4)), ho=prog(t,P1-.35,P1);
+      set($('ph'),{y:lerp(-60,0,hi), o:hi*(1-ho)});
+      pel.forEach((e,i)=>{
+        const a=P0+i*PD, b=a+PD;
+        const vis=t>=a-.01&&t<=b+.01; e.g.style.display=vis?'block':'none'; if(!vis) return;
+        const i1=prog(t,a,a+.55), o1=prog(t,b-.4,b);
+        const dir=i%2?-1:1;
+        set(e.blob,{s:eBack(i1)*(1-eIn(o1))+.0001, o:.16});
+        set(e.ring,{s:lerp(.6,1,eOut(i1))*(1+o1*.2), r:(t-a)*25*dir, o:eOut(i1)*(1-o1)});
+        const bob=Math.sin((t-a)*3)*14;
+        set(e.img,{x:lerp(900*dir,0,eOut(i1))-eIn(o1)*900*dir, y:bob, r:lerp(40*dir,0,eOut(i1))-eIn(o1)*30*dir, s:lerp(.5,1,eBack(i1))});
+        const tl=eOut(prog(t,a+.2,a+.6)), tt=eBack(prog(t,a+.3,a+.75)), tn=eBack(prog(t,a+.45,a+.9));
+        set(e.lab,{y:lerp(40,0,tl), o:tl*(1-o1)});
+        set(e.ttl,{y:lerp(80,0,tt)+o1*-40, s:lerp(.85,1,tt), o:clamp(tt)*(1-o1)});
+        set(e.num,{s:tn*(1-o1*.5)+.0001, o:clamp(tn)*(1-o1)});
+      });
+    }
+  }
+  // S4 beneficios
+  const B0=P1, B1=B0+4.2;
+  {
+    const on=t>B0-.1&&t<B1+.1; $('s4').style.display=on?'block':'none';
+    if(on){
+      const out=eIn(prog(t,B1-.45,B1));
+      const ti=eOut(prog(t,B0,B0+.5)); set($('bt'),{y:lerp(-80,0,ti)-out*200, o:ti*(1-out)});
+      ['b1','b2','b3'].forEach((id,k)=>{const q=eBack(prog(t,B0+.35+k*.3,B0+.95+k*.3)); set($(id),{x:lerp(k%2?1100:-1100,0,q)+(k%2?1:-1)*out*1100, o:1});});
+    }
+  }
+  // S5 cierre
+  {
+    const on=t>B1-.1; $('s5').style.display=on?'block':'none';
+    if(on){
+      const a=prog(t,B1,B1+1.0);
+      set($('flogo'),{s:lerp(.3,1,eEl(a)), y:lerp(80,0,eOut(a)), o:clamp(a*4)});
+      const l=eOut(prog(t,B1+.6,B1+1.2)); $('fline').style.transform=`scaleX(${l})`;
+      const ad=eOut(prog(t,B1+.9,B1+1.5)); set($('faddr'),{y:lerp(60,0,ad), o:ad});
+      const p1=eBack(prog(t,B1+1.3,B1+1.8)), p2=eBack(prog(t,B1+1.5,B1+2.0));
+      set($('fph'),{o:clamp(prog(t,B1+1.2,B1+1.5))});
+      const pulse=1+Math.max(0,Math.sin((t-B1-2.4)*4))*.035*(t>B1+2.4?1:0);
+      set($('ph1'),{s:lerp(.4,1,p1)*pulse, o:clamp(p1*2)}); set($('ph2'),{s:lerp(.4,1,p2)*pulse, o:clamp(p2*2)});
+      const w=eOut(prog(t,B1+1.9,B1+2.4)); set($('fweb'),{o:w,y:lerp(30,0,w)});
+    }
+  }
+}
+
+// modo render (Playwright) o reproducción en navegador
+window.__render=render; window.__DUR=DUR;
+function fit(){const k=Math.min(innerWidth/1080,innerHeight/1920);S.style.transform=`scale(${k})`;}
+if(!location.search.includes('render')){
+  fit(); addEventListener('resize',fit);
+  let t0=performance.now();
+  (function loop(n){const t=((n-t0)/1000)%DUR; render(t); requestAnimationFrame(loop);})(t0);
+} else { document.body.style.background='#FFFDF8'; render(0); }
+</script>
+</body>
+</html>
