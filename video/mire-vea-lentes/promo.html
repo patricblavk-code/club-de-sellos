@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ópticas Mire Vea · "Limpia tus lentes"</title>
+<meta name="viewport" content="width=540">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Video vertical 9:16 (540x960 CSS px, se graba a 1080x1920): con los lentes sucios se lee mal un mensaje,
+   se limpian, se lee bien y entra Ópticas Mire Vea. render(t) dibuja el cuadro del segundo t; audio.py usa los mismos tiempos. */
+:root{--navy:#0b2a6b;--blue:#1f4fb8;--gold:#f2c230;--teal:#14a3a0;--cream:#f6f2ea;--wa:#25d366}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:540px;height:960px;overflow:hidden;background:#000;font-family:Poppins,system-ui,sans-serif}
+#stage{position:relative;width:540px;height:960px;overflow:hidden}
+.sc{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.sc.room{background:radial-gradient(80% 60% at 50% 40%,#d9cdb8 0%,#a8977c 55%,#5e5040 100%)}
+.sc.navy{background:radial-gradient(90% 60% at 50% 50%,#2453b8 0%,#123a8a 45%,var(--navy) 100%);color:#fff}
+.sc.cream{background:radial-gradient(110% 80% at 50% 50%,#fff 0%,var(--cream) 60%,#e5dcc9 100%);color:var(--navy)}
+.sc.wall{background:linear-gradient(180deg,#eef1f6,#cfd6e2)}
+.rings{position:absolute;left:50%;top:55%;width:900px;height:900px;translate:-50% -50%;border-radius:50%;
+ background:repeating-radial-gradient(circle,transparent 0 88px,currentColor 89px 90px);opacity:.08;pointer-events:none}
+.sp{position:absolute;font-size:18px;pointer-events:none;color:var(--gold)}
+.head{position:absolute;left:0;right:0;top:80px;text-align:center;font-family:Fredoka;font-weight:700;text-transform:uppercase;line-height:1.02;z-index:4}
+.head .l{display:block;font-size:46px}
+.navy .head .l{color:#fff;text-shadow:0 3px 0 #0b2a6b88,0 10px 22px #0006}
+.cream .head .l{color:var(--navy);text-shadow:0 2px 0 #c9d6f2,0 4px 0 #a9bde8,0 10px 20px #0b2a6b33}
+.head .a{color:var(--gold)!important}.cream .head .a{color:var(--blue)!important}
+.head .w{display:inline-block}
+/* celular con el chat */
+.phone{position:absolute;left:60px;top:200px;width:420px;height:860px;border-radius:56px;padding:12px;background:#1b1b1f;box-shadow:0 40px 80px -20px #000b}
+.chat{position:relative;width:100%;height:100%;border-radius:46px;overflow:hidden;
+ background:#e9e1d6 radial-gradient(circle at 20% 30%,#ffffff55 0 2px,transparent 3px) 0 0/34px 34px}
+.top{height:118px;padding:52px 18px 0;display:flex;align-items:center;gap:12px;background:#f6f6f6ee;border-bottom:1px solid #0001}
+.top .av{width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,#f9a8c8,#c86b98);color:#fff;font:700 24px Fredoka;display:grid;place-items:center}
+.top b{font:600 22px Poppins;color:#111;display:block;line-height:1.1}.top small{font-size:13px;color:#777}
+.msgs{position:absolute;left:0;right:0;top:118px;bottom:0;padding:22px 16px}
+.b{position:relative;max-width:88%;padding:14px 18px 22px;border-radius:24px;font-size:25px;line-height:1.3;color:#111;box-shadow:0 2px 3px #0002;margin-bottom:16px}
+.b.in{background:#fff;border-top-left-radius:6px}
+.b.out{background:#d9fdd3;margin-left:auto;border-top-right-radius:6px}
+.b time{position:absolute;right:14px;bottom:5px;font-size:12px;color:#888}
+.b .v{display:block}
+/* lentes vistos desde dentro */
+#lens{position:absolute;inset:0;z-index:20;pointer-events:none}
+.smudge{position:absolute;border-radius:50%;background:radial-gradient(circle,#fff9 0%,#ffffff55 40%,transparent 70%);filter:blur(6px);z-index:19}
+.tile{position:absolute;left:50px;right:50px;height:92px;border-radius:24px;background:#fff;display:flex;align-items:center;gap:16px;padding:0 22px;box-shadow:0 20px 40px -18px #0008;color:var(--navy)}
+.tile i{font-style:normal;font-size:38px;width:62px;height:62px;border-radius:18px;background:var(--cream);display:grid;place-items:center}
+.tile b{font-family:Fredoka;font-size:25px;line-height:1.05}.tile small{display:block;font:500 13px Poppins;color:#55658c}
+.fr{position:absolute;filter:drop-shadow(0 12px 14px #0005)}
+.chip{position:absolute;display:flex;gap:8px;align-items:center;padding:12px 22px;border-radius:999px;font-weight:700;font-size:17px;box-shadow:0 14px 28px -10px #0008;white-space:nowrap;z-index:5}
+.chip svg{width:20px;height:20px}
+.emo{position:absolute;font-size:60px;z-index:25}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const lerp=(a,b,x)=>a+(b-a)*x;
+const css=(el,o)=>{for(const k in o)el.style[k]=o[k]};
+const LOGO='assets/logo0.png';
+const WA='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg>';
+const sparks=(n,ch='✦')=>{let h='',s=11;for(let i=0;i<n;i++){s=(s*9301+49297)%233280;const x=s/233280*100;s=(s*9301+49297)%233280;const y=s/233280*100;h+=`<span class="sp" data-k="${i}" style="left:${x}%;top:${y}%">${ch}</span>`}return h};
+const head=(lines,top=80)=>`<div class="head" style="top:${top}px">${lines.map(l=>`<span class="l${l[1]?' a':''}">${l[0].split(' ').map(w=>`<span class="w">${w}</span>`).join(' ')}</span>`).join('')}</div>`;
+// lo que se ve desde dentro de unos lentes: todo oscuro menos las dos lunas
+// lo que se ve desde dentro de unos lentes: borde oscuro, puente arriba y plaquetas abajo
+const LENS=`<svg id="lens" viewBox="0 0 540 960" preserveAspectRatio="none"><path fill-rule="evenodd" fill="#0d1424" fill-opacity=".92" d="M-20-20H560V980H-20Z M0 300C0 220 40 190 90 190H200C240 190 255 230 262 280Q270 300 278 280C285 230 300 190 340 190H450C500 190 540 220 540 300V700C540 780 490 820 420 820H330C300 820 285 800 278 780Q270 765 262 780C255 800 240 820 210 820H120C50 820 0 780 0 700Z"/>
+ <path fill="none" stroke="#111" stroke-width="18" d="M0 300C0 220 40 190 90 190H200C240 190 255 230 262 280Q270 300 278 280C285 230 300 190 340 190H450C500 190 540 220 540 300V700C540 780 490 820 420 820H330C300 820 285 800 278 780Q270 765 262 780C255 800 240 820 210 820H120C50 820 0 780 0 700Z"/></svg>`;
+const SMUDGES=`<div id="smg">${[[60,260,180],[300,330,220],[140,520,200],[360,600,170],[40,690,150],[230,420,140]].map(([x,y,r],i)=>`<div class="smudge" style="left:${x}px;top:${y}px;width:${r}px;height:${r}px"></div>`).join('')}</div>`;
+const chat=(id)=>`<div class="phone" id="ph${id}"><div class="chat"><div class="top"><span style="font-size:30px;color:#2a7de1">‹</span><span class="av">Ñ</span><div><b>Ñaña</b><small>en línea</small></div><span style="margin-left:auto;font-size:26px">📹 📞</span></div>
+ <div class="msgs" id="ms${id}"></div></div></div>`;
+const MSG_MAL='ñaña te transfiero 50 para que te compres lo que quieras';
+const MSG_BIEN='Ññ tienes 50 centavos que me prestes en transferencia';
+
+const S=[
+ [0,6.2,'room',`${chat(1)}${SMUDGES}${LENS}
+  <div class="emo" id="e1a" style="left:380px;top:160px">😍</div><div class="emo" id="e1b" style="left:60px;top:220px">💸</div><div class="emo" id="e1c" style="left:400px;top:700px">🤑</div>`],
+ [6.2,10,'wall',`<div class="rings" style="color:#0b2a6b"></div>
+  <div id="gl2" style="position:absolute;left:20px;top:330px;width:500px"><img src="assets/m1.png" style="width:100%;display:block">
+   <div id="sm2">${[[70,40,90],[150,60,70],[330,30,100],[390,70,60],[250,90,60]].map(([x,y,r])=>`<div class="smudge" style="left:${x}px;top:${y}px;width:${r}px;height:${r}px;background:radial-gradient(circle,#fffc,#fff6 45%,transparent 70%)"></div>`).join('')}</div></div>
+  <svg id="cloth" viewBox="0 0 240 200" style="position:absolute;width:300px;z-index:22"><path d="M10 20L30 10 50 20 70 10 90 20 110 10 130 20 150 10 170 20 190 10 210 20 230 12 225 60 232 100 222 140 230 185 200 178 170 190 140 178 110 190 80 178 50 190 20 180 12 140 20 100 8 60Z" fill="#4f6fd1"/><path d="M40 50Q120 90 200 50M40 110Q120 150 200 110" stroke="#3d5bb8" stroke-width="6" fill="none" opacity=".6"/></svg>
+  <div id="sh2" style="position:absolute;left:0;right:0;top:640px;text-align:center;font:700 34px Fredoka;color:#0b2a6b;opacity:0">✨ ¡Ahora sí! ✨</div>
+  <div class="emo" id="e2" style="left:230px;top:180px">🤔</div>`],
+ [10,15.8,'room',`${chat(3)}${LENS}
+  <div class="emo" id="e3a" style="left:230px;top:110px;font-size:90px">😳</div>`],
+ [15.8,21.6,'navy',`<div class="rings"></div>${sparks(14)}
+  ${head([['¿Te ha'],['pasado?',1]],80)}
+  <div id="n4" style="position:absolute;left:0;right:0;top:330px;text-align:center;font:700 150px/1 Fredoka;color:#fff"><span id="n4a">$50</span></div>
+  <div id="n4b" style="position:absolute;left:0;right:0;top:330px;text-align:center;font:700 150px/1 Fredoka;color:var(--gold)">$0,50</div>
+  <div id="t4" style="position:absolute;left:30px;right:30px;top:560px;text-align:center;font:600 26px/1.35 Poppins;color:#dbe5ff">Cuando no ves bien,<br><b style="color:#fff">hasta los mensajes te engañan</b> 😅</div>
+  <img class="fr" id="f4" src="assets/m3.png" style="left:110px;top:720px;width:320px">`],
+ [21.6,31,'cream',`<div class="rings"></div>${sparks(10)}
+  <div style="position:absolute;right:16px;top:16px;width:64px;height:64px;border-radius:18px;background:#fff;padding:4px;box-shadow:0 6px 16px #0003"><img src="${LOGO}" style="width:100%;height:100%;object-fit:contain"></div>
+  ${head([['Mira bien,'],['luce mejor',1]],70)}
+  <div id="chart" style="position:absolute;left:150px;top:200px;width:240px;text-align:center;font:700 64px/1.1 Fredoka;color:#111;background:#fff;border-radius:20px;padding:12px 0;box-shadow:0 20px 40px -20px #0006">
+   <div>E</div><div style="font-size:42px">F P</div><div style="font-size:30px">T O Z</div><div style="font-size:22px">L P E D</div></div>
+  <div class="tile" id="t5a" style="top:470px"><i>👁️</i><div><b>Examen visual</b><small>Revisamos tu vista</small></div></div>
+  <div class="tile" id="t5b" style="top:580px"><i>🔍</i><div><b>Lunas de alta calidad</b><small>Para ver todo con nitidez</small></div></div>
+  <div class="tile" id="t5c" style="top:690px"><i>📏</i><div><b>A tu medida</b><small>Armamos tus lentes contigo</small></div></div>
+  <img class="fr" id="f5" src="assets/m0.png" style="left:130px;top:810px;width:280px">`],
+ [31,42,'navy',`<div class="rings"></div>${sparks(18)}
+  <div id="x1" style="position:absolute;left:150px;top:110px;width:240px;height:240px;border-radius:56px;background:#fff;padding:16px;box-shadow:0 0 0 6px #f2c23088,0 30px 70px -20px #000a"><img src="${LOGO}" style="width:100%;height:100%;object-fit:contain" alt=""></div>
+  <div id="x2" style="position:absolute;left:0;right:0;top:385px;text-align:center;font:700 46px Fredoka;color:#fff;text-shadow:0 4px 0 #061a48">ÓPTICAS <span style="color:var(--gold)">MIRE VEA</span></div>
+  <div id="x3" style="position:absolute;left:0;right:0;top:450px;text-align:center;font:600 22px/1.4 Poppins;color:#dbe5ff">Calidad que se ve</div>
+  <div id="x4" style="position:absolute;left:0;right:0;top:515px;display:flex;justify-content:center"><span class="chip" style="position:static;background:#fff;color:var(--navy);font-size:16px">👁️ Agenda tu examen visual</span></div>
+  <div id="x5" style="position:absolute;left:0;right:0;top:600px;display:flex;justify-content:center"><div class="chip" style="position:static;background:var(--wa);color:#fff;font-size:23px;padding:16px 30px"><span style="width:28px;height:28px;display:inline-block">${WA}</span> WhatsApp 098 306 7543</div></div>
+  <div id="x6">${[0,1,2,3,4].map(k=>`<img class="fr" id="x6${k}" src="assets/m${k}.png" style="width:150px">`).join('')}</div>`],
+ [42,45.5,'jr',`<div style="position:absolute;inset:0;background:#fff"></div>
+  <div id="j0" style="position:absolute;left:0;right:0;top:330px;text-align:center;font:600 18px Poppins;color:#888;letter-spacing:2px">CREADO POR</div>
+  <img id="j1" src="assets/logo-jr-clic-anuncios.png" style="position:absolute;left:40px;top:380px;width:460px" alt="JR Clic Anuncios">
+  <div id="ripple" style="position:absolute;width:20px;height:20px;border-radius:50%;border:3px solid #335eff"></div>`]
+];
+$('#stage').innerHTML=S.map((s,i)=>`<section class="sc ${s[2]}" id="s${i}">${s[3]}</section>`).join('');
+// burbujas del chat
+$('#ms1').innerHTML=`<div class="b in" id="b1"><span class="v">${MSG_MAL}</span><time>14:18</time></div>`;
+$('#ms3').innerHTML=`<div class="b in" id="b3"><span class="v" id="b3m">${MSG_MAL}</span><span class="v" id="b3b" style="position:absolute;left:18px;right:18px;top:14px">${MSG_BIEN}</span><time>14:18</time></div>
+ <div class="b out" id="b3o">Jajajaja 🤣<time>14:27 ✓✓</time></div>`;
+
+function words(sc,t,t0){sc.querySelectorAll('.head .w').forEach((w,i)=>{const k=eo(p(t,t0+i*.07,t0+i*.07+.45));css(w,{opacity:k,transform:`translateY(${(1-k)*26}px) scale(${lerp(.85,1,k)})`})})}
+function twinkle(sc,t){sc.querySelectorAll('.sp').forEach(s=>{const k=+s.dataset.k;const v=.5+.5*Math.sin(t*2.2+k*1.7);css(s,{opacity:.15+v*.85,transform:`scale(${.5+v*.7})`})})}
+function pop(el,t,t0,{float=0,r=0}={}){const k=p(t,t0,t0+.5),b=k?back(k):0;css(el,{opacity:cl(k*3),transform:`translateY(${Math.sin(t*2+r)*float}px) rotate(${r*(1-k)}deg) scale(${b})`})}
+function slideIn(el,t,t0,dx=0,dy=40){const k=eo(p(t,t0,t0+.5));css(el,{opacity:k,transform:`translate(${(1-k)*dx}px,${(1-k)*dy}px)`})}
+// el "mirar" con la cabeza: el celular se mueve un poco
+function sway(el,t,a=1){css(el,{transform:`translate(${Math.sin(t*1.3)*6*a}px,${Math.cos(t*1.1)*5*a}px) rotate(${Math.sin(t*.9)*1.2*a}deg)`})}
+
+const A=[
+ (t,sc)=>{const ph=$('#ph1');sway(ph,t);const blur=2.2;
+  $('#ms1').style.filter=`blur(${blur}px)`;$('#ph1 .top').style.filter=`blur(${blur}px)`;
+  const k=back(p(t,.3,.8));css($('#b1'),{transform:`scale(${k})`,transformOrigin:'left top'});
+  // acercamiento al leer
+  const z=eo(p(t,1,2.5));ph.style.scale=lerp(1,1.12,z);
+  pop($('#e1a'),t,2.2,{float:6,r:-12});pop($('#e1b'),t,2.7,{float:6,r:10});pop($('#e1c'),t,3.3,{float:6,r:-8});},
+ (t,sc)=>{const k=eo(p(t,0,.5));css($('#gl2'),{transform:`translateY(${(1-k)*200}px) rotate(${Math.sin(t*1.5)*2}deg)`});
+  // el paño pasa de izquierda a derecha tres veces y borra las manchas
+  const w=p(t,.9,3.2);const pass=w*3;const ph=pass%1, dir=Math.floor(pass)%2;const x=dir?lerp(420,-60,ph):lerp(-60,420,ph);
+  css($('#cloth'),{left:x+'px',top:(300+Math.sin(ph*Math.PI)*40)+'px',opacity:t>.8&&t<3.4?1:0,transform:`rotate(${(dir?-1:1)*8}deg)`});
+  $('#sm2').style.opacity=1-p(t,1.2,3.1);
+  const s=eo(p(t,3.2,3.6));css($('#sh2'),{opacity:s,transform:`scale(${lerp(.6,1,s)})`});
+  pop($('#e2'),t,.3,{float:5});$('#e2').style.opacity=1-p(t,2.6,3)},
+ (t,sc)=>{const ph=$('#ph3');sway(ph,t,.6);ph.style.scale=lerp(1.12,1.18,eo(p(t,0,3)));
+  // el mensaje "mal leído" se aclara y se convierte en el mensaje real
+  const c=p(t,.3,1.3);$('#b3m').style.filter=`blur(${lerp(2.2,0,c)}px)`;$('#b3m').style.opacity=1-p(t,1,1.6);
+  $('#b3b').style.opacity=p(t,1.1,1.7);
+  const hl=p(t,1.8,2.2);$('#b3b').innerHTML=MSG_BIEN.replace('50 centavos',`<mark style="background:rgba(242,194,48,${hl*.8});border-radius:6px;padding:0 3px">50 centavos</mark>`).replace('me prestes',`<mark style="background:rgba(242,194,48,${p(t,2.6,3)*.8});border-radius:6px;padding:0 3px">me prestes</mark>`);
+  pop($('#e3a'),t,1.6,{float:5});
+  css($('#b3o'),{transform:`scale(${t<4.4?0:back(p(t,4.4,4.8))})`,transformOrigin:'right top'});},
+ (t,sc)=>{twinkle(sc,t);words(sc,t,.1);
+  const b=p(t,.8,2.4);css($('#n4a'),{filter:`blur(${lerp(10,10,b)}px)`});
+  css($('#n4'),{opacity:(1-p(t,1.6,2.2))*eo(p(t,.3,.7))});
+  const g=eo(p(t,1.7,2.3));css($('#n4b'),{opacity:g,filter:`blur(${lerp(10,0,g)}px)`,transform:`scale(${lerp(1.2,1,g)})`});
+  slideIn($('#t4'),t,2.4);const f=eo(p(t,3,3.6));css($('#f4'),{opacity:f,transform:`translateY(${(1-f)*80+Math.sin(t*2)*5}px)`});},
+ (t,sc)=>{twinkle(sc,t);words(sc,t,.1);
+  const c=eo(p(t,.4,.9));css($('#chart'),{opacity:c,transform:`scale(${lerp(.7,1,c)})`,filter:`blur(${lerp(6,0,p(t,1,2.6))}px)`});
+  slideIn($('#t5a'),t,1.6,-500,0);slideIn($('#t5b'),t,3.4,500,0);slideIn($('#t5c'),t,6.6,-500,0);
+  const f=eo(p(t,7.3,7.9));css($('#f5'),{opacity:f,transform:`translateY(${(1-f)*80+Math.sin(t*2)*5}px)`});},
+ (t,sc)=>{twinkle(sc,t);css($('#x1'),{transform:`scale(${back(p(t,.2,.8))}) rotate(${(1-eo(p(t,.2,1.2)))*-15}deg)`,opacity:cl(p(t,.2,.3))});
+  [['#x2',.6],['#x3',1.5],['#x4',2.6],['#x5',3.6]].forEach(([id,a])=>{const q=eo(p(t,a,a+.5));css($(id),{opacity:q,transform:`translateY(${(1-q)*24}px)`})});
+  $('#x5').style.scale=t>4.2?1+Math.sin((t-4.2)*5)*.03:1;
+  for(let k=0;k<5;k++){const a=t*.5+k/5*Math.PI*2;const z=(Math.cos(a)+1)/2;const q=eo(p(t,1.8+k*.12,2.3+k*.12));
+   css($('#x6'+k),{left:(270+Math.sin(a)*170-75)+'px',top:(770+z*20)+'px',zIndex:Math.round(z*10),opacity:q*(.4+z*.6),transform:`scale(${(.55+z*.55)*q})`})}},
+ (t,sc)=>{css($('#j1'),{transform:`scale(${back(p(t,.25,.8))})`,opacity:cl(p(t,.25,.4))});css($('#j0'),{opacity:eo(p(t,.6,1))});
+  const r=p(t,1.2,1.9);css($('#ripple'),{opacity:r>0&&r<1?1-r:0,transform:`translate(-50%,-50%) scale(${1+r*6})`,left:'170px',top:'512px'});}
+];
+
+const DUR=45.5;
+async function render(T){
+ S.forEach((s,i)=>{const sc=$('#s'+i);const on=T>=s[0]&&T<s[1]+.55;sc.style.visibility=on?'visible':'hidden';if(!on)return;
+  const lt=T-s[0];const k=i?eio(p(lt,0,.5)):1;sc.style.clipPath=k<1?`circle(${k*120}% at 50% 55%)`:'none';A[i](lt,sc)});
+}
+window.render=render;window.DUR=DUR;
+if(!location.search.includes('still')){const t0=performance.now();(function loop(){render(((performance.now()-t0)/1000)%DUR);requestAnimationFrame(loop)})()}
+</script>
+</body>
+</html>
