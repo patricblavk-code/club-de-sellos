@@ -83,7 +83,7 @@
 <script>
 const S = document.getElementById('stage');
 const $ = id => document.getElementById(id);
-const DUR = 28;
+const DUR = 30;
 
 // ---------- utilidades ----------
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
@@ -129,7 +129,8 @@ const PRODUCTS=[
   {img:'p2_cuadros.png',  name:'Cuadros',          n:'#2',   col:'#3E964A'},
   {img:'p35_graduacion.png',name:'Graduación',     n:'#3.5', col:'#2F7DC1'},
 ];
-const P0=7.2, PD=2.25; // inicio y duración por producto
+const P0=8.2; const PDS=[2.8,2.0,2.0,2.0,2.0,2.2]; // inicio y duración de cada producto
+const PST=PDS.map((d,i)=>P0+PDS.slice(0,i).reduce((a,b)=>a+b,0));
 const pw=$('products'); const pel=[];
 PRODUCTS.forEach((p,i)=>{
   const g=document.createElement('div'); g.className='abs'; g.style.inset='0';
@@ -162,9 +163,9 @@ function render(t){
   }
   // S2 titular 3.4 - 7.2
   {
-    const on=t>3.3&&t<7.3; $('s2').style.display=on?'block':'none';
+    const on=t>3.3&&t<8.3; $('s2').style.display=on?'block':'none';
     if(on){
-      const out=eIn(prog(t,6.7,7.2));
+      const out=eIn(prog(t,7.7,8.2));
       const a=eBack(prog(t,3.5,4.2)), b=eBack(prog(t,3.9,4.6)), c=eOut(prog(t,4.4,5.0));
       set($('h1'),{x:lerp(-1100,0,a)-out*1100, o:1});
       set($('h2'),{x:lerp(1100,0,b)+out*1100, o:1});
@@ -172,14 +173,14 @@ function render(t){
     }
   }
   // S3 productos
-  const P1=P0+PRODUCTS.length*PD;
+  const P1=P0+PDS.reduce((a,b)=>a+b,0);
   {
     const on=t>P0-.1&&t<P1+.1; $('s3').style.display=on?'block':'none';
     if(on){
       const hi=eOut(prog(t,P0,P0+.4)), ho=prog(t,P1-.35,P1);
       set($('ph'),{y:lerp(-60,0,hi), o:hi*(1-ho)});
       pel.forEach((e,i)=>{
-        const a=P0+i*PD, b=a+PD;
+        const a=PST[i], b=a+PDS[i];
         const vis=t>=a-.01&&t<=b+.01; e.g.style.display=vis?'block':'none'; if(!vis) return;
         const i1=prog(t,a,a+.55), o1=prog(t,b-.4,b);
         const dir=i%2?-1:1;
@@ -195,7 +196,7 @@ function render(t){
     }
   }
   // S4 beneficios
-  const B0=P1, B1=B0+4.2;
+  const B0=P1, B1=B0+4.7;
   {
     const on=t>B0-.1&&t<B1+.1; $('s4').style.display=on?'block':'none';
     if(on){
