@@ -1,14 +1,11 @@
-# Inventario y ventas (mini app)
+# Inventario y envíos · mini app
 
-Un solo archivo (`index.html`). Funciona en celular y en computadora.
+App de una sola página (`index.html`) para celular y computadora. Funciona sin servidor: se puede subir tal cual a Netlify.
 
-- **Inventario en paquetes** (1 caja = 25 paquetes, configurable): saldo inicial, entradas, salidas y ajuste por conteo físico. Cada factura descuenta los paquetes que se lleva el cliente.
-- **Clientes**: paquetes que se llevó cada cliente, por mes o por año.
-- **Ventas** mes por mes, como en el reporte de Excel: valor, IVA, total, cancelado, saldo, retención de renta, retención de IVA (30 % / 70 % / 100 %), cajas, paquetes y comisión.
-- **Envíos**: estado (pendiente, preparando, enviado, entregado), transportista, guía, destino y fecha.
-- **Por cobrar**: facturas con saldo de todos los meses (la hoja "FACT PEN"), con registro de cobros.
-- **Importar**: .xlsx, .xls, .ods o .csv. Detecta los encabezados y el mes de cada hoja. También restaura respaldos .json.
-- **Reportes**: Excel del mes o del año (una hoja por mes, más FACT PEN e INVENTARIO) y PDF con el logo de la empresa.
-- **Empresa**: nombre, RUC, logo, IVA y retenciones por defecto.
-
-Si lo subes a Netlify, Vercel o Cloudflare Pages, los datos se guardan en el navegador (localStorage). Usa "Descargar respaldo" de vez en cuando.
+- **Inventario en paquetes** (1 caja = 25 paquetes, configurable), con el detalle en cajas.
+- **Lo que hay y lo que va a llegar**: pedidos "por llegar" y botón "Ya llegó", que también acepta recepciones parciales.
+- **Envíos por cliente** con su destino (ciudad) y estado: pendiente, preparando, enviado o entregado.
+- **Clientes**: cuántos paquetes o cajas se llevó cada uno y a dónde fueron, por mes o por año.
+- **Empezar o cuadrar con tu archivo**: sube un Excel o un PDF con tu inventario (producto y cantidad en cajas, paquetes o ambas). Los productos nuevos se crean con ese saldo; los que ya existen se ajustan para que cuadren con el archivo. También lee los reportes de ventas en Excel.
+- **Reportes en PDF por mes** (general, por cliente, inventario) y en Excel (mes y año), con el logo de la empresa.
+- Los datos se guardan en el dispositivo; desde Ajustes se puede bajar y restaurar un respaldo.
