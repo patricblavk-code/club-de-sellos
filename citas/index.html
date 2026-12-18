@@ -665,9 +665,10 @@ function agenda(cid){
   inactivos:'¡Hola {nombre}! 👋 Hace {tiempo} que no te vemos en {negocio}. Tu última visita fue para {motivo}. ¿Te agendamos una cita? Responde a este mensaje y te damos un horario.',
   perdidas:'¡Hola {nombre}! Vimos que no pudiste venir a tu cita del {ultima} en {negocio}. ¿Quieres que la reagendemos? Responde con el día y hora que te quede mejor 😊',
   todos:'¡Hola {nombre}! 👋 Novedades en {negocio}: …'};
+ const PIE='📅 Reserva tu cita cuando quieras desde aquí:\n{link}\n\n📍 O acércate a nuestro local: {direccion}';
  const GN={inactivos:'💤 No vuelven hace tiempo',perdidas:'✕ Cancelaron o no vinieron',todos:'👥 Todos los clientes'};
  function grupos(){
-  let g='inactivos',plazo=90;const loc={};const msjDe=tel=>loc[tel]||(c.msjs||{})[tel];
+  let g='inactivos',plazo=90,conPie=c.pieGOn!==false;const loc={};const linkR=`${BASE}?r=${encodeURIComponent(cid)}`;const msjDe=tel=>loc[tel]||(c.msjs||{})[tel];
   const clientesDe=()=>{const m={},hoy=HOY();
    todas.forEach(t=>{if(!t.tel)return;const x=m[t.tel]||(m[t.tel]={tel:t.tel,nombre:t.paciente,ult:null,prox:null});
     if(t.fecha>=hoy&&!['cancelado','falto'].includes(t.estado)){if(!x.prox||t.fecha<x.prox.fecha)x.prox=t}
@@ -680,23 +681,31 @@ function agenda(cid){
     if(g==='perdidas')return ['cancelado','falto'].includes(x.ult.estado);
     return !['cancelado','falto'].includes(x.ult.estado)&&dsd(x.ult.fecha)>=plazo});
    const ms=x=>+msjDe(x.tel)||0;return l.sort((a,b)=>ms(a)-ms(b)||(a.ult?.fecha||'').localeCompare(b.ult?.fecha||''))};
-  const armar=(t,x)=>t.replaceAll('{nombre}',x.nombre.split(' ')[0]).replaceAll('{negocio}',c.nombre).replaceAll('{motivo}',x.ult?.motivo||'tu cita')
-   .replaceAll('{ultima}',x.ult?fLarga(x.ult.fecha).toLowerCase():'').replaceAll('{tiempo}',x.ult?tiempo(dsd(x.ult.fecha)):'tiempo').replaceAll('{dias}',x.ult?dsd(x.ult.fecha):'');
+  const armar=(t0,x)=>{const pie=$('gPie')?$('gPie').value:(c.pieG||PIE);let t=t0;if(conPie&&pie.trim())t=t.trimEnd()+'\n\n'+pie;
+   if(!c.direccion)t=t.replace(/\n*[^\n]*\{direccion\}[^\n]*/g,'');
+   return t.replaceAll('{link}',linkR).replaceAll('{direccion}',c.direccion||'').replaceAll('{nombre}',x.nombre.split(' ')[0]).replaceAll('{negocio}',c.nombre).replaceAll('{motivo}',x.ult?.motivo||'tu cita')
+   .replaceAll('{ultima}',x.ult?fLarga(x.ult.fecha).toLowerCase():'').replaceAll('{tiempo}',x.ult?tiempo(dsd(x.ult.fecha)):'tiempo').replaceAll('{dias}',x.ult?dsd(x.ult.fecha):'')};
   const pintar=()=>{const l=lista(),t=$('gTxt')?$('gTxt').value:((c.plantillasG||{})[g]||PG[g]);
    $('mbody').innerHTML=`<button class="x" onclick="cerrar()">✕</button><h2>📣 Mensajes a clientes</h2>
    <label>¿A quién?</label><select id="gGru">${Object.entries(GN).map(([k,v])=>`<option value="${k}" ${k===g?'selected':''}>${v}</option>`).join('')}</select>
    ${g==='inactivos'?`<label>Sin venir hace al menos</label><select id="gPla">${[[30,'1 mes'],[60,'2 meses'],[90,'3 meses'],[180,'6 meses'],[365,'1 año']].map(([d,v])=>`<option value="${d}" ${d==plazo?'selected':''}>${v}</option>`).join('')}</select>`:''}
    <label>Mensaje</label><textarea id="gTxt">${esc(t)}</textarea>
-   <p class="sub">Puedes usar: {nombre} {negocio} {motivo} {ultima} {tiempo} {dias}</p>
+   <p class="sub">Puedes usar: {nombre} {negocio} {motivo} {ultima} {tiempo} {dias} {link} {direccion}</p>
+   <label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="gPieOn" style="width:auto;margin:0" ${conPie?'checked':''}> Agregar al final el enlace para reservar</label>
+   ${conPie?`<textarea id="gPie" style="min-height:90px">${esc($('gPie')?$('gPie').value:(c.pieG||PIE))}</textarea><p class="sub">{link} = <span style="word-break:break-all">${esc(linkR)}</span></p>`:''}
    <button class="btn" id="gGua">💾 Guardar este mensaje</button>
+   <details style="margin-top:8px"><summary class="sub" style="cursor:pointer">👀 Ver cómo le llega al cliente</summary><pre id="gPrev" style="white-space:pre-wrap;font:14px Outfit,sans-serif;background:#dcf8c6;border-radius:12px;padding:10px;margin-top:6px"></pre></details>
    <p class="sub" style="margin-top:12px"><b>${l.length}</b> ${l.length==1?'cliente':'clientes'} · toca "Enviar" para abrir WhatsApp</p>
    <div id="gLis">${l.map(x=>{const m=msjDe(x.tel),d=m?Math.floor((Date.now()-m)/864e5):null;
     return `<div class="t"><div class="fila"><div class="n"><b>${esc(x.nombre)}</b><span>${x.ult?'Última: '+esc(fLarga(x.ult.fecha).toLowerCase())+((EST[x.ult.estado]&&['cancelado','falto'].includes(x.ult.estado))?' · '+EST[x.ult.estado][0]:''):'Sin visitas aún'}${x.prox?' · próxima: '+esc(fLarga(x.prox.fecha).toLowerCase()):''}<br>${d===null?'Sin mensajes':d===0?'✓ Escrito hoy':'Último mensaje hace '+d+' días'}</span></div>
     <a class="btn ${d===0?'':'wa'}" style="width:auto;margin:0;padding:9px 14px" target="_blank" data-tel="${esc(x.tel)}" href="https://wa.me/${telWa(x.tel)}?text=${encodeURIComponent(armar(t,x))}">${d===0?'Otra vez':'Enviar'}</a></div></div>`}).join('')||'<p class="sub">No hay clientes en este grupo. 🎉</p>'}</div>`;
+   if($('gPrev')){const x0=l[0]||{nombre:'María',ult:null};$('gPrev').textContent=armar($('gTxt').value,x0)}
+   $('gPieOn').onchange=e=>{conPie=e.target.checked;pintar()};
+   if($('gPie')){let tp;$('gPie').oninput=()=>{clearTimeout(tp);tp=setTimeout(()=>{const p=$('gPie').selectionStart;pintar();$('gPie').focus();$('gPie').setSelectionRange(p,p)},600)}}
    $('gGru').onchange=e=>{g=e.target.value;$('gTxt').value=(c.plantillasG||{})[g]||PG[g];pintar()};
    if($('gPla'))$('gPla').onchange=e=>{plazo=+e.target.value;pintar()};
    let tm;$('gTxt').oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{const p=$('gTxt').selectionStart;pintar();$('gTxt').focus();$('gTxt').setSelectionRange(p,p)},600)};
-   $('gGua').onclick=async()=>{try{await updateDoc(doc(db,'consultorios',cid),{['plantillasG.'+g]:$('gTxt').value});c.plantillasG={...(c.plantillasG||{}),[g]:$('gTxt').value};toast('Mensaje guardado')}catch(e){err(e)}};
+   $('gGua').onclick=async()=>{try{await updateDoc(doc(db,'consultorios',cid),{['plantillasG.'+g]:$('gTxt').value,pieGOn:conPie,...($('gPie')?{pieG:$('gPie').value}:{})});c.pieGOn=conPie;if($('gPie'))c.pieG=$('gPie').value;c.plantillasG={...(c.plantillasG||{}),[g]:$('gTxt').value};toast('Mensaje guardado')}catch(e){err(e)}};
    $('gLis').querySelectorAll('[data-tel]').forEach(a=>a.onclick=()=>{const tel=a.dataset.tel,now=Date.now();loc[tel]=now;
     updateDoc(doc(db,'consultorios',cid),{['msjs.'+tel]:now}).catch(()=>{});setTimeout(pintar,600)});
   };
