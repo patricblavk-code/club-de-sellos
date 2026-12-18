@@ -153,7 +153,9 @@ const aMin=h=>{const [a,b]=h.split(':').map(Number);return a*60+b},aHora=m=>`${S
 const moneyG=n=>'$'+(Math.round((+n||0)*100)/100).toFixed(2);
 const icoHtml=c=>c?.logo&&/^data:image\//.test(c.logo)?`<img class="lg" src="${esc(c.logo)}" alt="">`:esc(c?.icono||'📅');
 const top=(c,sub)=>`<div class="top"><h1>${icoHtml(c)} <span>${esc(c.nombre)}</span></h1><p>${esc(sub)}</p></div>`;
-const avatar=(x,sz=46)=>x?.foto&&/^data:image\//.test(x.foto)?`<img src="${esc(x.foto)}" alt="" style="width:${sz}px;height:${sz}px;border-radius:50%;object-fit:cover;border:2px solid var(--osc);flex-shrink:0">`:`<span style="width:${sz}px;height:${sz}px;border-radius:50%;background:${esc(x?.color||'#ccc')};border:2px solid var(--osc);display:grid;place-items:center;font-weight:800;font-size:${sz*.42|0}px;color:#fff;flex-shrink:0">${esc((x?.nombre||'?').trim().replace(/^(dra?|lic|ing|sr|sra|srta)\.?\s+/i,'').charAt(0).toUpperCase())}</span>`;
+const MUNECOS=[['','Inicial'],['👩‍⚕️','Doctora'],['👨‍⚕️','Doctor'],['👩','Mujer'],['👨','Hombre'],['💇‍♀️','Estilista'],['💇‍♂️','Estilista'],['💅','Manicurista'],['💆‍♀️','Masajista'],['💈','Barbero'],['🦷','Dental'],['🧑‍🔧','Técnico']];
+const precioTxt=x=>{const t=x?.precioTipo||'fijo',a=+x?.precio||0,b=+x?.precioMax||0;return t==='consultar'?'Precio a consultar':t==='desde'?(a?'Desde '+moneyG(a):'Precio variable'):t==='rango'?(a&&b?moneyG(a)+' – '+moneyG(b):a?'Desde '+moneyG(a):'Precio variable'):(a?moneyG(a):'')};
+const avatar=(x,sz=46)=>!(x?.foto&&/^data:image\//.test(x.foto))&&x?.muneco?`<span style="width:${sz}px;height:${sz}px;border-radius:50%;background:${esc(x.color||'#eee')}33;border:2px solid var(--osc);display:grid;place-items:center;font-size:${sz*.58|0}px;flex-shrink:0">${esc(x.muneco)}</span>`:x?.foto&&/^data:image\//.test(x.foto)?`<img src="${esc(x.foto)}" alt="" style="width:${sz}px;height:${sz}px;border-radius:50%;object-fit:cover;border:2px solid var(--osc);flex-shrink:0">`:`<span style="width:${sz}px;height:${sz}px;border-radius:50%;background:${esc(x?.color||'#ccc')};border:2px solid var(--osc);display:grid;place-items:center;font-weight:800;font-size:${sz*.42|0}px;color:#fff;flex-shrink:0">${esc((x?.nombre||'?').trim().replace(/^(dra?|lic|ing|sr|sra|srta)\.?\s+/i,'').charAt(0).toUpperCase())}</span>`;
 const achicarLogo=f=>new Promise((ok,no)=>{if(!f||!/^image\//.test(f.type))return no(new Error('Elige una imagen'));const r=new FileReader();r.onerror=()=>no(new Error('No se pudo leer la imagen'));r.onload=()=>{const im=new Image();im.onerror=()=>no(new Error('Imagen no válida'));im.onload=()=>{const L=256,k=Math.min(1,L/Math.max(im.width,im.height)),w=Math.round(im.width*k),h=Math.round(im.height*k),cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);ok(cv.toDataURL('image/jpeg',.85))};im.src=r.result};r.readAsDataURL(f)});
 
 /* ============ PÁGINA DEL PACIENTE (confirmar) ============ */
@@ -186,7 +188,7 @@ async function reservar(cid){
   c=a.data();servicios=b.docs.map(x=>({id:x.id,...x.data()})).filter(x=>x.activo!==false).sort((x,y)=>x.nombre.localeCompare(y.nombre));
   profes=d.docs.map(x=>({id:x.id,...x.data()})).filter(x=>x.activo!==false)}
  catch(e){console.error(e);app.innerHTML='<div class="card c"><h2>Sin conexión</h2><p class="sub">Revisa tu internet.</p></div>';return}
- tema(c);const R={...RDEF,...(c.reserva||{})},H={...HDEFG,...(c.horario||{})};
+ tema(c);ls.set('ultimo_negocio',JSON.stringify({id:cid,nombre:c.nombre}));const R={...RDEF,...(c.reserva||{})},H={...HDEFG,...(c.horario||{})};
  if(!R.activa){app.innerHTML=top(c,c.profesional||'')+`<div class="card c"><h2>Reservas en línea no disponibles</h2><p class="sub">Escríbenos para agendar.</p>${c.telefono?`<a class="btn wa" target="_blank" href="https://wa.me/${telWa(c.telefono)}">💬 Escribir por WhatsApp</a>`:''}</div>`;return}
  const st={sv:null,pf:'',fecha:'',hora:'',pfAsig:''};
  const profesDe=sv=>profes.filter(p=>!(p.servicios||[]).length||(p.servicios||[]).includes(sv?.id));
@@ -206,7 +208,7 @@ async function reservar(cid){
  const paso=(n,t)=>`<p class="sub" style="font-weight:700;margin-bottom:6px">Paso ${n} de 4 · ${t}</p>`;
  function p1(){
   if(!servicios.length){st.sv={id:'',nombre:'Cita',duracion:R.intervalo,precio:0};return profes.length>1?p2():p3()}
-  app.innerHTML=cab()+`<div class="card">${paso(1,'Elige el servicio')}${servicios.map(x=>`<div class="t" data-s="${x.id}" style="cursor:pointer;border-left:8px solid ${x.color||'#ccc'}"><div class="fila"><div class="n"><b style="font-size:16px">${esc(x.nombre)}</b><span>⏱ ${x.duracion||30} min${(()=>{const q=profesDe(x);return q.length?' · 🧑‍⚕️ '+q.length+' profesional'+(q.length>1?'es':''):''})()}</span></div>${x.precio?`<b style="font-size:16px">${moneyG(x.precio)}</b>`:''}<b>›</b></div></div>`).join('')}</div>${profes.length?`<div class="card"><h2>🧑‍⚕️ Nuestro equipo</h2>${profes.map(p=>`<div class="fila" style="display:flex;align-items:center;gap:10px;margin:8px 0">${avatar(p,40)}<div class="n"><b>${esc(p.nombre)}</b><span class="sub" style="display:block">${esc(p.especialidad||'')}</span></div></div>`).join('')}</div>`:''}`;
+  app.innerHTML=cab()+`<div class="card">${paso(1,'Elige el servicio')}${servicios.map(x=>`<div class="t" data-s="${x.id}" style="cursor:pointer;border-left:8px solid ${x.color||'#ccc'}"><div class="fila"><div class="n"><b style="font-size:16px">${esc(x.nombre)}</b><span>⏱ ${x.duracion||30} min${(()=>{const q=profesDe(x);return q.length?' · 🧑‍⚕️ '+q.length+' profesional'+(q.length>1?'es':''):''})()}</span></div>${precioTxt(x)?`<b style="font-size:${(x.precioTipo||'fijo')==='fijo'?16:13}px;text-align:right">${esc(precioTxt(x))}</b>`:''}<b>›</b></div></div>`).join('')}</div>${profes.length?`<div class="card"><h2>🧑‍⚕️ Nuestro equipo</h2>${profes.map(p=>`<div class="fila" style="display:flex;align-items:center;gap:10px;margin:8px 0">${avatar(p,40)}<div class="n"><b>${esc(p.nombre)}</b><span class="sub" style="display:block">${esc(p.especialidad||'')}</span></div></div>`).join('')}</div>`:''}`;
   app.querySelectorAll('[data-s]').forEach(e=>e.onclick=()=>{st.sv=servicios.find(x=>x.id===e.dataset.s);profesDe(st.sv).length>1?p2():(st.pf=profesDe(st.sv)[0]?.id||'',p3())});
  }
  function p2(){const l=profesDe(st.sv);
@@ -231,7 +233,7 @@ async function reservar(cid){
  }
  function p4(){const p=profes.find(x=>x.id===st.pfAsig);
   app.innerHTML=cab()+`<div class="card">${paso(4,'Tus datos')}
-  <div class="aviso" style="background:#fff">📅 <b>${esc(fLarga(st.fecha))}</b> a las <b>${hora12(st.hora)}</b><br>${esc(st.sv.nombre)}${p?' · '+esc(p.nombre):''}${st.sv.precio?' · '+moneyG(st.sv.precio):''}</div>
+  <div class="aviso" style="background:#fff">📅 <b>${esc(fLarga(st.fecha))}</b> a las <b>${hora12(st.hora)}</b><br>${esc(st.sv.nombre)}${p?' · '+esc(p.nombre):''}${precioTxt(st.sv)?' · '+esc(precioTxt(st.sv)):''}</div>
   <label>Tu nombre</label><input id="rNom" maxlength="50" autocomplete="name"><label>Tu WhatsApp</label><input id="rTel" inputmode="tel" placeholder="0991234567" maxlength="15">
   <label>Nota (opcional)</label><input id="rNota" maxlength="120" placeholder="${esc(c.campoExtra?c.campoExtra+'…':'Algo que debamos saber')}">
   <button class="btn p" id="rOk">${R.confirmarAuto?'Reservar cita':'Solicitar cita'}</button><button class="btn" id="atr">‹ Cambiar horario</button></div>`;
@@ -250,9 +252,10 @@ async function reservar(cid){
    catch(e){console.error(e);$('rOk').disabled=false;toast('No se pudo reservar, intenta de nuevo')}};
  }
  function listo(tid,nom,p){const link=`${BASE}?c=${cid}&t=${tid}`;
+  if(!st._guardada){st._guardada=true;let mc=[];try{mc=JSON.parse(ls.get('mis_citas')||'[]')}catch(e){}mc=[{c:cid,t:tid,n:c.nombre,f:st.fecha,h:st.hora,s:st.sv.nombre},...mc.filter(x=>x.t!==tid)].slice(0,10);ls.set('mis_citas',JSON.stringify(mc))}
   const [y,mo,d]=st.fecha.split('-').map(Number),[hh,mm]=st.hora.split(':').map(Number),ini=new Date(y,mo-1,d,hh,mm),fin=new Date(ini.getTime()+(st.sv.duracion||30)*6e4),pd=n=>String(n).padStart(2,'0'),ff=x=>`${x.getFullYear()}${pd(x.getMonth()+1)}${pd(x.getDate())}T${pd(x.getHours())}${pd(x.getMinutes())}00`;
   const gc='https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:`${st.sv.nombre} · ${c.nombre}`,dates:`${ff(ini)}/${ff(fin)}`,location:c.direccion||'',details:`Gestiona tu cita: ${link}`});
-  const waMsg=`¡Hola ${c.nombre}! 👋 Acabo de reservar una cita:\n\n👤 Nombre: ${nom}\n🧾 Servicio: ${st.sv.nombre}${p?'\n🧑‍⚕️ Con: '+p.nombre:''}\n📅 Fecha: ${fLarga(st.fecha)}\n🕐 Hora: ${hora12(st.hora)}\n\nVer mi cita: ${link}`;
+  const waMsg=`¡Hola ${c.nombre}! 👋 Acabo de reservar una cita:\n\n👤 Nombre: ${nom}\n🧾 Servicio: ${st.sv.nombre}${p?'\n🧑‍⚕️ Con: '+p.nombre:''}\n📅 Fecha: ${fLarga(st.fecha)}\n🕐 Hora: ${hora12(st.hora)}\n\nVer mi cita: ${link}\nReservar otra vez: ${BASE}?r=${cid}`;
   const waUrl=c.telefono?`https://wa.me/${telWa(c.telefono)}?text=${encodeURIComponent(waMsg)}`:'';
   if(waUrl&&!st._waOk){app.innerHTML=cab()+`<div class="card c"><div class="big">📲</div><h2>¡Último paso!</h2>
   <p class="sub">Envía tu reserva por WhatsApp a <b>${esc(c.nombre)}</b> para que la vea al instante.</p>
@@ -269,13 +272,25 @@ async function reservar(cid){
   <a class="btn" target="_blank" href="${gc}">📆 Agregar a mi Google Calendar</a>
   <a class="btn" href="${link}">Ver o cancelar mi cita</a>
   ${waUrl?`<a class="btn wa" target="_blank" href="${waUrl}">💬 Enviar otra vez por WhatsApp</a>`:''}
+  <button class="btn" id="inst">📲 Guardar esta app en mi celular</button>
   <button class="btn p" id="otra">Reservar otra cita</button></div>`;
-  $('otra').onclick=()=>{Object.assign(st,{sv:null,pf:'',fecha:'',hora:'',pfAsig:''});p1()};
+  $('inst').onclick=guardarEnCel;
+  $('otra').onclick=()=>{Object.assign(st,{sv:null,pf:'',fecha:'',hora:'',pfAsig:'',_guardada:false});p1()};
  }
  p1();
 }
 
 /* ============ PANEL ============ */
+function guardarEnCel(){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ modal(`<button class="x" onclick="cerrar()">✕</button><h2>📲 Tener la app en tu celular</h2><p class="sub">Así la abres como una app, sin buscar el enlace.</p>
+ ${ios?`<p style="margin:10px 0">1. Toca el botón <b>Compartir</b> ⬆️ abajo en Safari.<br>2. Elige <b>"Agregar a inicio"</b>.<br>3. Toca <b>Agregar</b>.</p>`:`<p style="margin:10px 0">1. Toca los <b>3 puntitos ⋮</b> arriba a la derecha en Chrome.<br>2. Elige <b>"Agregar a la pantalla principal"</b> (o "Instalar app").<br>3. Toca <b>Agregar</b>.</p>`}
+ <p class="sub">También puedes volver desde el <b>mensaje de WhatsApp</b> que enviaste: ahí está el enlace para ver tu cita y para reservar otra vez.</p>
+ <button class="btn" id="cpL">🔗 Copiar enlace</button><button class="btn p" onclick="cerrar()">Entendido</button>`);
+ $('cpL').onclick=()=>{const u=location.href;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('Enlace copiado'),()=>toast(u))}}
+function volverCliente(){let u=null,mc=[];try{u=JSON.parse(ls.get('ultimo_negocio')||'null');mc=JSON.parse(ls.get('mis_citas')||'[]')}catch(e){}
+ const hoy=HOY(),fut=mc.filter(x=>x.f>=hoy);if(!u&&!fut.length)return'';
+ return `<div class="card c"><h2>👋 ¿Eres cliente?</h2>${u?`<a class="btn p" href="${BASE}?r=${encodeURIComponent(u.id)}">📅 Reservar en ${esc(u.nombre||'mi negocio')}</a>`:''}
+ ${fut.map(x=>`<a class="btn" href="${BASE}?c=${encodeURIComponent(x.c)}&t=${encodeURIComponent(x.t)}">🗓️ Mi cita: ${esc(x.s||'')} · ${esc(fLarga(x.f))} ${esc(x.h)}${x.n?' · '+esc(x.n):''}</a>`).join('')}</div>`}
 function registro(){
  app.innerHTML=top({nombre:'CitaYa',icono:'📅'},'Crea tu cuenta y tu agenda en 1 minuto')+`<div class="card"><h2>Crear cuenta</h2>
  <label>Correo</label><input id="rEm" type="email" autocomplete="email"><label>Contraseña (mínimo 6)</label><input id="rPw" type="password" autocomplete="new-password"><label>Repite la contraseña</label><input id="rPw2" type="password" autocomplete="new-password">
@@ -285,7 +300,7 @@ function registro(){
   $('rOk').disabled=true;window._nuevo=true;try{await createUserWithEmailAndPassword(auth,em,pw)}catch(e){window._nuevo=false;$('rOk').disabled=false;toast(e.code==='auth/email-already-in-use'?'Ese correo ya tiene cuenta: inicia sesión':e.code==='auth/operation-not-allowed'?'Activa Correo/Contraseña en Firebase Authentication':'No se pudo crear la cuenta')}};
 }
 function login(){
- app.innerHTML=top({nombre:'CitaYa',icono:'📅'},'Agenda con recordatorios por WhatsApp')+`<div class="card"><h2>Iniciar sesión</h2>
+ app.innerHTML=top({nombre:'CitaYa',icono:'📅'},'Agenda con recordatorios por WhatsApp')+volverCliente()+`<div class="card"><h2>Iniciar sesión</h2>
  <label>Correo</label><input id="lEm" type="email" autocomplete="email"><label>Contraseña</label><input id="lPw" type="password" autocomplete="current-password">
  <button class="btn p" id="lOk">Entrar</button><button class="btn" id="lOlv">Olvidé mi contraseña</button></div><div class="card c"><h2>¿Tienes un negocio con citas?</h2><p class="sub">Manicuristas, odontólogos, barberías, spas, consultorios…</p><button class="btn d" id="lReg">✨ Crear cuenta gratis</button></div>`;
  $('lReg').onclick=registro;
@@ -485,17 +500,20 @@ function agenda(cid){
  function secServicios(){
   $('sec').innerHTML=`<div class="card"><h2>🧾 Servicios</h2><p class="sub">Lo que ofreces, con su duración y precio. Se usan al agendar y en las reservas en línea.</p>
   <div id="svL"></div><button class="btn p" id="svN">➕ Agregar servicio</button></div>`;
-  $('svL').innerHTML=servicios.map(x=>`<div class="it" data-id="${x.id}"><span class="dot" style="background:${x.color||'#ccc'}"></span><div class="n"><b>${esc(x.nombre)} ${x.activo===false?'<span class="tag">pausado</span>':''}</b><span>${x.duracion||30} min · ${money(x.precio)}</span></div><span>›</span></div>`).join('')||'<p class="sub">Aún no hay servicios.</p>';
+  $('svL').innerHTML=servicios.map(x=>`<div class="it" data-id="${x.id}"><span class="dot" style="background:${x.color||'#ccc'}"></span><div class="n"><b>${esc(x.nombre)} ${x.activo===false?'<span class="tag">pausado</span>':''}</b><span>${x.duracion||30} min · ${esc(precioTxt(x)||money(0))}</span></div><span>›</span></div>`).join('')||'<p class="sub">Aún no hay servicios.</p>';
   $('svL').querySelectorAll('[data-id]').forEach(e=>e.onclick=()=>editServicio(e.dataset.id));$('svN').onclick=()=>editServicio(null);
  }
  function editServicio(id){const x=id?sv(id):{duracion:30,precio:'',color:'#f5c518',activo:true};
   modal(`<button class="x" onclick="cerrar()">✕</button><h2>${id?'Editar':'Nuevo'} servicio</h2>
   <label>Nombre</label><input id="sNom" value="${esc(x.nombre||'')}" maxlength="50" placeholder="Consulta general, corte, limpieza…">
-  <div class="row"><div><label>Duración</label><select id="sDur">${[10,15,20,30,40,45,60,75,90,120,150,180].map(m=>`<option value="${m}" ${m==x.duracion?'selected':''}>${m<60?m+' min':(m/60)+' h'}</option>`).join('')}</select></div><div><label>Precio ($)</label><input id="sPre" type="number" min="0" step="0.01" value="${x.precio??''}"></div></div>
+  <div class="row"><div><label>Duración</label><select id="sDur">${[10,15,20,30,40,45,60,75,90,120,150,180].map(m=>`<option value="${m}" ${m==x.duracion?'selected':''}>${m<60?m+' min':(m/60)+' h'}</option>`).join('')}</select></div><div><label>Tipo de precio</label><select id="sTip">${[['fijo','Precio fijo'],['desde','Desde… (variable)'],['rango','Rango (mín – máx)'],['consultar','A consultar']].map(([k,v])=>`<option value="${k}" ${(x.precioTipo||'fijo')===k?'selected':''}>${v}</option>`).join('')}</select></div></div>
+  <div class="row"><div id="sPreW"><label id="sPreL">Precio ($)</label><input id="sPre" type="number" min="0" step="0.01" value="${x.precio??''}"></div><div id="sMaxW"><label>Precio máximo ($)</label><input id="sMax" type="number" min="0" step="0.01" value="${x.precioMax??''}"></div></div>
+  <p class="sub" id="sTipH"></p>
   <div class="row"><div><label>Color</label><input id="sCol" type="color" value="${x.color||'#f5c518'}" style="height:46px"></div><div><label>Estado</label><select id="sAct"><option value="1">Activo</option><option value="0" ${x.activo===false?'selected':''}>Pausado</option></select></div></div>
   <button class="btn d" id="sOk">Guardar</button>${id?'<button class="btn" id="sDel" style="color:#c53030">Eliminar servicio</button>':''}`);
+  const vTip=()=>{const t=$('sTip').value;$('sPreW').style.display=t==='consultar'?'none':'';$('sMaxW').style.display=t==='rango'?'':'none';$('sPreL').textContent=t==='fijo'?'Precio ($)':'Precio mínimo ($)';$('sTipH').textContent={fijo:'El cliente ve el precio exacto.',desde:'El cliente ve "Desde $…". Al marcar Atendido te pregunto cuánto cobraste.',rango:'El cliente ve "$mín – $máx". Al marcar Atendido te pregunto cuánto cobraste.',consultar:'El cliente ve "Precio a consultar". Al marcar Atendido te pregunto cuánto cobraste.'}[t]};$('sTip').onchange=vTip;vTip();
   $('sOk').onclick=async()=>{const nombre=$('sNom').value.trim();if(nombre.length<2)return toast('Escribe el nombre');
-   const d={nombre,duracion:+$('sDur').value,precio:Math.max(0,+$('sPre').value||0),color:$('sCol').value,activo:$('sAct').value==='1'};
+   const tip=$('sTip').value;const d={nombre,duracion:+$('sDur').value,precioTipo:tip,precio:tip==='consultar'?0:Math.max(0,+$('sPre').value||0),precioMax:tip==='rango'?Math.max(0,+$('sMax').value||0):0,color:$('sCol').value,activo:$('sAct').value==='1'};
    try{if(id)await updateDoc(doc(db,'consultorios',cid,'servicios',id),d);else await setDoc(doc(db,'consultorios',cid,'servicios',rid(12)),d);cerrar();toast('Servicio guardado')}catch(e){err(e)}};
   if(id)$('sDel').onclick=async e=>{if(e.target.dataset.ok!=='1'){e.target.dataset.ok='1';e.target.textContent='Toca otra vez para eliminar';return}try{await deleteDoc(doc(db,'consultorios',cid,'servicios',id));cerrar();toast('Eliminado')}catch(x){err(x)}};
  }
@@ -510,17 +528,19 @@ function agenda(cid){
   modal(`<button class="x" onclick="cerrar()">✕</button><h2>${id?'Editar':'Nuevo'} profesional</h2>
   <label>Nombre</label><input id="pNom" value="${esc(x.nombre||'')}" maxlength="50" placeholder="Dra. Camila Rojas">
   <label>Especialidad</label><input id="pEsp" value="${esc(x.especialidad||'')}" maxlength="50">
+  <label>Muñequito (si no hay foto)</label><div class="chips" id="pMun" style="flex-wrap:wrap">${MUNECOS.map(([e,n])=>`<button type="button" data-m="${e}" class="${(x.muneco||'')===e?'on':''}" title="${n}">${e?`<span style="font-size:20px">${e}</span>`:'Aa'} ${n}</button>`).join('')}</div>
   <label>Foto (opcional)</label><input id="pFoto" type="file" accept="image/*"><div class="lgprev" id="pFotoP"></div>
   <label>Días que atiende</label><div class="dias">${[1,2,3,4,5,6,0].map(d=>`<label><input type="checkbox" value="${d}" ${(x.dias||[]).includes(d)?'checked':''}>${DIAS[d]}</label>`).join('')}</div>
   ${servicios.length?`<label>Servicios que hace</label><div class="dias" id="pSv">${servicios.map(v=>`<label><input type="checkbox" value="${v.id}" ${!(x.servicios||[]).length||(x.servicios||[]).includes(v.id)?'checked':''}>${esc(v.nombre)}</label>`).join('')}</div>`:''}
   <div class="row"><div><label>Color</label><input id="pCol" type="color" value="${x.color||'#4a90e2'}" style="height:46px"></div><div><label>Estado</label><select id="pAct"><option value="1">Activo</option><option value="0" ${x.activo===false?'selected':''}>Inactivo</option></select></div></div>
   <button class="btn d" id="pOk">Guardar</button>${id?'<button class="btn" id="pDel" style="color:#c53030">Eliminar profesional</button>':''}`);
+  let muneco=x.muneco||'';$('pMun').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{muneco=b.dataset.m;$('pMun').querySelectorAll('[data-m]').forEach(z=>z.classList.toggle('on',z===b))});
   let foto=x.foto||'';const vF=()=>{$('pFotoP').innerHTML=foto?`<img src="${esc(foto)}" alt="" style="border-radius:50%"><button class="btn" id="pFotoX" style="width:auto;margin:0">Quitar foto</button>`:'';if(foto)$('pFotoX').onclick=()=>{foto='';$('pFoto').value='';vF()}};vF();
   $('pFoto').onchange=async e=>{try{foto=await achicarLogo(e.target.files[0]);vF()}catch(z){toast(z.message)}};
   $('pOk').onclick=async()=>{const nombre=$('pNom').value.trim();if(nombre.length<2)return toast('Escribe el nombre');
    const dias=[...$('mbody').querySelectorAll('.dias:not(#pSv) input:checked')].map(i=>+i.value);if(!dias.length)return toast('Elige al menos un día');
    const svs=$('pSv')?[...$('pSv').querySelectorAll('input:checked')].map(i=>i.value):[];
-   const d={nombre,especialidad:$('pEsp').value.trim(),dias,servicios:svs.length===servicios.length?[]:svs,color:$('pCol').value,foto,activo:$('pAct').value==='1'};
+   const d={nombre,especialidad:$('pEsp').value.trim(),dias,servicios:svs.length===servicios.length?[]:svs,color:$('pCol').value,foto,muneco,activo:$('pAct').value==='1'};
    try{if(id)await updateDoc(doc(db,'consultorios',cid,'profesionales',id),d);else await setDoc(doc(db,'consultorios',cid,'profesionales',rid(12)),d);cerrar();toast('Profesional guardado')}catch(e){err(e)}};
   if(id)$('pDel').onclick=async e=>{if(e.target.dataset.ok!=='1'){e.target.dataset.ok='1';e.target.textContent='Toca otra vez para eliminar';return}try{await deleteDoc(doc(db,'consultorios',cid,'profesionales',id));cerrar();toast('Eliminado')}catch(x){err(x)}};
  }
@@ -594,7 +614,10 @@ function agenda(cid){
    if(t.estado==='pendiente')updateDoc(ref(t.id),{estado:'enviado',enviado:serverTimestamp()}).catch(err)});
   el.querySelectorAll('[data-cf]').forEach(b=>b.onclick=()=>{const t=todas.find(x=>x.id===b.dataset.cf);updateDoc(ref(t.id),{estado:'confirmado'}).then(()=>{toast('Reserva confirmada · avísale por WhatsApp');window.open(`https://wa.me/${telWa(t.tel)}?text=${encodeURIComponent(`¡Hola ${t.paciente.split(' ')[0]}! ✅ Tu cita en ${c.nombre} quedó confirmada: ${fLarga(t.fecha).toLowerCase()} a las ${hora12(t.hora)}. Te esperamos.`)}`,'_blank')}).catch(err)});
   el.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>editarCita(b.dataset.ed));
-  el.querySelectorAll('[data-at]').forEach(b=>b.onclick=()=>updateDoc(ref(b.dataset.at),{estado:'atendido'}).then(()=>toast('Marcada como atendida')).catch(err));
+  el.querySelectorAll('[data-at]').forEach(b=>b.onclick=()=>{const t=todas.find(z=>z.id===b.dataset.at),s0=t&&sv(t.servicioId),marcar=extra=>updateDoc(ref(b.dataset.at),{estado:'atendido',...extra}).then(()=>{cerrar();toast('Marcada como atendida')}).catch(err);
+   if(!s0||(s0.precioTipo||'fijo')==='fijo')return marcar({});
+   modal(`<button class="x" onclick="cerrar()">✕</button><h2>💰 ¿Cuánto cobraste?</h2><p class="sub">${esc(t.paciente)} · ${esc(s0.nombre)} (${esc(precioTxt(s0))})</p><label>Valor cobrado ($)</label><input id="atPre" type="number" min="0" step="0.01" inputmode="decimal" value="${t.precio||''}"><button class="btn d" id="atOk">✓ Marcar atendido</button>`);
+   setTimeout(()=>$('atPre').focus(),60);$('atOk').onclick=()=>marcar({precio:Math.max(0,+$('atPre').value||0)})});
   el.querySelectorAll('[data-fa]').forEach(b=>b.onclick=()=>updateDoc(ref(b.dataset.fa),{estado:'falto'}).then(()=>toast('Marcada: no vino')).catch(err));
  }
  function gcal(t){
