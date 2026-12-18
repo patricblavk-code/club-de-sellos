@@ -153,6 +153,48 @@ textarea{min-height:64px;resize:vertical}
 .viewer{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.9);display:none;place-items:center;padding:20px;cursor:zoom-out}
 .viewer.on{display:grid}
 .viewer img{max-height:92vh;width:auto;border-radius:10px}
+/* ===== interactivo ===== */
+.hero .beans{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hero .beans svg{position:absolute;top:-40px;width:22px;color:var(--gold);opacity:.18;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(120vh) rotate(540deg)}}
+.hero .wrap{position:relative}
+.size{position:relative;flex-direction:row;gap:8px}
+.size .sb{width:18px;height:22px;flex:none;color:#7f8c55;transition:transform .35s,color .35s}
+.size[aria-pressed=true] .sb{color:#8a5a2b;transform:rotate(-25deg) scale(1.25)}
+.size span{display:flex;flex-direction:column;align-items:start}
+.grinds{display:flex;flex-wrap:wrap;gap:6px}
+.gr{min-height:44px;display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:#1a130d;cursor:pointer;font-size:14px;color:var(--mute)}
+.gr[aria-pressed=true]{border-color:var(--gold);color:var(--ink);background:rgba(201,161,90,.16)}
+.gr i{display:flex;gap:2px;align-items:center}
+.gr i b{display:block;border-radius:50%;background:var(--gold)}
+.zoom{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(18,13,9,.75);color:var(--gold2);display:grid;place-items:center;cursor:zoom-in;z-index:3}
+.zoom svg{width:20px}
+.pic{cursor:pointer}
+.hint{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:rgba(18,13,9,.8);border:1px solid var(--line);color:var(--gold2);font-size:13px;padding:4px 12px;border-radius:999px;white-space:nowrap;z-index:3;transition:opacity .3s}
+.pic.open .hint{opacity:0}
+.pic.open img{animation:shake .6s}
+@keyframes shake{20%{transform:rotate(-5deg)}40%{transform:rotate(5deg) translateY(-6px)}60%{transform:rotate(-3deg)}80%{transform:rotate(2deg)}}
+.notes{position:absolute;inset:0;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:8px;padding:24px;z-index:2;pointer-events:none;background:radial-gradient(circle,rgba(18,13,9,.75),rgba(18,13,9,.2) 70%);opacity:0;transition:opacity .4s}
+.pic.open .notes{opacity:1}
+.notes span{background:var(--gold);color:#1a120a;font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px;transform:scale(0);transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.pic.open .notes span{transform:scale(1)}
+.flyb{position:fixed;z-index:70;width:20px;height:24px;color:#8a5a2b;pointer-events:none;left:0;top:0}
+.cartbtn.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.18)}}
+.card{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s,box-shadow .4s}
+.card.in{opacity:1;transform:none}
+.card.glow{box-shadow:0 0 0 2px var(--gold),0 0 40px rgba(201,161,90,.45)}
+.quiz{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:24px;margin-bottom:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;align-items:center}
+.quiz h3{font-size:24px}
+.quiz p{color:var(--mute);margin:6px 0 0}
+.qs{display:flex;flex-direction:column;gap:14px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:48px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;display:flex;align-items:center;gap:10px}
+.opt[aria-pressed=true]{border-color:var(--gold);background:rgba(201,161,90,.16)}
+.opt svg{width:20px;color:var(--gold2)}
+.res{min-height:24px;color:var(--gold2);font-weight:600}
+@media(max-width:760px){.quiz{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.hero .beans{display:none}.card{opacity:1;transform:none}.pic.open img{animation:none}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--gold);color:#1a120a;padding:12px 20px;border-radius:999px;font-weight:600;z-index:60;transition:transform .3s}
 .toast.on{transform:translate(-50%,0)}
 </style>
@@ -170,6 +212,7 @@ textarea{min-height:64px;resize:vertical}
 </header>
 
 <div class="hero" id="inicio">
+  <div class="beans" id="beans"></div>
   <div class="wrap">
     <img class="logo" src="img/logo.jpg" alt="Heirloom D Ecuador">
     <div>
@@ -191,6 +234,14 @@ textarea{min-height:64px;resize:vertical}
   <div class="wrap">
     <div class="head">
       <div><h2>Nuestros cafés</h2><p>Elige tamaño, molienda y cantidad. Pide un producto o arma tu pedido completo por WhatsApp.</p></div>
+    </div>
+    <div class="quiz">
+      <div><h3>¿Qué café es para ti?</h3><p>Responde dos preguntas y te mostramos tu café ideal, listo para pedir.</p></div>
+      <div class="qs">
+        <div><div class="lbl">¿Qué sabores te gustan más?</div><div class="opts" id="q1"></div></div>
+        <div><div class="lbl">¿Cómo preparas tu café?</div><div class="opts" id="q2"></div></div>
+        <div class="res" id="qres" aria-live="polite"></div>
+      </div>
     </div>
     <div class="tools">
       <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Buscar café, origen, variedad…" aria-label="Buscar"></label>
@@ -255,19 +306,20 @@ const PRODUCTS = [
   {id:'origenes', cat:'tostado', badge:'Selección regional', name:'Orígenes Andinos', sub:'Selección Regional', img:'img/bolsa-blanca.jpg',
    specs:[['Origen','Tulipe'],['Finca','Varios productores'],['Variedad','Típica & Caturra'],['Proceso','Lavado'],['Altura','1550 msnm']],
    taza:'Dulzor balanceado, acidez limpia, notas a cacao y frutos secos.',
-   sizes:[['250 g',8.50],['500 g',12.50],['1 kg',17.50]], grind:true},
+   sizes:[['250 g',8.50],['500 g',12.50],['1 kg',17.50]], grind:true, notes:['Cacao','Frutos secos','Dulzor balanceado','Acidez limpia']},
   {id:'reliquias', cat:'microlote', badge:'Microlote', name:'Reliquias Andinas', sub:'Selección ML · Microlotes de carácter excepcional', img:'img/bolsa-negra.jpg',
    specs:[['Origen','Napo'],['Productor','W.C'],['Variedad','Sidra'],['Proceso','Natural, fermentación extendida'],['Altura','1450 msnm'],['Calidad','87 puntos']],
    taza:'Frutal intenso, notas vínicas, cuerpo sedoso y final prolongado.',
-   sizes:[['250 g',12],['500 g',16],['1 kg',25]], grind:true},
+   sizes:[['250 g',12],['500 g',16],['1 kg',25]], grind:true, notes:['Frutal intenso','Vínico','Cuerpo sedoso','Final prolongado']},
   {id:'verde-tipica', cat:'verde', badge:'Café verde', name:'Café verde Típica', sub:'Lavado · Venta por volumen', img:'img/rama1.jpg', cover:true,
    specs:[['Variedad','Típica'],['Proceso','Lavado'],['Selección','Por calidad física y perfil de sabor']],
-   taza:'Precio según volumen. Escríbenos y te cotizamos.', sizes:[], grind:false},
+   taza:'Precio según volumen. Escríbenos y te cotizamos.', sizes:[], grind:false, notes:['Grano verde','Lavado','Para tostar']},
   {id:'verde-bourbon', cat:'verde', badge:'Café verde', name:'Café verde Bourbon', sub:'Lavado · Venta por volumen', img:'img/rama1.jpg', cover:true,
    specs:[['Variedad','Bourbon'],['Proceso','Lavado'],['Selección','Por calidad física y perfil de sabor']],
-   taza:'Precio según volumen. Escríbenos y te cotizamos.', sizes:[], grind:false}
+   taza:'Precio según volumen. Escríbenos y te cotizamos.', sizes:[], grind:false, notes:['Grano verde','Lavado','Para tostar']}
 ];
 const GRINDS = ['En grano','Molido para espresso','Molido para filtro / V60','Molido para prensa francesa','Molido para cafetera de goteo'];
+const GSHORT = [['Grano',0],['Espresso',3],['Filtro / V60',5],['Prensa',8],['Goteo',4]];
 /* ============================================================== */
 
 const $ = i => document.getElementById(i);
@@ -282,6 +334,9 @@ const ic = {
   truck:'<path d="M2 6h11v10H2zM13 9h4l4 4v3h-8z"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>', fire:'<path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 3-7 1 2 2 3 3 3 0-3 0-5 0-7z"/>',
   eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', medal:'<circle cx="12" cy="9" r="6"/><path d="m9 14-2 7 5-3 5 3-2-7"/>'
 };
+const BEAN = (c, st) => '<svg class="' + c + '" viewBox="0 0 20 24" style="' + (st || '') + '"><ellipse cx="10" cy="12" rx="8" ry="11" fill="currentColor"/><path d="M8 2c4 5-2 10 2 20" stroke="#120d09" stroke-width="1.6" fill="none"/></svg>';
+const seen = new Set();
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const svg = k => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">' + ic[k] + '</svg>';
 
 $('vals').innerHTML = [['mount','Orígenes andinos'],['bean','Selección regional'],['leaf','Tostado artesanal'],['cup','Perfil de sabor único']]
@@ -310,16 +365,19 @@ function renderChips() {
 function cardHTML(p) {
   const s = sel[p.id];
   const price = p.sizes.length ? p.sizes[s.size][1] * s.qty : 0;
-  return '<article class="card" data-id="' + p.id + '">' +
-    '<button class="pic' + (p.cover ? ' cover' : '') + '" data-zoom="' + p.img + '" aria-label="Ampliar foto"><img src="' + p.img + '" alt="' + esc(p.name) + '" loading="lazy"><span class="badge">' + esc(p.badge) + '</span></button>' +
+  return '<article class="card' + (seen.has(p.id) ? ' in' : '') + '" data-id="' + p.id + '">' +
+    '<div class="pic' + (p.cover ? ' cover' : '') + '" data-burst role="button" tabindex="0" aria-label="Abrir la bolsa de ' + esc(p.name) + '"><img src="' + p.img + '" alt="' + esc(p.name) + '" loading="lazy"><span class="badge">' + esc(p.badge) + '</span>' +
+    '<button class="zoom" data-zoom="' + p.img + '" aria-label="Ampliar foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></svg></button>' +
+    '<div class="notes">' + p.notes.map((n,i) => '<span style="transition-delay:' + (150 + i * 90) + 'ms">' + esc(n) + '</span>').join('') + '</div>' +
+    '<span class="hint">' + (p.cover ? 'Toca para ver sus notas' : 'Toca para abrir la bolsa') + '</span></div>' +
     '<div class="body">' +
       '<div><h3>' + esc(p.name) + '</h3><div class="sub">' + esc(p.sub) + '</div></div>' +
       '<ul class="specs">' + p.specs.map(([a,b]) => '<li><b>' + esc(a) + '</b>' + esc(b) + '</li>').join('') + '</ul>' +
       '<div class="taza"><span class="lbl" style="font-style:normal;display:block">Perfil en taza</span>' + esc(p.taza) + '</div>' +
       (p.sizes.length ?
-        '<div><div class="lbl">Tamaño</div><div class="sizes">' + p.sizes.map(([t,v],i) => '<button class="size" data-size="' + i + '" aria-pressed="' + (s.size === i) + '"><b>' + t + '</b><small>' + money(v) + '</small></button>').join('') + '</div></div>' +
+        '<div><div class="lbl">Tamaño</div><div class="sizes">' + p.sizes.map(([t,v],i) => '<button class="size" data-size="' + i + '" aria-pressed="' + (s.size === i) + '">' + BEAN('sb') + '<span><b>' + t + '</b><small>' + money(v) + '</small></span></button>').join('') + '</div></div>' +
+        (p.grind ? '<div><div class="lbl">Molienda: ' + GRINDS[s.grind] + '</div><div class="grinds">' + GSHORT.map(([g,d],i) => '<button class="gr" data-g="' + i + '" aria-pressed="' + (s.grind === i) + '"><i>' + (d ? [d,d,d].map(x => '<b style="width:' + x + 'px;height:' + x + 'px"></b>').join('') : BEAN('', 'width:12px;height:14px;color:#c9a15a')) + '</i>' + g + '</button>').join('') + '</div></div>' : '') +
         '<div class="row">' +
-          (p.grind ? '<div><div class="lbl">Molienda</div><select data-grind aria-label="Molienda">' + GRINDS.map((g,i) => '<option value="' + i + '"' + (s.grind === i ? ' selected' : '') + '>' + g + '</option>').join('') + '</select></div>' : '') +
           '<div style="flex:0 1 140px"><div class="lbl">Cantidad</div><div class="qty"><button data-q="-1" aria-label="Menos">−</button><output>' + s.qty + '</output><button data-q="1" aria-label="Más">+</button></div></div>' +
         '</div>' +
         '<div class="total"><span>Total</span><b>' + money(price) + '</b></div>' +
@@ -337,11 +395,44 @@ function oneMsg(p) {
   return 'Hola Heirloom D, quiero pedir:\n• ' + s.qty + ' x *' + p.name + '* ' + t + (p.grind ? ' (' + GRINDS[s.grind] + ')' : '') + ' – ' + money(v * s.qty) + '\n\nTotal: ' + money(v * s.qty);
 }
 
+function burst(pic, p) {
+  const open = pic.classList.toggle('open');
+  if (!open || calm) return;
+  const r = pic.getBoundingClientRect();
+  for (let i = 0; i < 14; i++) {
+    const d = document.createElement('div'); d.className = 'flyb'; d.innerHTML = BEAN('');
+    document.body.appendChild(d);
+    const x0 = r.left + r.width / 2, y0 = r.top + r.height * .22, dx = (Math.random() - .5) * r.width * .9, up = 60 + Math.random() * 90;
+    d.animate([
+      {transform: 'translate(' + x0 + 'px,' + y0 + 'px) rotate(0)', opacity: 1},
+      {transform: 'translate(' + (x0 + dx * .6) + 'px,' + (y0 - up) + 'px) rotate(' + (200 * Math.random()) + 'deg)', opacity: 1, offset: .4},
+      {transform: 'translate(' + (x0 + dx) + 'px,' + (r.bottom - 20) + 'px) rotate(' + (400 + 300 * Math.random()) + 'deg)', opacity: 0}
+    ], {duration: 1000 + Math.random() * 400, easing: 'cubic-bezier(.2,.6,.4,1)'}).onfinish = () => d.remove();
+  }
+}
+function fly(btn) {
+  if (calm) return;
+  const a = btn.getBoundingClientRect(), c = $('openCart').getBoundingClientRect();
+  for (let i = 0; i < 3; i++) {
+    const d = document.createElement('div'); d.className = 'flyb'; d.innerHTML = BEAN('');
+    document.body.appendChild(d);
+    const x0 = a.left + a.width / 2, y0 = a.top, x1 = c.left + c.width / 2, y1 = c.top + c.height / 2;
+    d.animate([
+      {transform: 'translate(' + x0 + 'px,' + y0 + 'px) scale(1)'},
+      {transform: 'translate(' + ((x0 + x1) / 2) + 'px,' + (Math.min(y0, y1) - 120) + 'px) scale(1.4) rotate(180deg)', offset: .5},
+      {transform: 'translate(' + x1 + 'px,' + y1 + 'px) scale(.4) rotate(360deg)', opacity: .3}
+    ], {duration: 650, delay: i * 90, easing: 'ease-in', fill: 'backwards'}).onfinish = () => d.remove();
+  }
+}
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); seen.add(x.target.dataset.id); io.unobserve(x.target); } }), {threshold: .12}) : null;
+function watch() { document.querySelectorAll('.card:not(.in)').forEach(c => io ? io.observe(c) : c.classList.add('in')); }
+
 function renderGrid() {
   const t = q.trim().toLowerCase();
   const list = PRODUCTS.filter(p => (cat === 'todos' || p.cat === cat) &&
     (!t || [p.name, p.sub, p.taza, ...p.specs.flat()].join(' ').toLowerCase().includes(t)));
   $('grid').innerHTML = list.length ? list.map(cardHTML).join('') : '<p class="empty">No encontramos cafés con esa búsqueda.</p>';
+  watch();
 }
 
 function updateCard(id) {
@@ -390,12 +481,16 @@ $('grid').addEventListener('click', e => {
   let b;
   if (b = e.target.closest('[data-size]')) { s.size = +b.dataset.size; updateCard(id); }
   else if (b = e.target.closest('[data-q]')) { s.qty = Math.max(1, Math.min(99, s.qty + +b.dataset.q)); updateCard(id); }
-  else if (e.target.closest('[data-add]')) {
+  else if (b = e.target.closest('[data-g]')) { s.grind = +b.dataset.g; updateCard(id); }
+  else if (e.target.closest('[data-zoom]')) return;
+  else if (b = e.target.closest('[data-burst]')) burst(b, p);
+  else if (b = e.target.closest('[data-add]')) { fly(b);
     const ex = state.cart.find(l => l.id === id && l.size === s.size && l.grind === s.grind);
     if (ex) ex.qty += s.qty; else state.cart.push({id, size:s.size, grind:s.grind, qty:s.qty});
-    renderCart(); toast('Agregado: ' + p.name + ' ' + p.sizes[s.size][0]);
+    renderCart(); setTimeout(() => { $('openCart').classList.remove('bump'); void $('openCart').offsetWidth; $('openCart').classList.add('bump'); }, calm ? 0 : 650); toast('Agregado: ' + p.name + ' ' + p.sizes[s.size][0]);
   }
 });
+$('grid').addEventListener('keydown', e => { const b = e.target.closest('[data-burst]'); if (b && e.target === b && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); burst(b, byId[b.closest('.card').dataset.id]); } });
 $('grid').addEventListener('change', e => { if (e.target.matches('[data-grind]')) { const id = e.target.closest('.card').dataset.id; sel[id].grind = +e.target.value; updateCard(id); } });
 
 $('lines').addEventListener('click', e => {
@@ -424,10 +519,29 @@ $('yr').textContent = new Date().getFullYear();
 
 addEventListener('claude:export', e => e.detail.setRows('#grid', PRODUCTS.map(p => ({Producto:p.name, Detalle:p.sub, Precios:p.sizes.length ? p.sizes.map(([t,v]) => t + ' ' + money(v)).join(', ') : 'A consultar', 'Perfil en taza':p.taza}))));
 
+const Q1 = [['cup','Chocolate, cacao y nueces','origenes'],['leaf','Frutas, vino y dulzor intenso','reliquias']];
+const Q2 = [['Grano, lo muelo yo',0],['Espresso',1],['Filtro / V60',2],['Prensa francesa',3],['Cafetera de goteo',4]];
+const quiz = {a:null, b:null};
+function renderQuiz() {
+  $('q1').innerHTML = Q1.map(([k,t],i) => '<button class="opt" data-q1="' + i + '" aria-pressed="' + (quiz.a === i) + '">' + svg(k) + t + '</button>').join('');
+  $('q2').innerHTML = Q2.map(([t],i) => '<button class="opt" data-q2="' + i + '" aria-pressed="' + (quiz.b === i) + '">' + t + '</button>').join('');
+  if (quiz.a === null || quiz.b === null) { $('qres').textContent = quiz.a === null && quiz.b === null ? '' : 'Falta una respuesta…'; return; }
+  const id = Q1[quiz.a][2], p = byId[id];
+  sel[id].grind = Q2[quiz.b][1];
+  $('qres').textContent = 'Tu café: ' + p.name + ' (' + GRINDS[sel[id].grind] + '). ¡Te lo mostramos!';
+  cat = 'todos'; q = ''; $('q').value = ''; seen.add(id); renderChips(); renderGrid();
+  const c = document.querySelector('.card[data-id="' + id + '"]');
+  c.classList.add('glow'); c.scrollIntoView({behavior: calm ? 'auto' : 'smooth', block: 'center'});
+  setTimeout(() => { const n = document.querySelector('.card[data-id="' + id + '"]'); if (n) { n.classList.remove('glow'); const pic = n.querySelector('[data-burst]'); if (pic && !pic.classList.contains('open')) burst(pic, p); } }, 1600);
+}
+$('q1').addEventListener('click', e => { const b = e.target.closest('[data-q1]'); if (b) { quiz.a = +b.dataset.q1; renderQuiz(); } });
+$('q2').addEventListener('click', e => { const b = e.target.closest('[data-q2]'); if (b) { quiz.b = +b.dataset.q2; renderQuiz(); } });
+$('beans').innerHTML = Array.from({length: 14}, (_, i) => BEAN('', 'left:' + (i * 7.3 % 100) + '%;animation-duration:' + (9 + (i * 3.7 % 8)) + 's;animation-delay:-' + (i * 1.9 % 12) + 's;width:' + (14 + i % 4 * 5) + 'px')).join('');
+
 function start(d) {
   if (d && Array.isArray(d.cart)) state = Object.assign(state, d);
   $('cName').value = state.name || ''; $('cAddr').value = state.addr || '';
-  renderChips(); renderGrid(); renderCart();
+  renderChips(); renderGrid(); renderCart(); renderQuiz();
 }
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 }
