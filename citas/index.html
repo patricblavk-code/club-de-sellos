@@ -206,28 +206,49 @@ async function reservar(cid){
   return out}
  const cab=()=>top(c,c.profesional||'Reserva tu cita');
  const paso=(n,t)=>`<p class="sub" style="font-weight:700;margin-bottom:6px">Paso ${n} de 4 · ${t}</p>`;
+ const VISTAS={};
+ const reset=()=>Object.assign(st,{sv:null,pf:'',fecha:'',hora:'',pfAsig:'',pfFijo:'',_guardada:false,_waOk:false,hecho:false,_ult:null});
+ function ir(v,reemplazar){history[reemplazar?'replaceState':'pushState']({cv:v},'');(VISTAS[v]||p0)();window.scrollTo(0,0)}
+ window.onpopstate=e=>{const v=e.state?.cv||'inicio';if(st.hecho&&v!=='listo'){reset();history.replaceState({cv:'inicio'},'');return p0()}const ok={p2:()=>st.sv,p3:()=>st.sv,p4:()=>st.sv&&st.hora,listo:()=>st._ult}[v];if(ok&&!ok()){history.replaceState({cv:'inicio'},'');return p0()}(VISTAS[v]||p0)();window.scrollTo(0,0)};
+ const navB=()=>`<div class="row" style="margin-top:6px"><button class="btn" data-back>‹ Atrás</button><button class="btn" data-home>🏠 Inicio</button></div>`;
+ const enl=()=>{app.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>history.length>1?history.back():ir('inicio',true));app.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>{reset();ir('inicio')})};
+ const pfNom=id=>profes.find(p=>p.id===id)?.nombre||'';
+ const elegirSv=x=>{st.sv=x;if(st.pfFijo){st.pf=st.pfFijo;return ir('p3')}const l=profesDe(x);if(l.length){return ir('p2')}st.pf='';ir('p3')};
+ function p0(){reset();
+  let mc=[];try{mc=JSON.parse(ls.get('mis_citas')||'[]').filter(x=>x.c===cid&&x.f>=HOY())}catch(e){}
+  app.innerHTML=cab()+`<div class="card c"><h2>¡Bienvenido! 👋</h2><p class="sub">Elige tu servicio, con quién atenderte y la hora que te quede mejor.</p>
+  <button class="btn p" id="iNueva" style="font-size:18px;padding:15px">📅 Agendar cita nueva</button>
+  ${mc.map(x=>`<a class="btn" href="${BASE}?c=${encodeURIComponent(x.c)}&t=${encodeURIComponent(x.t)}">🗓️ Mi cita: ${esc(x.s||'')} · ${esc(fLarga(x.f))} ${hora12(x.h)}</a>`).join('')}</div>
+  ${servicios.length?`<div class="card"><h2>🧾 Servicios y precios</h2><p class="sub">Toca uno para reservarlo.</p>${servicios.map(x=>`<div class="t" data-is="${x.id}" style="cursor:pointer;border-left:8px solid ${x.color||'#ccc'}"><div class="fila"><div class="n"><b style="font-size:16px">${esc(x.nombre)}</b><span>⏱ ${x.duracion||30} min</span></div>${precioTxt(x)?`<b style="font-size:${(x.precioTipo||'fijo')==='fijo'?16:13}px;text-align:right">${esc(precioTxt(x))}</b>`:''}<b>›</b></div></div>`).join('')}</div>`:''}
+  ${profes.length?`<div class="card"><h2>🧑‍⚕️ Nuestros profesionales</h2><p class="sub">Toca uno para reservar con esa persona.</p>${profes.map(p=>`<div class="t" data-ip="${p.id}" style="cursor:pointer"><div class="fila">${avatar(p)}<div class="n"><b>${esc(p.nombre)}</b><span>${esc(p.especialidad||'')}</span></div><b>›</b></div></div>`).join('')}</div>`:''}
+  <div class="card">${c.direccion?`<p class="sub" style="margin-bottom:6px">📍 ${esc(c.direccion)} · <a target="_blank" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.direccion)}">Ver mapa</a></p>`:''}${c.telefono?`<a class="btn wa" target="_blank" href="https://wa.me/${telWa(c.telefono)}">💬 Escríbenos por WhatsApp</a>`:''}<button class="btn" id="iInst">📲 Guardar esta app en mi celular</button></div>`;
+  $('iNueva').onclick=()=>ir('p1');$('iInst').onclick=guardarEnCel;
+  app.querySelectorAll('[data-is]').forEach(e=>e.onclick=()=>elegirSv(servicios.find(x=>x.id===e.dataset.is)));
+  app.querySelectorAll('[data-ip]').forEach(e=>e.onclick=()=>{st.pfFijo=e.dataset.ip;ir('p1')});
+ }
  function p1(){
-  if(!servicios.length){st.sv={id:'',nombre:'Cita',duracion:R.intervalo,precio:0};return profes.length>1?p2():p3()}
-  app.innerHTML=cab()+`<div class="card">${paso(1,'Elige el servicio')}${servicios.map(x=>`<div class="t" data-s="${x.id}" style="cursor:pointer;border-left:8px solid ${x.color||'#ccc'}"><div class="fila"><div class="n"><b style="font-size:16px">${esc(x.nombre)}</b><span>⏱ ${x.duracion||30} min${(()=>{const q=profesDe(x);return q.length?' · 🧑‍⚕️ '+q.length+' profesional'+(q.length>1?'es':''):''})()}</span></div>${precioTxt(x)?`<b style="font-size:${(x.precioTipo||'fijo')==='fijo'?16:13}px;text-align:right">${esc(precioTxt(x))}</b>`:''}<b>›</b></div></div>`).join('')}</div>${profes.length?`<div class="card"><h2>🧑‍⚕️ Nuestro equipo</h2>${profes.map(p=>`<div class="fila" style="display:flex;align-items:center;gap:10px;margin:8px 0">${avatar(p,40)}<div class="n"><b>${esc(p.nombre)}</b><span class="sub" style="display:block">${esc(p.especialidad||'')}</span></div></div>`).join('')}</div>`:''}`;
-  app.querySelectorAll('[data-s]').forEach(e=>e.onclick=()=>{st.sv=servicios.find(x=>x.id===e.dataset.s);profesDe(st.sv).length>1?p2():(st.pf=profesDe(st.sv)[0]?.id||'',p3())});
+  if(!servicios.length){st.sv={id:'',nombre:'Cita',duracion:R.intervalo,precio:0};if(st.pfFijo){st.pf=st.pfFijo;return ir('p3',true)}return ir(profes.length?'p2':'p3',true)}
+  const svs=st.pfFijo?servicios.filter(x=>profesDe(x).some(p=>p.id===st.pfFijo)):servicios;
+  app.innerHTML=cab()+`<div class="card">${paso(1,'Elige el servicio')}${st.pfFijo?`<div class="aviso" style="background:#fff;display:flex;align-items:center;gap:8px">${avatar(profes.find(p=>p.id===st.pfFijo),34)}<span>Con <b>${esc(pfNom(st.pfFijo))}</b></span> <a href="#" id="qPf" style="margin-left:auto;color:inherit;font-size:13px">Cambiar</a></div>`:''}${(svs.length?svs:servicios).map(x=>`<div class="t" data-s="${x.id}" style="cursor:pointer;border-left:8px solid ${x.color||'#ccc'}"><div class="fila"><div class="n"><b style="font-size:16px">${esc(x.nombre)}</b><span>⏱ ${x.duracion||30} min${(()=>{const q=profesDe(x);return q.length?' · 🧑‍⚕️ '+q.length+' profesional'+(q.length>1?'es':''):''})()}</span></div>${precioTxt(x)?`<b style="font-size:${(x.precioTipo||'fijo')==='fijo'?16:13}px;text-align:right">${esc(precioTxt(x))}</b>`:''}<b>›</b></div></div>`).join('')}${navB()}</div>`;
+  enl();if($('qPf'))$('qPf').onclick=e=>{e.preventDefault();st.pfFijo='';p1()};
+  app.querySelectorAll('[data-s]').forEach(e=>e.onclick=()=>elegirSv(servicios.find(x=>x.id===e.dataset.s)));
  }
  function p2(){const l=profesDe(st.sv);
-  app.innerHTML=cab()+`<div class="card">${paso(2,'¿Con quién?')}<div class="t" data-p="" style="cursor:pointer"><div class="fila"><div class="n"><b>✨ Cualquiera disponible</b><span>Te damos el primer horario libre</span></div><b>›</b></div></div>
+  app.innerHTML=cab()+`<div class="card">${paso(2,'¿Con quién quieres atenderte?')}<p class="sub" style="margin-bottom:6px">${esc(st.sv.nombre)}${precioTxt(st.sv)?' · '+esc(precioTxt(st.sv)):''}</p>${l.length>1?`<div class="t" data-p="" style="cursor:pointer"><div class="fila"><div class="n"><b>✨ Cualquiera disponible</b><span>Te damos el primer horario libre</span></div><b>›</b></div></div>`:''}
   ${l.map(p=>`<div class="t" data-p="${p.id}" style="cursor:pointer"><div class="fila">${avatar(p)}<div class="n"><b>${esc(p.nombre)}</b><span>${esc(p.especialidad||'')}</span></div><b>›</b></div></div>`).join('')}
-  <button class="btn" id="atr">‹ Atrás</button></div>`;
-  app.querySelectorAll('[data-p]').forEach(e=>e.onclick=()=>{st.pf=e.dataset.p;p3()});$('atr').onclick=p1;
+  ${navB()}</div>`;enl();
+  app.querySelectorAll('[data-p]').forEach(e=>e.onclick=()=>{st.pf=e.dataset.p;ir('p3')});
  }
  async function p3(){
   const dias=[];for(let i=0;i<=R.diasMax&&dias.length<60;i++){const f=sumar(HOY(),i),d=deIso(f).getDay();if(H[d]?.on)dias.push(f)}
   app.innerHTML=cab()+`<div class="card">${paso(3,'Elige día y hora')}<p class="sub">${esc(st.sv.nombre)}${st.pf?' · '+esc(profes.find(p=>p.id===st.pf)?.nombre||''):''}</p>
   <div class="chips" id="rDias" style="padding-bottom:6px">${dias.map(f=>{const d=deIso(f);return `<button data-f="${f}" style="min-width:64px;padding:8px"><b style="display:block">${DIASG[d.getDay()]}</b>${d.getDate()}/${d.getMonth()+1}</button>`}).join('')}</div>
   <div id="rHoras" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin-top:8px"><p class="sub">Elige un día.</p></div>
-  <button class="btn" id="atr">‹ Atrás</button></div>`;
-  $('atr').onclick=()=>profesDe(st.sv).length>1?p2():p1();
+  ${navB()}</div>`;enl();
   const elegir=async f=>{st.fecha=f;app.querySelectorAll('#rDias button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));
    $('rHoras').innerHTML='<p class="sub">Buscando horarios…</p>';const hs=await horasDe(f);
    $('rHoras').innerHTML=hs.map(x=>`<button class="btn" style="margin:0;padding:10px" data-h="${x.h}" data-p="${x.p}">${hora12(x.h)}</button>`).join('')||'<p class="sub" style="grid-column:1/-1">No quedan horarios libres este día. Prueba otro.</p>';
-   $('rHoras').querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{st.hora=b.dataset.h;st.pfAsig=b.dataset.p;p4()})};
+   $('rHoras').querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{st.hora=b.dataset.h;st.pfAsig=b.dataset.p;ir('p4')})};
   app.querySelectorAll('#rDias button').forEach(b=>b.onclick=()=>elegir(b.dataset.f));
   if(dias.length)elegir(st.fecha&&dias.includes(st.fecha)?st.fecha:dias[0]);else $('rHoras').innerHTML='<p class="sub">No hay días disponibles.</p>';
  }
@@ -236,19 +257,19 @@ async function reservar(cid){
   <div class="aviso" style="background:#fff">📅 <b>${esc(fLarga(st.fecha))}</b> a las <b>${hora12(st.hora)}</b><br>${esc(st.sv.nombre)}${p?' · '+esc(p.nombre):''}${precioTxt(st.sv)?' · '+esc(precioTxt(st.sv)):''}</div>
   <label>Tu nombre</label><input id="rNom" maxlength="50" autocomplete="name"><label>Tu WhatsApp</label><input id="rTel" inputmode="tel" placeholder="0991234567" maxlength="15">
   <label>Nota (opcional)</label><input id="rNota" maxlength="120" placeholder="${esc(c.campoExtra?c.campoExtra+'…':'Algo que debamos saber')}">
-  <button class="btn p" id="rOk">${R.confirmarAuto?'Reservar cita':'Solicitar cita'}</button><button class="btn" id="atr">‹ Cambiar horario</button></div>`;
+  <button class="btn p" id="rOk">${R.confirmarAuto?'Reservar cita':'Solicitar cita'}</button>${navB()}</div>`;
   try{const g=JSON.parse(ls.get('reserva_yo')||'{}');if(g.n){$('rNom').value=g.n;$('rTel').value=g.t}}catch(e){}
-  $('atr').onclick=p3;
+  enl();
   $('rOk').onclick=async()=>{const paciente=$('rNom').value.trim(),tel=$('rTel').value.replace(/\D/g,'');
    if(paciente.length<2)return toast('Escribe tu nombre');if(tel.length<9)return toast('Revisa tu WhatsApp');
    $('rOk').disabled=true;
    try{delete ocup[st.fecha];const items=await ocupados(st.fecha),dur=st.sv.duracion||30;
-    if(!libre(items,aMin(st.hora),dur,st.pfAsig)){toast('Ese horario se acaba de ocupar, elige otro');return p3()}
+    if(!libre(items,aMin(st.hora),dur,st.pfAsig)){toast('Ese horario se acaba de ocupar, elige otro');return ir('p3',true)}
     const tid=rid(20),b=writeBatch(db);
     b.set(doc(db,'consultorios',cid,'citas',tid),{paciente,tel,fecha:st.fecha,hora:st.hora,duracion:dur,motivo:st.sv.nombre,servicioId:st.sv.id||'',profesionalId:st.pfAsig||'',precio:+st.sv.precio||0,nota:$('rNota').value.trim(),estado:R.confirmarAuto?'confirmado':'pendiente',origen:'online',creado:serverTimestamp()});
     const nuevo=[...items,{h:st.hora,d:dur,p:st.pfAsig||''}];
     b.set(doc(db,'consultorios',cid,'ocupado',st.fecha),{items:nuevo});
-    await b.commit();ls.set('reserva_yo',JSON.stringify({n:paciente,t:tel}));listo(tid,paciente,p)}
+    await b.commit();ls.set('reserva_yo',JSON.stringify({n:paciente,t:tel}));st.hecho=true;st._ult=[tid,paciente,p];history.replaceState({cv:'listo'},'');listo(tid,paciente,p)}
    catch(e){console.error(e);$('rOk').disabled=false;toast('No se pudo reservar, intenta de nuevo')}};
  }
  function listo(tid,nom,p){const link=`${BASE}?c=${cid}&t=${tid}`;
@@ -273,11 +294,12 @@ async function reservar(cid){
   <a class="btn" href="${link}">Ver o cancelar mi cita</a>
   ${waUrl?`<a class="btn wa" target="_blank" href="${waUrl}">💬 Enviar otra vez por WhatsApp</a>`:''}
   <button class="btn" id="inst">📲 Guardar esta app en mi celular</button>
-  <button class="btn p" id="otra">Reservar otra cita</button></div>`;
+  <button class="btn p" id="otra">📅 Agendar otra cita</button><button class="btn" id="ini">🏠 Volver al inicio</button></div>`;
   $('inst').onclick=guardarEnCel;
-  $('otra').onclick=()=>{Object.assign(st,{sv:null,pf:'',fecha:'',hora:'',pfAsig:'',_guardada:false});p1()};
+  $('otra').onclick=()=>{reset();history.replaceState({cv:'inicio'},'');ir('p1')};$('ini').onclick=()=>{reset();ir('inicio',true)};
  }
- p1();
+ Object.assign(VISTAS,{inicio:p0,p1,p2,p3,p4,listo:()=>st._ult?listo(...st._ult):p0()});
+ history.replaceState({cv:"inicio"},"");p0();
 }
 
 /* ============ PANEL ============ */
