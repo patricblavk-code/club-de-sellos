@@ -277,7 +277,7 @@ async function reservar(cid){
   if(!st._guardada){st._guardada=true;let mc=[];try{mc=JSON.parse(ls.get('mis_citas')||'[]')}catch(e){}mc=[{c:cid,t:tid,n:c.nombre,f:st.fecha,h:st.hora,s:st.sv.nombre},...mc.filter(x=>x.t!==tid)].slice(0,10);ls.set('mis_citas',JSON.stringify(mc))}
   const [y,mo,d]=st.fecha.split('-').map(Number),[hh,mm]=st.hora.split(':').map(Number),ini=new Date(y,mo-1,d,hh,mm),fin=new Date(ini.getTime()+(st.sv.duracion||30)*6e4),pd=n=>String(n).padStart(2,'0'),ff=x=>`${x.getFullYear()}${pd(x.getMonth()+1)}${pd(x.getDate())}T${pd(x.getHours())}${pd(x.getMinutes())}00`;
   const gc='https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:`${st.sv.nombre} · ${c.nombre}`,dates:`${ff(ini)}/${ff(fin)}`,location:c.direccion||'',details:`Gestiona tu cita: ${link}`});
-  const waMsg=`¡Hola ${c.nombre}! 👋 Acabo de reservar una cita:\n\n👤 Nombre: ${nom}\n🧾 Servicio: ${st.sv.nombre}${p?'\n🧑‍⚕️ Con: '+p.nombre:''}\n📅 Fecha: ${fLarga(st.fecha)}\n🕐 Hora: ${hora12(st.hora)}\n\nVer mi cita: ${link}\nReservar otra vez: ${BASE}?r=${cid}`;
+  const waMsg=`¡Hola ${c.nombre}! 👋 Acabo de reservar una cita:\n\n👤 Nombre: ${nom}\n🧾 Servicio: ${st.sv.nombre}${p?'\n🧑‍⚕️ Con: '+p.nombre:''}\n📅 Fecha: ${fLarga(st.fecha)}\n🕐 Hora: ${hora12(st.hora)}\n\nVer mi cita: ${link}\nReservar otra vez: ${BASE}?r=${c.enlace||cid}`;
   const waUrl=c.telefono?`https://wa.me/${telWa(c.telefono)}?text=${encodeURIComponent(waMsg)}`:'';
   if(waUrl&&!st._waOk){app.innerHTML=cab()+`<div class="card c"><div class="big">📲</div><h2>¡Último paso!</h2>
   <p class="sub">Envía tu reserva por WhatsApp a <b>${esc(c.nombre)}</b> para que la vea al instante.</p>
@@ -424,17 +424,25 @@ function editarNeg(id,c={}){
  <label>Logo del negocio (opcional)</label><input id="nLogo" type="file" accept="image/*"><div class="lgprev" id="nLogoP"></div>
  <label>WhatsApp del negocio (con código de país, ej. 593991234567)</label><input id="nTel" value="${esc(c.telefono||'')}" inputmode="tel" maxlength="15">
  <div class="row"><div><label>Ícono</label><input id="nIco" value="${esc(c.icono||'🦷')}" maxlength="4"></div><div><label>Color</label><input id="nCol" type="color" value="${c.color||'#f5c518'}" style="height:46px"></div></div>
+ ${id?`<label>Enlace de reservas</label><input id="nEnl" value="${esc(c.enlace||id)}" maxlength="30"><p class="sub" style="margin-top:4px">Así se verá: ${esc(BASE)}?r=<b id="nEnlV">${esc(c.enlace||id)}</b><br>Si lo cambias, comparte o imprime el QR nuevo. El enlace anterior <b>sigue funcionando</b>.</p><button class="btn" type="button" id="nEnlN">✨ Usar el nombre del negocio</button>`:''}
  <label>Mensaje de recordatorio</label><textarea id="nMsg">${esc(c.plantilla||PLANTILLA)}</textarea>
  <p class="sub">Puedes usar: {nombre} {motivo} {cuando} {hora} {negocio} {direccion} {link}</p>
  <button class="btn d" id="nOk">Guardar</button>`);
+ if($('nEnl')){const v=()=>$('nEnlV').textContent=slugify($('nEnl').value)||id;$('nEnl').oninput=v;$('nEnlN').onclick=()=>{$('nEnl').value=slugify($('nNom').value);v()}}
  let logo=c.logo||'';const vLogo=()=>{$('nLogoP').innerHTML=logo?`<img src="${esc(logo)}" alt=""><button class="btn" id="nLogoX" style="width:auto;margin:0">Quitar logo</button>`:'';if(logo)$('nLogoX').onclick=()=>{logo='';$('nLogo').value='';vLogo()}};vLogo();
  $('nLogo').onchange=async e=>{try{logo=await achicarLogo(e.target.files[0]);vLogo()}catch(x){toast(x.message)}};
  $('nOk').onclick=async()=>{
   const nombre=$('nNom').value.trim();if(nombre.length<3)return toast('Escribe el nombre del negocio');
   const data={nombre,profesional:$('nPro').value.trim(),direccion:$('nDir').value.trim(),telefono:$('nTel').value.trim(),icono:$('nIco').value.trim()||'📅',color:$('nCol').value,plantilla:$('nMsg').value.trim()||PLANTILLA,logo,owner:auth.currentUser.uid};
   $('nOk').disabled=true;
-  try{if(id){await updateDoc(doc(db,'consultorios',id),data);cerrar();toast('Guardado')}
-   else{let nid=slugify(nombre);if((await getDoc(doc(db,'consultorios',nid))).exists())nid+='-'+rid(4);
+  try{if(id){const nuevo=$('nEnl')?slugify($('nEnl').value):'',actual=c.enlace||id;
+    if(nuevo&&nuevo!==actual){if(nuevo.length<3){$('nOk').disabled=false;return toast('Enlace muy corto')}
+     if(nuevo!==id){const [ex,al]=await Promise.all([getDoc(doc(db,'consultorios',nuevo)),getDoc(doc(db,'enlaces',nuevo))]);
+      if(ex.exists()||(al.exists()&&al.data().id!==id)){$('nOk').disabled=false;return toast('Ese enlace ya lo usa otro negocio, prueba otro')}
+      if(!al.exists())await setDoc(doc(db,'enlaces',nuevo),{tipo:'citas',id})}
+     data.enlace=nuevo}
+    await updateDoc(doc(db,'consultorios',id),data);cerrar();toast(data.enlace?'Guardado · comparte tu enlace nuevo':'Guardado')}
+   else{let nid=slugify(nombre);const ocupado=async x=>(await getDoc(doc(db,'consultorios',x))).exists()||(await getDoc(doc(db,'enlaces',x))).exists();if(await ocupado(nid))nid+='-'+rid(4);
     await setDoc(doc(db,'consultorios',nid),{...data,creado:serverTimestamp()});cerrar();ls.set('citas_panel',nid);window._abierto=nid;agenda(nid)}}
   catch(e){$('nOk').disabled=false;err(e)}};
 }
@@ -648,7 +656,7 @@ function agenda(cid){
     if(on&&(!desde||!hasta||desde>=hasta))return toast(`Revisa el horario del ${DIAS[d]}`);nh[d]={on,desde,hasta}}
    try{await updateDoc(doc(db,'consultorios',cid),{horario:nh});toast('Horario guardado')}catch(e){err(e)}};
  }
- const R=()=>({...RDEF,...(c.reserva||{})}),linkR=()=>`${BASE}?r=${cid}`;
+ const R=()=>({...RDEF,...(c.reserva||{})}),linkR=()=>`${BASE}?r=${c.enlace||cid}`;
  function secAjustes(){
   $('sec').innerHTML=`<div class="card"><h2>⚙️ Ajustes</h2>
   <button class="btn" id="aNeg">🏪 Negocio, color y mensaje de recordatorio</button>
@@ -759,7 +767,7 @@ function agenda(cid){
  const PIE='📅 Reserva tu cita cuando quieras desde aquí:\n{link}\n\n📍 O acércate a nuestro local: {direccion}';
  const GN={inactivos:'💤 No vuelven hace tiempo',perdidas:'✕ Cancelaron o no vinieron',todos:'👥 Todos los clientes'};
  function grupos(){
-  let g='inactivos',plazo=90,conPie=c.pieGOn!==false;const loc={};const linkR=`${BASE}?r=${encodeURIComponent(cid)}`;const msjDe=tel=>loc[tel]||(c.msjs||{})[tel];
+  let g='inactivos',plazo=90,conPie=c.pieGOn!==false;const loc={};const linkR=`${BASE}?r=${encodeURIComponent(c.enlace||cid)}`;const msjDe=tel=>loc[tel]||(c.msjs||{})[tel];
   const clientesDe=()=>{const m={},hoy=HOY();
    todas.forEach(t=>{if(!t.tel)return;const x=m[t.tel]||(m[t.tel]={tel:t.tel,nombre:t.paciente,ult:null,prox:null});
     if(t.fecha>=hoy&&!['cancelado','falto'].includes(t.estado)){if(!x.prox||t.fecha<x.prox.fecha)x.prox=t}
@@ -847,7 +855,8 @@ function agenda(cid){
 }
 
 /* ============ RUTAS ============ */
-if(P.get('r'))reservar(slugify(P.get('r')));
+async function resolverR(x){try{if((await getDoc(doc(db,'consultorios',x))).exists())return x;const e=await getDoc(doc(db,'enlaces',x));if(e.exists()&&e.data().tipo==='citas')return e.data().id}catch(e){console.error(e)}return x}
+if(P.get('r'))resolverR(slugify(P.get('r'))).then(reservar);
 else if(P.get('c')&&P.get('t'))confirmar(slugify(P.get('c')),P.get('t').replace(/[^a-z0-9]/g,''));
 else onAuthStateChanged(auth,u=>{window._abierto=null;u?inicio(u):login()});
 </script><script>(function(){var A={"m": "📅", "msgs": ["¡Hola! Agenda tu cita en segundos 👇", "Elige el día con las flechas", "Te recordamos por WhatsApp 💬"], "c": ["📅", "✨", "⭐"]};

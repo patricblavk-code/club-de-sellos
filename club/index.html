@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Club de Sellos</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+<style>
+:root{--c1:#4a2a1a;--c2:#ff5c8a;--suave:#ffe1ec;--fondo:#fff7f2;--txt:#2b170d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Outfit,sans-serif;background:var(--fondo);color:var(--txt);min-height:100vh;display:flex;justify-content:center;padding:16px 14px 40px}
+.app{width:100%;max-width:440px}
+.brand{background:linear-gradient(135deg,var(--c1),color-mix(in srgb,var(--c1) 70%,#fff));color:#fff;border-radius:24px;padding:20px;margin-bottom:14px;position:relative;overflow:hidden}
+.brand .ico{position:absolute;right:16px;top:14px;font-size:48px}
+.brand .logo{position:absolute;right:14px;top:14px;width:64px;height:64px;border-radius:16px;object-fit:cover;background:#fff}
+.brand h1{font:600 26px 'Playfair Display';padding-right:70px}.brand p{opacity:.85;font-size:13px;padding-right:70px}
+.stats{display:flex;gap:8px;margin-top:14px}.stats div{flex:1;background:#ffffff22;border-radius:12px;padding:8px;text-align:center}
+.stats b{display:block;font-size:19px}.stats span{font-size:11px;opacity:.85}
+.card{background:#fff;border-radius:22px;padding:18px;box-shadow:0 8px 28px #0000000f;margin-bottom:14px}
+h2{font:600 18px 'Playfair Display';color:var(--c1);margin-bottom:10px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font:600 15px Outfit;cursor:pointer;margin-top:8px;text-align:center;text-decoration:none}
+.btn.p{background:var(--c2);color:#fff}.btn.c{background:var(--c1);color:#fff}.btn.s{background:var(--suave);color:var(--c1)}
+.btn:disabled{opacity:.45}
+input,select{width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--suave);font:15px Outfit;background:#fff;margin-top:6px}
+label{display:block;font-size:13px;font-weight:600;color:var(--c1);margin-top:10px}
+.sub{font-size:13px;color:#7d6b63}.c{text-align:center}
+.stamps{display:grid;grid-template-columns:repeat(var(--cols,3),1fr);gap:10px;margin:10px 0}
+.st{aspect-ratio:1;border-radius:50%;border:2px dashed color-mix(in srgb,var(--c2) 55%,#fff);display:grid;place-items:center;background:#fff;font-size:24px}
+.st.on{border:0;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--c2) 40%,#fff),var(--c2));animation:pop .4s}
+@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.15)}}
+.bar{height:8px;background:var(--suave);border-radius:9px;overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;background:var(--c2);border-radius:9px;transition:width .5s}
+.code{font:700 24px monospace;color:var(--c2);letter-spacing:3px}
+.cli{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f3e7e3;cursor:pointer}
+.av{width:40px;height:40px;border-radius:50%;background:var(--suave);display:grid;place-items:center;font-weight:700;color:var(--c2);flex-shrink:0}
+.cli .n{flex:1;min-width:0}.cli .n b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cli .n span{font-size:12px;color:#8a7a72}
+.cli .r{text-align:right;font-size:12px;color:#8a7a72;min-width:58px}.cli .r b{display:block;font-size:16px;color:var(--c1)}
+.badge{background:#22b35e;color:#fff;font-size:11px;padding:2px 8px;border-radius:99px;font-weight:700}
+.filtros{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}.filtros button{border:0;background:var(--suave);color:var(--c1);padding:8px 12px;border-radius:99px;font:600 12px Outfit;white-space:nowrap;cursor:pointer}.filtros button.on{background:var(--c1);color:#fff}
+.modal{position:fixed;inset:0;background:#000a;display:none;place-items:center;z-index:8;padding:16px;overflow:auto}
+.modal.on{display:grid}.modal .card{width:100%;max-width:400px;margin:0}
+.x{float:right;border:0;background:none;font-size:22px;cursor:pointer;color:var(--c1)}
+.win{text-align:center}.win .big{font-size:70px;animation:pop .6s}.win h1{font:600 34px 'Playfair Display';color:var(--c2);margin:6px 0}
+.toast{position:fixed;left:50%;top:16px;transform:translate(-50%,-120px);background:var(--c1);color:#fff;padding:12px 20px;border-radius:99px;font-weight:600;transition:.4s;z-index:20;max-width:90vw;text-align:center}
+.toast.on{transform:translate(-50%,0)}
+.conf{position:fixed;top:-20px;font-size:22px;z-index:19;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.qr{display:flex;justify-content:center;margin:10px 0}.qr img,.qr canvas{border:8px solid #fff;border-radius:10px}
+video{width:100%;border-radius:14px;background:#000;margin-top:8px}
+.hist{font-size:12px;color:#8a7a72;margin-top:8px;max-height:120px;overflow:auto}
+.hide{display:none!important}
+.row{display:flex;gap:8px}.row>*{flex:1}
+</style><style>:root{--acc:#ff5c8a}
+@keyframes upin{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes wob{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+@keyframes shine{from{background-position:-200% 0}to{background-position:200% 0}}
+@keyframes sheet{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+.card,.t,.cli,.appt{animation:upin .35s cubic-bezier(.2,.9,.3,1.2) both}
+.card:nth-of-type(2){animation-delay:.05s}.card:nth-of-type(3){animation-delay:.1s}.card:nth-of-type(4){animation-delay:.15s}
+button,.btn,a.btn{transition:transform .12s,box-shadow .12s,filter .12s;-webkit-tap-highlight-color:transparent}
+button:active:not(:disabled),.btn:active{transform:scale(.95)!important;filter:brightness(.95)}
+.pop-tap{animation:wob .4s}
+#__mascot{position:fixed;right:14px;bottom:86px;z-index:20;display:flex;align-items:flex-end;gap:6px;pointer-events:none;transition:opacity .3s,transform .3s}
+#__mascot .bb{background:#fff;border-radius:18px 18px 4px 18px;padding:9px 13px;font:700 13px system-ui,sans-serif;color:#222;box-shadow:0 6px 18px #0002;max-width:190px;line-height:1.25}
+#__mascot .em{font-size:44px;filter:drop-shadow(0 4px 4px #0002);animation:wob 2.4s infinite}
+#__mascot.hide{opacity:0;transform:translateY(20px)}
+.__rip{position:fixed;width:14px;height:14px;border-radius:50%;pointer-events:none;z-index:999;background:var(--acc);opacity:.45;transform:translate(-50%,-50%) scale(1);animation:rip .5s forwards}
+@keyframes rip{to{transform:translate(-50%,-50%) scale(6);opacity:0}}
+.__conf{position:fixed;top:-20px;z-index:998;font-size:22px;pointer-events:none;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.2}}
+
+.brand{border-radius:28px;box-shadow:0 10px 26px #4a2a1a33}
+.brand .ico{animation:wob 2.6s infinite}
+.brand::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#fff3 50%,transparent 70%);background-size:200% 100%;animation:shine 4s infinite}
+.btn.p{background:linear-gradient(135deg,var(--c2),color-mix(in srgb,var(--c2) 70%,#a855f7));box-shadow:0 5px 0 color-mix(in srgb,var(--c2) 60%,#000)}
+.btn.c{box-shadow:0 5px 0 #000a}.btn:active{box-shadow:none!important;transform:translateY(4px)!important}
+.st{transition:transform .2s}.st:hover{transform:scale(1.08)}.st.on{box-shadow:0 4px 12px color-mix(in srgb,var(--c2) 50%,transparent)}
+.bar{height:12px}.bar i{background:linear-gradient(90deg,var(--c2),#ffb3c9,var(--c2));background-size:200% 100%;animation:shine 2s linear infinite}
+</style></head><body><div class="app" id="app"><p class="sub c" style="margin-top:40vh">Cargando…</p></div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="card" id="mbody"></div></div>
+
+<script>
+window.__errs=[];
+function __show(m){window.__errs.push(m);var a=document.getElementById('app');if(a&&/Cargando/.test(a.textContent))a.innerHTML='<div style="margin:30vh 10px 0;padding:14px;border:2px solid #c53030;border-radius:14px;background:#fff;font:14px sans-serif"><b>No se pudo abrir la app</b><br><br>Toma captura y envíala:<br><code style="font-size:12px;word-break:break-all">'+String(m).replace(/</g,'&lt;')+'</code><br><br>'+navigator.userAgent+'</div>'}
+window.addEventListener('error',function(e){__show((e.message||'error')+' @'+(e.filename||'').split('/').pop()+':'+e.lineno)},true);
+window.addEventListener('unhandledrejection',function(e){__show('promesa: '+(e.reason&&(e.reason.message||e.reason.code)||e.reason))});
+setTimeout(function(){var a=document.getElementById('app');if(a&&/Cargando/.test(a.textContent))__show('Tiempo agotado: no cargó Firebase (revisa internet o usa Chrome)')},15000);
+</script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getFirestore,doc,getDoc,setDoc,updateDoc,deleteDoc,collection,query,where,onSnapshot,runTransaction,serverTimestamp,writeBatch,Timestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut,sendPasswordResetEmail} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+/* ===== CONFIGURACIÓN DE FIREBASE ===== */
+const firebaseConfig={
+ apiKey:"AIzaSyA2ak_jxq3Ziny_9frZKRfB9JwuTgvBlaU",
+ authDomain:"clubdesellos-20056.firebaseapp.com",
+ projectId:"clubdesellos-20056",
+ storageBucket:"clubdesellos-20056.firebasestorage.app",
+ messagingSenderId:"929898169842",
+ appId:"1:929898169842:web:2a6bbd3a80c9b1783cd76b"
+};
+/* ===================================== */
+
+const fb=initializeApp(firebaseConfig),db=getFirestore(fb),auth=getAuth(fb);
+const $=id=>document.getElementById(id),app=$('app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)};
+const modal=html=>{$('mbody').innerHTML=html;$('modal').classList.add('on')};
+const cerrar=()=>$('modal').classList.remove('on');
+window.cerrar=cerrar;
+const fecha=()=>new Date().toLocaleString('es-EC',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+const BASE=location.origin+location.pathname;
+const MESES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const P=new URLSearchParams(location.search);
+const rid=n=>{const a=crypto.getRandomValues(new Uint8Array(n));return [...a].map(x=>'abcdefghijkmnpqrstuvwxyz23456789'[x%32]).join('')};
+const slugify=t=>String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,30);
+const dias=t=>{const ms=typeof t?.toMillis==='function'?t.toMillis():(typeof t==='number'?t:null);return Number.isFinite(ms)?Math.max(0,Math.floor((Date.now()-ms)/864e5)):0};
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+function tema(n){const r=document.documentElement.style;r.setProperty('--c1',n.color1||'#4a2a1a');r.setProperty('--c2',n.color2||'#ff5c8a');
+ r.setProperty('--suave',`color-mix(in srgb,${n.color2||'#ff5c8a'} 16%,#fff)`);r.setProperty('--fondo',`color-mix(in srgb,${n.color2||'#ff5c8a'} 6%,#fff)`);document.title=n.nombre}
+const cab=(n,sub,stats='')=>`<div class="brand">${n.logo?`<img class="logo" src="${esc(n.logo)}" alt="">`:`<div class="ico">${esc(n.icono||'⭐')}</div>`}<h1>${esc(n.nombre)}</h1><p>${esc(sub)}</p>${stats}</div>`;
+const sellosHTML=(n,s)=>{const m=n.meta;return `<div class="stamps" style="--cols:${m<=6?3:m<=8?4:5}">${[...Array(m)].map((_,i)=>i<s?`<div class="st on">${esc(n.sello||'⭐')}</div>`:`<div class="st">${i==m-1?'🎁':''}</div>`).join('')}</div>`};
+function qr(el,txt,size=200){el.innerHTML='';if(window.QRCode)new QRCode(el,{text:txt,width:size,height:size,colorDark:'#111'});else el.textContent=txt}
+function confeti(){for(let i=0;i<30;i++){const s=document.createElement('div');s.className='conf';s.textContent=['🎉','✨','🎁','⭐','🥳'][i%5];s.style.left=Math.random()*100+'vw';s.style.animationDuration=(1.5+Math.random()*2)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),4000)}}
+const err=e=>{console.error(e);const c=e?.code||'';toast(c.includes('permission')?'Sin permiso para esto':c.includes('unavailable')?'Sin internet, intenta otra vez':'Algo falló, intenta otra vez')};
+
+/* ================= CLIENTE ================= */
+async function vistaCliente(nid){
+ let n;try{const s=await getDoc(doc(db,'negocios',nid));if(!s.exists()){app.innerHTML='<div class="card c"><h2>Negocio no encontrado</h2><p class="sub">Revisa el código QR.</p></div>';return}n=s.data()}catch(e){app.innerHTML='<div class="card c"><h2>Sin conexión</h2><p class="sub">Revisa tu internet y vuelve a abrir.</p></div>';return}
+ tema(n);
+ const v=(P.get('v')||'').replace(/[^a-z0-9]/g,'');
+ if(v)return flujoVenta(n,nid,v);
+ const cid=P.get('c')||ls.get('club_'+nid);
+ if(cid)return cartilla(n,nid,cid);
+ registro(n,nid,id=>{history.replaceState(null,'',`?n=${nid}&c=${id}`);confeti();cartilla(n,nid,id,true)});
+}
+function registro(n,nid,listo,conVenta){
+ app.innerHTML=cab(n,n.lema||'Club de fidelidad')+`<div class="card"><h2>Únete al club ${esc(n.icono||'')}</h2>${conVenta?'<p style="font-weight:700;color:var(--c2);margin-bottom:6px">🎁 Regístrate y recibe ya tu primer sticker por esta compra.</p>':''}
+ <p class="sub">Junta ${n.meta} stickers y gana <b>${esc(n.premio)}</b>. Cada compra suma 1.</p>
+ <label>Tu nombre</label><input id="rNom" maxlength="50" autocomplete="name">
+ <label>Tu WhatsApp</label><input id="rTel" inputmode="tel" placeholder="0991234567" maxlength="15">
+ <label>Tu cumpleaños 🎂</label><div class="row"><select id="rDia"><option value="">Día</option>${[...Array(31)].map((_,i)=>`<option>${i+1}</option>`).join('')}</select><select id="rMes"><option value="">Mes</option>${MESES.map((m,i)=>`<option value="${i+1}">${m}</option>`).join('')}</select></div>
+ <p class="sub" style="margin-top:4px">Para darte una sorpresa en tu día.</p>
+ <label>¿Te invitó alguien? Su código (opcional)</label><input id="rRef" inputmode="numeric" maxlength="5">
+ <label style="display:flex;gap:10px;align-items:flex-start;font-weight:500;margin-top:14px"><input type="checkbox" id="rPromo" checked style="width:20px;height:20px;margin:0;flex-shrink:0"> <span>Acepto recibir promociones y saludos de ${esc(n.nombre)} por WhatsApp. Puedo pedir que me retiren cuando quiera.</span></label>
+ <button class="btn p" id="rOk">Crear mi cartilla</button></div>`;
+ $('rOk').onclick=async()=>{
+  const nombre=$('rNom').value.trim(),tel=$('rTel').value.replace(/\D/g,''),ref=$('rRef').value.replace(/\D/g,'');
+  if(nombre.length<2)return toast('Escribe tu nombre');if(tel.length<9)return toast('Revisa tu número de WhatsApp');
+  const dia=+$('rDia').value,mes=+$('rMes').value;if(!dia||!mes)return toast('Elige tu día y mes de cumpleaños');
+  if(dia>[31,29,31,30,31,30,31,31,30,31,30,31][mes-1])return toast('Esa fecha no existe, revisa el día');
+  $('rOk').disabled=true;const id=rid(20),codigo=String(10000+Math.floor(Math.random()*90000));
+  try{await setDoc(doc(db,'negocios',nid,'clientes',id),{nombre,tel,codigo,sellos:0,canjes:0,total:0,ref:ref||'',refPagado:false,cumple:{dia,mes},promos:$('rPromo').checked,creado:serverTimestamp(),ultima:serverTimestamp(),hist:[`${fecha()} · Se unió al club`]});
+   ls.set('club_'+nid,id);listo(id)}
+  catch(e){$('rOk').disabled=false;err(e)}};
+}
+async function flujoVenta(n,nid,v){
+ const vRef=doc(db,'negocios',nid,'ventas',v);
+ const aviso=(ico,tit,txt,cid)=>{app.innerHTML=cab(n,n.lema||'Club de fidelidad')+`<div class="card c"><div style="font-size:54px">${ico}</div><h2>${tit}</h2><p class="sub">${txt}</p>${cid?`<a class="btn p" href="?n=${nid}&c=${cid}">Ver mi cartilla</a>`:''}</div>`};
+ app.innerHTML='<p class="sub c" style="margin-top:30vh">Verificando tu compra…</p>';
+ let vd;try{const s=await getDoc(vRef);if(!s.exists())return aviso('🤔','Código no válido','Pide en caja que te muestren un código nuevo.');vd=s.data()}catch(e){return aviso('📶','Sin conexión','Revisa tu internet y vuelve a escanear.')}
+ let cid=ls.get('club_'+nid);
+ if(vd.usado)return aviso(vd.cliente===cid?'✅':'⛔',vd.cliente===cid?'Este sticker ya está en tu cartilla':'Este código ya fue usado','Cada código sirve para una sola compra. Pide uno nuevo en caja.',vd.cliente===cid?cid:'');
+ const ms=vd.exp?.toMillis?vd.exp.toMillis():0;
+ if(ms&&ms<Date.now())return aviso('⏰','Este código venció','Pide en caja que te muestren un código nuevo.',cid);
+ const reclamar=async id=>{
+  app.innerHTML='<p class="sub c" style="margin-top:30vh">Sumando tu sticker…</p>';
+  try{const cs=await getDoc(doc(db,'negocios',nid,'clientes',id));if(!cs.exists()){ls.set('club_'+nid,'');return registro(n,nid,reclamar,true)}
+   const c=cs.data();if(c.sellos>=n.meta)return aviso('🎁','¡Ya completaste tu cartilla!',`Reclama tu ${esc(n.premio)} en caja. Después de canjearlo, empiezas a sumar de nuevo.`,id);
+   const b=writeBatch(db);
+   b.update(doc(db,'negocios',nid,'clientes',id),{sellos:c.sellos+1,total:(c.total||0)+1,ultima:serverTimestamp(),ultimaVenta:v,hist:[...(c.hist||[]),`${fecha()} · +1 sticker (compra)`].slice(-40)});
+   b.update(vRef,{usado:true,cliente:id,usadoEn:serverTimestamp()});
+   await b.commit();
+   history.replaceState(null,'',`?n=${nid}&c=${id}`);confeti();cartilla(n,nid,id,false,c.sellos+1>=n.meta?'🎉 ¡Completaste tu cartilla! Reclama tu premio':`✨ ¡Sticker sumado! ${c.sellos+1}/${n.meta}`)}
+  catch(e){console.error(e);const s2=await getDoc(vRef).catch(()=>null);
+   if(s2?.data()?.usado)return aviso('⛔','Este código ya fue usado','Pide uno nuevo en caja.',id);
+   aviso('⚠️','No se pudo sumar el sticker','Puede que el código haya vencido. Pide uno nuevo en caja.',id)}
+ };
+ if(cid)reclamar(cid);else registro(n,nid,reclamar,true);
+}
+function cartilla(n,nid,cid,nuevo,msg){
+ const link=`${BASE}?n=${nid}&c=${cid}`;
+ app.innerHTML=cab(n,(n.lema?n.lema+' · ':'')+'Mi cartilla','<div class="stats" id="cSt"></div>')+`<div class="card c" id="cMain"><p class="sub">Cargando tu cartilla…</p></div>
+ <div class="card c"><h2>Muestra este QR al pagar</h2><div class="qr" id="cQr"></div><div class="code" id="cCod"></div>
+ <p class="sub">Esta página se actualiza sola cada vez que compras.</p>
+ <a class="btn s" id="cGuardar" target="_blank">📲 Guardar mi cartilla en WhatsApp</a></div>
+ <div class="card c"><h2>🎁 Invita y gana</h2><p class="sub" id="cInv"></p></div>`;
+ qr($('cQr'),link,190);
+ const t=setTimeout(()=>{$('cMain').innerHTML='<p class="sub">No se pudo conectar. Revisa tu internet.</p>'},12000);
+ let antes=null;
+ onSnapshot(doc(db,'negocios',nid,'clientes',cid),s=>{clearTimeout(t);
+  if(!s.exists()){ls.set('club_'+nid,'');$('cMain').innerHTML=`<h2>Cartilla no encontrada</h2><a class="btn p" href="?n=${nid}">Registrarme de nuevo</a>`;return}
+  const c=s.data(),f=n.meta-c.sellos;
+  $('cSt').innerHTML=`<div><b>${c.sellos}/${n.meta}</b><span>Stickers</span></div><div><b>${c.canjes||0}</b><span>Premios</span></div><div><b>${esc(c.codigo)}</b><span>Mi código</span></div>`;
+  const hb=new Date(),esCumple=c.cumple&&c.cumple.dia===hb.getDate()&&c.cumple.mes===hb.getMonth()+1;
+  if(esCumple&&!window._cf){window._cf=1;confeti()}
+  $('cMain').innerHTML=`${esCumple?'<div style="background:var(--suave);border-radius:14px;padding:10px;margin-bottom:10px;font-weight:700;color:var(--c1)">🎂 ¡Feliz cumpleaños! Pasa hoy por tu sorpresa 🎉</div>':''}<h2>¡Hola, ${esc(c.nombre.split(' ')[0])}!</h2>${sellosHTML(n,c.sellos)}<div class="bar" style="height:12px"><i style="width:${c.sellos/n.meta*100}%"></i></div>
+   <p style="font-size:18px;font-weight:700;color:var(--c1);margin-top:12px">${f>0?`Te ${f==1?'falta 1 sticker':'faltan '+f+' stickers'} para tu ${esc(n.premio)}`:`🎉 ¡Ganaste tu ${esc(n.premio)}! Reclámalo en caja`}</p>
+   <p class="sub" style="margin-top:6px">Cada compra = 1 sticker · ${n.meta} stickers = ${esc(n.premio)}</p>`;
+  $('cCod').textContent=c.codigo;
+  $('cInv').innerHTML=`Tu amigo dice tu código <b>${esc(c.codigo)}</b> al registrarse y, en su primera compra, tú ganas 2 stickers.`;
+  $('cGuardar').href='https://wa.me/'+c.tel.replace(/^0/,'593')+'?text='+encodeURIComponent(`Mi cartilla de ${n.nombre} ${n.icono||''}: ${link}`);
+  if(antes!==null&&c.sellos>antes){toast('✨ ¡Nuevo sticker!');if(c.sellos>=n.meta)confeti()}
+  antes=c.sellos;
+ },e=>{clearTimeout(t);$('cMain').innerHTML='<p class="sub">No se pudo cargar tu cartilla.</p>'});
+ if(nuevo)toast('🎉 ¡Bienvenido/a al club!');
+ if(msg)setTimeout(()=>toast(msg),300);
+}
+
+/* ================= PANEL ================= */
+function login(){
+ tema({});app.innerHTML=cab({nombre:'Panel del negocio',icono:'🔐'},'Club de Sellos')+`<div class="card"><h2>Iniciar sesión</h2>
+ <label>Correo</label><input id="lEm" type="email" autocomplete="email"><label>Contraseña</label><input id="lPw" type="password" autocomplete="current-password">
+ <button class="btn c" id="lOk">Entrar</button><button class="btn s" id="lOlv">Olvidé mi contraseña</button></div>`;
+ $('lOk').onclick=async()=>{$('lOk').disabled=true;try{await signInWithEmailAndPassword(auth,$('lEm').value.trim(),$('lPw').value)}catch(e){$('lOk').disabled=false;toast('Correo o contraseña incorrectos')}};
+ $('lPw').onkeydown=e=>{if(e.key==='Enter')$('lOk').click()};
+ $('lOlv').onclick=async()=>{const em=$('lEm').value.trim();if(!em)return toast('Escribe tu correo primero');try{await sendPasswordResetEmail(auth,em);toast('Te enviamos un correo para cambiarla')}catch(e){toast('No se pudo enviar el correo')}};
+}
+let unsubNeg=null;
+function panelInicio(user){
+ app.innerHTML='<p class="sub c" style="margin-top:30vh">Cargando tus negocios…</p>';
+ if(unsubNeg)unsubNeg();
+ unsubNeg=onSnapshot(query(collection(db,'negocios'),where('owner','==',user.uid)),s=>{
+  const negs=s.docs.map(d=>({id:d.id,...d.data()}));
+  const pref=P.get('negocio')||ls.get('club_panel');
+  const elegido=negs.find(x=>x.id===pref)||(negs.length===1?negs[0]:null);
+  if(elegido&&!window._panelAbierto){window._panelAbierto=elegido.id;unsubNeg();unsubNeg=null;return panel(elegido.id)}
+  if(window._panelAbierto)return;
+  tema({});
+  app.innerHTML=cab({nombre:'Mis negocios',icono:'🏪'},user.email)+`<div class="card"><h2>Elige un negocio</h2>${negs.map(x=>`<div class="cli" data-n="${x.id}"><div class="av">${esc(x.icono||'⭐')}</div><div class="n"><b>${esc(x.nombre)}</b><span>${x.id}</span></div></div>`).join('')||'<p class="sub">Aún no tienes negocios.</p>'}
+  <button class="btn p" id="nuevoN">➕ Crear negocio</button></div><button class="btn s" id="salir">Cerrar sesión</button>`;
+  app.querySelectorAll('[data-n]').forEach(e=>e.onclick=()=>{ls.set('club_panel',e.dataset.n);window._panelAbierto=e.dataset.n;unsubNeg&&unsubNeg();unsubNeg=null;panel(e.dataset.n)});
+  $('nuevoN').onclick=()=>editarNegocio(null);$('salir').onclick=()=>signOut(auth);
+ },err);
+}
+function editarNegocio(id,n={}){
+ modal(`<button class="x" onclick="cerrar()">✕</button><h2>${id?'Editar':'Nuevo'} negocio</h2>
+ <label>Nombre</label><input id="eNom" value="${esc(n.nombre||'')}" maxlength="40">
+ ${id?`<label>Enlace del QR</label><input id="eEnl" value="${esc(n.enlace||id)}" maxlength="30"><p class="sub" style="margin-top:4px">Así se verá: ${esc(BASE)}?n=<b id="eEnlV">${esc(n.enlace||id)}</b><br>Si lo cambias, imprime el QR nuevo. El enlace anterior <b>sigue funcionando</b> para quienes ya lo tienen.</p><button class="btn s" type="button" id="eEnlN" style="margin-top:4px">✨ Usar el nombre del negocio</button>`:`<label>Enlace (solo letras y guiones)</label><input id="eId" placeholder="ej. vonchis" maxlength="30">`}
+ <label>Lema</label><input id="eLem" value="${esc(n.lema||'')}" maxlength="60">
+ <div class="row"><div><label>Stickers para premio</label><input id="eMet" type="number" min="3" max="15" value="${n.meta||6}"></div><div><label>Ícono</label><input id="eIco" value="${esc(n.icono||'⭐')}" maxlength="4"></div><div><label>Sticker</label><input id="eSel" value="${esc(n.sello||'⭐')}" maxlength="4"></div></div>
+ <label>Premio</label><input id="ePre" value="${esc(n.premio||'')}" placeholder="ej. granizado gratis" maxlength="50">
+ <div class="row"><div><label>Color principal</label><input id="eC1" type="color" value="${n.color1||'#4a2a1a'}" style="height:46px"></div><div><label>Color de acento</label><input id="eC2" type="color" value="${n.color2||'#ff5c8a'}" style="height:46px"></div></div>
+ <label>Logo (opcional)</label><input id="eLogo" type="file" accept="image/*">
+ <button class="btn c" id="eOk">Guardar</button>`);
+ $('eNom').oninput=()=>{if($('eId'))$('eId').value=slugify($('eNom').value)};
+ if($('eEnl')){const v=()=>$('eEnlV').textContent=slugify($('eEnl').value)||id;$('eEnl').oninput=v;$('eEnlN').onclick=()=>{$('eEnl').value=slugify($('eNom').value);v()}}
+ $('eOk').onclick=async()=>{
+  const nombre=$('eNom').value.trim(),meta=+$('eMet').value,premio=$('ePre').value.trim();
+  if(!nombre||!premio)return toast('Completa nombre y premio');if(!(meta>=3&&meta<=15))return toast('Stickers: entre 3 y 15');
+  const data={nombre,lema:$('eLem').value.trim(),meta,premio,icono:$('eIco').value.trim()||'⭐',sello:$('eSel').value.trim()||'⭐',color1:$('eC1').value,color2:$('eC2').value,owner:auth.currentUser.uid};
+  const f=$('eLogo').files[0];if(f)data.logo=await achicar(f);
+  $('eOk').disabled=true;
+  try{
+   if(id){const nuevo=$('eEnl')?slugify($('eEnl').value):'',actual=n.enlace||id;
+    if(nuevo&&nuevo!==actual){if(nuevo.length<3){$('eOk').disabled=false;return toast('Enlace muy corto')}
+     if(nuevo!==id){const [ex,al]=await Promise.all([getDoc(doc(db,'negocios',nuevo)),getDoc(doc(db,'enlaces',nuevo))]);
+      if(ex.exists()||(al.exists()&&al.data().id!==id)){$('eOk').disabled=false;return toast('Ese enlace ya lo usa otro negocio, prueba otro')}
+      if(!al.exists())await setDoc(doc(db,'enlaces',nuevo),{tipo:'club',id})}
+     data.enlace=nuevo}
+    await updateDoc(doc(db,'negocios',id),data);cerrar();toast(data.enlace?'Guardado · imprime tu QR nuevo':'Guardado')}
+   else{const nid=slugify($('eId').value);if(nid.length<3){$('eOk').disabled=false;return toast('Enlace muy corto')}
+    const [ex,al]=await Promise.all([getDoc(doc(db,'negocios',nid)),getDoc(doc(db,'enlaces',nid))]);if(ex.exists()||al.exists()){$('eOk').disabled=false;return toast('Ese enlace ya existe, prueba otro')}
+    await setDoc(doc(db,'negocios',nid),{...data,creado:serverTimestamp()});cerrar();ls.set('club_panel',nid);toast('Negocio creado 🎉');
+    window._panelAbierto=nid;if(unsubNeg){unsubNeg();unsubNeg=null}panel(nid)}
+  }catch(e){$('eOk').disabled=false;err(e)}};
+}
+function achicar(f){return new Promise(r=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,256/Math.max(i.width,i.height));c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);r(c.toDataURL('image/png'));URL.revokeObjectURL(i.src)};i.src=URL.createObjectURL(f)})}
+
+function panel(nid){
+ let n=null,clientes=[],filtro='todos',actual=null,ocupado=false;
+ const ref=id=>doc(db,'negocios',nid,'clientes',id);
+ app.innerHTML='<p class="sub c" style="margin-top:30vh">Cargando…</p>';
+ onSnapshot(doc(db,'negocios',nid),s=>{if(!s.exists())return;n={id:nid,...s.data()};tema(n);if(!$('lista'))armar();else{pintarCab();render()}},err);
+ onSnapshot(collection(db,'negocios',nid,'clientes'),s=>{clientes=s.docs.map(d=>({id:d.id,...d.data()}));if($('lista'))render()},err);
+ function pintarCab(){const L=`${BASE}?n=${n.enlace||nid}`;if($('qrLocal')&&$('qrLocal').dataset.l!==L){$('qrLocal').dataset.l=L;qr($('qrLocal'),L,220);$('qrTxt').textContent=L}
+  $('cabP').innerHTML=cab(n,(n.lema?n.lema+' · ':'')+'Panel','<div class="stats"><div><b id="sCli">0</b><span>Clientes</span></div><div><b id="sSel">0</b><span>Stickers dados</span></div><div><b id="sPre">0</b><span>Premios</span></div></div>')}
+ function armar(){
+  app.innerHTML=`<div id="cabP"></div>
+  <div class="card"><h2>🧾 Atender cliente</h2><button class="btn p" id="bVenta" style="font-size:17px;padding:16px">🧾 Nueva venta · mostrar QR</button><p class="sub c" style="margin-top:6px">El cliente lo escanea y recibe su sticker. Cada QR sirve una sola vez.</p><button class="btn s" id="bScan">📷 O escanear el QR del cliente</button>
+   <video id="vid" class="hide" playsinline muted></video><button class="btn s hide" id="bStop">Cancelar</button>
+   <input id="buscar" placeholder="o busca por código, nombre o teléfono"></div>
+  <div class="card"><h2>👥 Clientes y su avance</h2>
+   <div class="filtros"><button class="on" data-f="todos">Todos</button><button data-f="listos">🎁 Listos</button><button data-f="cerca">🔥 Les falta 1-2</button><button data-f="inactivos">💤 30+ días</button></div>
+   <select id="orden" style="margin:8px 0"><option value="avance">Más avanzados primero</option><option value="reciente">Visita más reciente</option><option value="nombre">Por nombre (A-Z)</option><option value="premios">Más premios</option></select>
+   <div id="lista"></div></div>
+  <div id="cumples"></div>
+  <div class="card"><h2>📣 Mensajes por WhatsApp</h2><p class="sub">Recuérdales a tus clientes su premio, que les falta poco o invítalos a volver.</p><button class="btn p" id="bMsj">Enviar recordatorios</button></div>
+  <div class="card"><h2>🪧 QR para tu local</h2><p class="sub">Imprímelo y pégalo en caja. Tus clientes lo escanean para registrarse o ver su cartilla.</p>
+   <div class="qr" id="qrLocal"></div><p class="sub c" style="word-break:break-all" id="qrTxt"></p>
+   <button class="btn s" id="bCopiar">Copiar enlace</button></div>
+  <div class="row"><button class="btn s" id="bEdit">⚙️ Editar negocio</button><button class="btn s" id="bOtro">🏪 Mis negocios</button></div>
+  <button class="btn s" id="bSalir">Cerrar sesión</button>`;
+  pintarCab();
+  app.querySelectorAll('.filtros button').forEach(b=>b.onclick=()=>{app.querySelectorAll('.filtros button').forEach(x=>x.classList.remove('on'));b.classList.add('on');filtro=b.dataset.f;render()});
+  $('orden').onchange=render;
+  $('buscar').oninput=()=>{const q=$('buscar').value.trim();const c=/^\d{5}$/.test(q)&&clientes.find(x=>x.codigo===q);if(c){$('buscar').value='';abrir(c.id)}render()};
+  $('bCopiar').onclick=async()=>{const L=`${BASE}?n=${n.enlace||nid}`;try{await navigator.clipboard.writeText(L);toast('Enlace copiado')}catch(e){toast(L)}};
+  $('bEdit').onclick=()=>editarNegocio(nid,n);
+  $('bOtro').onclick=()=>{ls.set('club_panel','');location.href=BASE+'?panel'};
+  $('bSalir').onclick=()=>{ls.set('club_panel','');signOut(auth)};
+  $('bMsj').onclick=mensajes;
+  $('bVenta').onclick=nuevaVenta;  $('bScan').onclick=escanear;$('bStop').onclick=parar;
+  render();
+ }
+ function render(){
+  if(!n||!$('lista'))return;const M=n.meta;
+  const q=$('buscar').value.trim().toLowerCase(),o=$('orden').value;
+  let l=clientes.filter(c=>!q||(c.codigo||'').includes(q)||(c.nombre||'').toLowerCase().includes(q)||(c.tel||'').includes(q));
+  if(filtro==='listos')l=l.filter(c=>c.sellos>=M);if(filtro==='cerca')l=l.filter(c=>c.sellos<M&&M-c.sellos<=2);if(filtro==='inactivos')l=l.filter(c=>dias(c.ultima)>=30);
+  const ms=c=>(typeof c.ultima?.toMillis==='function'?c.ultima.toMillis():Date.now())||0;
+  l.sort({avance:(a,b)=>b.sellos-a.sellos||ms(b)-ms(a),reciente:(a,b)=>ms(b)-ms(a),nombre:(a,b)=>a.nombre.localeCompare(b.nombre),premios:(a,b)=>(b.canjes||0)-(a.canjes||0)}[o]);
+  $('lista').innerHTML=l.length?l.map(c=>{const d=dias(c.ultima);return `<div class="cli" data-id="${c.id}"><div class="av">${esc((c.nombre||'?')[0].toUpperCase())}</div>
+   <div class="n"><b>${esc(c.nombre)} ${c.sellos>=M?'<span class="badge">¡GANÓ!</span>':''}</b><span>#${esc(c.codigo)} · ${d===0?'hoy':d===1?'ayer':'hace '+d+' días'} · ${c.canjes||0} 🎁</span><div class="bar"><i style="width:${Math.min(100,c.sellos/M*100)}%"></i></div></div>
+   <div class="r"><b>${c.sellos}/${M}</b>${c.sellos>=M?'premio':'faltan '+(M-c.sellos)}</div></div>`}).join(''):`<p class="sub">${clientes.length?'Ningún cliente en este filtro.':'Aún no hay clientes. Comparte el QR de tu local.'}</p>`;
+  $('lista').querySelectorAll('.cli').forEach(e=>e.onclick=()=>abrir(e.dataset.id));
+  pintarCumples();$('sCli').textContent=clientes.length;$('sSel').textContent=clientes.reduce((a,c)=>a+(c.total||0),0);$('sPre').textContent=clientes.reduce((a,c)=>a+(c.canjes||0),0);
+  if(actual&&$('mbody').dataset.cli===actual){const c=clientes.find(x=>x.id===actual);c?pintarCli(c):cerrar()}
+ }
+ function cumpleEn(c){if(!c.cumple?.dia||!c.cumple?.mes)return null;const h=new Date();h.setHours(0,0,0,0);
+  let d=new Date(h.getFullYear(),c.cumple.mes-1,c.cumple.dia);if(c.cumple.mes===2&&c.cumple.dia===29&&d.getMonth()!==1)d=new Date(h.getFullYear(),1,28);
+  if(d<h)d=new Date(h.getFullYear()+1,c.cumple.mes-1,c.cumple.dia);return Math.round((d-h)/864e5)}
+ function pintarCumples(){const el=$('cumples');if(!el)return;
+  const l=clientes.map(c=>({c,d:cumpleEn(c)})).filter(x=>x.d!==null&&x.d<=6).sort((a,b)=>a.d-b.d);
+  if(!l.length){el.innerHTML='';return}
+  el.innerHTML=`<div class="card" style="border:2px solid var(--c2)"><h2>🎂 Cumpleaños</h2>${l.map(({c,d})=>`<div class="cli" data-cid="${c.id}"><div class="av">🎂</div><div class="n"><b>${esc(c.nombre)}</b><span>${d===0?'<b style="color:var(--c2)">¡Hoy!</b>':d===1?'Mañana':'En '+d+' días'} · ${c.cumple.dia} de ${MESES[c.cumple.mes-1].toLowerCase()}${c.promos===false?' · no acepta mensajes':''}</span></div></div>`).join('')}
+   <button class="btn p" id="bCum">🎉 Enviar saludos de cumpleaños</button></div>`;
+  el.querySelectorAll('[data-cid]').forEach(e=>e.onclick=()=>abrir(e.dataset.cid));$('bCum').onclick=()=>mensajes('cumple')}
+ const PLANT={
+  listos:'¡Hola {nombre}! 🎉 Ya completaste tu cartilla en {negocio} y tienes {premio} esperándote. ¡Ven a reclamarlo! Mira tu cartilla: {link}',
+  cerca:'¡Hola {nombre}! {icono} Te faltan solo {faltan} stickers para ganar {premio} en {negocio}. ¡Te esperamos! Tu cartilla: {link}',
+  inactivos:'¡Hola {nombre}! Te extrañamos en {negocio} {icono}. Llevas {sellos} de {meta} stickers, ¡no los dejes! Tu cartilla: {link}',
+  todos:'¡Hola {nombre}! {icono} Novedades en {negocio}: … Llevas {sellos}/{meta} stickers. Tu cartilla: {link}',
+  cumple:'¡Feliz cumpleaños, {nombre}! 🎂🎉 En {negocio} queremos celebrarte: ven esta semana y te regalamos un detalle por tu día. ¡Te esperamos! {icono}'};
+ const GRUPOS={cumple:'🎂 Cumplen años esta semana',listos:'🎁 Ya ganaron (premio sin reclamar)',cerca:'🔥 Les falta 1-2 stickers',inactivos:'💤 No vienen hace 30+ días',todos:'👥 Todos los clientes'};
+ function mensajes(g0){
+  let g=g0||'listos';
+  const lista=()=>{const M=n.meta;return clientes.filter(c=>c.tel&&c.promos!==false&&((g==='cumple'&&cumpleEn(c)!==null&&cumpleEn(c)<=6)||g==='todos'||(g==='listos'&&c.sellos>=M)||(g==='cerca'&&c.sellos<M&&M-c.sellos<=2)||(g==='inactivos'&&dias(c.ultima)>=30)))
+   .sort((a,b)=>(+a.msj||0)-(+b.msj||0))};
+  const armarMsj=(t,c)=>t.replaceAll('{nombre}',c.nombre.split(' ')[0]).replaceAll('{negocio}',n.nombre).replaceAll('{premio}',n.premio).replaceAll('{icono}',n.icono||'')
+   .replaceAll('{faltan}',Math.max(0,n.meta-c.sellos)).replaceAll('{sellos}',c.sellos).replaceAll('{meta}',n.meta).replaceAll('{link}',`${BASE}?n=${nid}&c=${c.id}`);
+  const pintar=()=>{const l=lista(),t=$('mTxt')?$('mTxt').value:(n.plantillas?.[g]||PLANT[g]);
+   $('mbody').dataset.cli='';
+   $('mbody').innerHTML=`<button class="x" onclick="cerrar()">✕</button><h2>📣 Recordatorios</h2>
+   <label>¿A quién?</label><select id="mGru">${Object.entries(GRUPOS).map(([k,v])=>`<option value="${k}" ${k===g?'selected':''}>${v}</option>`).join('')}</select>
+   <label>Mensaje</label><textarea id="mTxt" style="width:100%;min-height:96px;padding:11px;border-radius:12px;border:1.5px solid var(--suave);font:14px Outfit;margin-top:6px">${esc(t)}</textarea>
+   <p class="sub">Puedes usar: {nombre} {faltan} {sellos} {meta} {premio} {negocio} {link}</p>
+   <button class="btn s" id="mGuarda">💾 Guardar este mensaje</button>
+   <p class="sub" style="margin-top:12px"><b>${l.length}</b> ${l.length==1?'cliente':'clientes'} · toca cada uno para abrir WhatsApp</p>${clientes.some(c=>c.promos===false)?`<p class="sub">🚫 ${clientes.filter(c=>c.promos===false).length} no aceptan mensajes y no aparecen.</p>`:''}
+   <div id="mLis">${l.map(c=>{const env=c.msj?dias(c.msj):null;return `<div class="cli" style="cursor:default"><div class="av">${esc((c.nombre||'?')[0].toUpperCase())}</div>
+    <div class="n"><b>${esc(c.nombre)}</b><span>${c.sellos}/${n.meta} · ${env===null?'sin mensajes':env===0?'✓ escrito hoy':'último mensaje hace '+env+' días'}</span></div>
+    <a class="btn ${env===0?'s':'p'}" style="width:auto;margin:0;padding:9px 14px" target="_blank" data-env="${c.id}" href="https://wa.me/${esc(c.tel.replace(/^0/,'593'))}?text=${encodeURIComponent(armarMsj(t,c))}">${env===0?'Otra vez':'Enviar'}</a></div>`}).join('')||'<p class="sub">No hay clientes en este grupo.</p>'}</div>`;
+   $('mGru').onchange=e=>{g=e.target.value;$('mTxt').value=n.plantillas?.[g]||PLANT[g];pintar()};
+   let tm;$('mTxt').oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{const pos=$('mTxt').selectionStart;pintar();$('mTxt').focus();$('mTxt').setSelectionRange(pos,pos)},600)};
+   $('mGuarda').onclick=async()=>{try{await updateDoc(doc(db,'negocios',nid),{['plantillas.'+g]:$('mTxt').value});toast('Mensaje guardado')}catch(e){err(e)}};
+   $('mLis').querySelectorAll('[data-env]').forEach(a=>a.onclick=()=>{updateDoc(ref(a.dataset.env),{msj:Date.now()}).catch(()=>{});setTimeout(pintar,800)});
+  };
+  modal('');pintar();
+ }
+ function abrir(id){actual=id;const c=clientes.find(x=>x.id===id);if(!c)return toast('Cliente no encontrado');pintarCli(c);$('modal').classList.add('on')}
+ function pintarCli(c){
+  const M=n.meta,padrino=c.ref&&!c.refPagado&&clientes.find(x=>x.codigo===c.ref);
+  $('mbody').dataset.cli=c.id;
+  $('mbody').innerHTML=`<button class="x" onclick="cerrar()">✕</button><h2>${esc(c.nombre)}</h2>
+  <div class="sub">Código <span class="code">${esc(c.codigo)}</span> · ${esc(c.tel)}</div>
+  <div class="sub">${c.cumple?.dia?`🎂 ${c.cumple.dia} de ${MESES[c.cumple.mes-1].toLowerCase()}`:'🎂 sin fecha'} · ${c.promos===false?'🚫 no acepta promociones':'✅ acepta promociones'} <a href="#" id="mPro" style="color:inherit">cambiar</a></div>${sellosHTML(n,c.sellos)}
+  <p class="sub c">${c.sellos>=M?'¡Tiene su premio listo! 🎁':`Le faltan ${M-c.sellos} para ${esc(n.premio)}`}</p>
+  ${padrino?`<p class="sub c" style="margin-top:6px">👥 Invitado por <b>${esc(padrino.nombre)}</b>: en esta compra ella/él gana +2</p>`:''}
+  <button class="btn p" id="mSel">${c.sellos>=M?'🎁 Entregar premio':'✔ Marcar sticker (compra)'}</button>
+  <a class="btn s" target="_blank" href="https://wa.me/${esc(c.tel.replace(/^0/,'593'))}?text=${encodeURIComponent(`¡Hola ${c.nombre}! ${n.icono||''} Tu cartilla de ${n.nombre}: ${BASE}?n=${nid}&c=${c.id}`)}">📲 Enviarle su cartilla</a>
+  <div class="hist">${(c.hist||[]).slice(-8).reverse().map(h=>`<div>${esc(h)}</div>`).join('')}</div>
+  <button class="btn" id="mDel" style="background:none;color:#b44;font-size:13px">Eliminar cliente</button>`;
+  $('mSel').onclick=()=>c.sellos>=M?ganar(c):sellar(c);
+  $('mPro').onclick=async e=>{e.preventDefault();try{await updateDoc(ref(c.id),{promos:c.promos===false});toast(c.promos===false?'Ahora acepta promociones':'Ya no recibirá promociones')}catch(x){err(x)}};
+  $('mDel').onclick=async e=>{if(e.target.dataset.ok!=='1'){e.target.dataset.ok='1';e.target.textContent='Toca otra vez para confirmar';return}
+   try{await deleteDoc(ref(c.id));cerrar();toast('Cliente eliminado')}catch(x){err(x)}};
+ }
+ let unsubV=null,timerV=null;
+ async function pagarRef(id){
+  const c=clientes.find(x=>x.id===id);if(!c||!c.ref||c.refPagado)return null;
+  const p=clientes.find(x=>x.codigo===c.ref&&x.id!==id);
+  try{await runTransaction(db,async tx=>{const cs=await tx.get(ref(id));if(!cs.exists()||cs.data().refPagado)return;
+    tx.update(ref(id),{refPagado:true});
+    if(p){const ps=await tx.get(ref(p.id));if(ps.exists()){const d=ps.data(),ns=Math.min(n.meta,d.sellos+2);tx.update(ref(p.id),{sellos:ns,total:(d.total||0)+(ns-d.sellos),hist:[...(d.hist||[]),`${fecha()} · +2 por invitar a ${c.nombre}`].slice(-40)})}}});
+   return p||null}catch(e){console.error(e);return null}
+ }
+ async function nuevaVenta(){
+  if(unsubV){unsubV();unsubV=null}clearInterval(timerV);
+  const v=rid(20),exp=Date.now()+10*60e3,link=`${BASE}?n=${nid}&v=${v}`;
+  try{await setDoc(doc(db,'negocios',nid,'ventas',v),{usado:false,cliente:'',exp:Timestamp.fromMillis(exp),creado:serverTimestamp()})}catch(e){return err(e)}
+  $('mbody').dataset.cli='';
+  modal(`<button class="x" id="vX">✕</button><div class="c"><h2>🧾 Escanea para tu sticker</h2><p class="sub">Muéstrale este QR al cliente después de cobrar.</p>
+   <div class="qr" id="vQr"></div><p class="sub">Vence en <b id="vT">10:00</b> · sirve para 1 compra</p>
+   <div id="vEst" class="sub" style="margin-top:6px">⏳ Esperando que el cliente escanee…</div>
+   <button class="btn s" id="vOtra">🔄 Generar otro código</button></div>`);
+  qr($('vQr'),link,240);
+  const cerrarV=()=>{if(unsubV){unsubV();unsubV=null}clearInterval(timerV);cerrar()};
+  $('vX').onclick=cerrarV;$('vOtra').onclick=nuevaVenta;
+  timerV=setInterval(()=>{const r=Math.max(0,exp-Date.now());if(!$('vT'))return clearInterval(timerV);
+   $('vT').textContent=`${Math.floor(r/60e3)}:${String(Math.floor(r/1e3)%60).padStart(2,'0')}`;
+   if(!r){clearInterval(timerV);$('vEst').innerHTML='⏰ Este código venció.';$('vQr').style.opacity=.2}},1000);
+  unsubV=onSnapshot(doc(db,'negocios',nid,'ventas',v),async s=>{const d=s.data();if(!d?.usado)return;
+   unsubV();unsubV=null;clearInterval(timerV);
+   let c=null;for(let i=0;i<20&&!c;i++){c=clientes.find(x=>x.id===d.cliente&&x.ultimaVenta===v);if(!c)await new Promise(r=>setTimeout(r,300))}
+   if(navigator.vibrate)navigator.vibrate([80,60,80]);
+   const pad=await pagarRef(d.cliente);
+   if(c&&c.sellos>=n.meta)return ganar(c);
+   $('mbody').innerHTML=`<div class="c"><div style="font-size:60px">✅</div><h2>¡Sticker entregado!</h2>
+    <p style="font-size:17px">${c?`<b>${esc(c.nombre)}</b> · ${c.sellos}/${n.meta}`:'Cliente registrado'}</p>${pad?`<p class="sub">👥 +2 stickers para ${esc(pad.nombre)} por invitarle</p>`:''}
+    <button class="btn p" id="vSig">🧾 Siguiente venta</button><button class="btn s" onclick="cerrar()">Listo</button></div>`;
+   $('vSig').onclick=nuevaVenta;
+  },e=>{console.error(e)});
+ }
+ async function sellar(c0){
+  if(ocupado)return;ocupado=true;
+  try{
+   let res;
+   await runTransaction(db,async tx=>{
+    const s=await tx.get(ref(c0.id));if(!s.exists())throw{code:'no-existe'};const c=s.data();
+    let pad=null;if(c.ref&&!c.refPagado){const p=clientes.find(x=>x.codigo===c.ref&&x.id!==c0.id);if(p){const ps=await tx.get(ref(p.id));if(ps.exists())pad={id:p.id,...ps.data()}}}
+    if(c.sellos>=n.meta){res={c,ganado:true};return}
+    const ns=c.sellos+1;
+    tx.update(ref(c0.id),{sellos:ns,total:(c.total||0)+1,ultima:serverTimestamp(),refPagado:c.ref?true:false,hist:[...(c.hist||[]),`${fecha()} · +1 sticker`].slice(-40)});
+    if(pad){const ps=Math.min(n.meta,pad.sellos+2);tx.update(ref(pad.id),{sellos:ps,total:(pad.total||0)+(ps-pad.sellos),hist:[...(pad.hist||[]),`${fecha()} · +2 por invitar a ${c.nombre}`].slice(-40)})}
+    res={c:{...c,sellos:ns},pad};
+   });
+   if(res.ganado||res.c.sellos>=n.meta)ganar({id:c0.id,...res.c});else toast(`✔ Sticker ${res.c.sellos}/${n.meta}`+(res.pad?` · +2 para ${res.pad.nombre}`:''));
+  }catch(e){e.code==='no-existe'?toast('Ese cliente ya no existe'):err(e)}finally{ocupado=false}
+ }
+ function ganar(c){
+  modal(`<div class="win"><div class="big">🎉${esc(n.icono||'🎁')}</div><h1>¡HAS GANADO!</h1><p style="font-size:16px"><b>${esc(c.nombre)}</b> se lleva ${esc(n.premio)}</p>
+  <p class="sub" style="margin-top:6px">Completó sus ${n.meta} stickers</p><button class="btn p" id="wEnt">Entregar premio ahora</button><button class="btn s" onclick="cerrar()">Entregar después</button></div>`);
+  $('mbody').dataset.cli='';confeti();
+  $('wEnt').onclick=async()=>{if(ocupado)return;ocupado=true;$('wEnt').disabled=true;
+   try{await runTransaction(db,async tx=>{const s=await tx.get(ref(c.id));if(!s.exists())throw{code:'no-existe'};const d=s.data();if(d.sellos<n.meta)return;
+     tx.update(ref(c.id),{sellos:0,canjes:(d.canjes||0)+1,ultima:serverTimestamp(),hist:[...(d.hist||[]),`${fecha()} · 🎁 Premio entregado`].slice(-40)})});
+    cerrar();toast('🎁 ¡Premio entregado!')}catch(e){$('wEnt').disabled=false;err(e)}finally{ocupado=false}};
+ }
+ /* escáner en vivo */
+ let stream=null,loop=null,det=null;
+ async function escanear(){
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}})}catch(e){return toast('Permite el acceso a la cámara')}
+  const v=$('vid');v.srcObject=stream;v.classList.remove('hide');$('bStop').classList.remove('hide');$('bScan').classList.add('hide');await v.play();
+  if('BarcodeDetector' in window){try{det=new BarcodeDetector({formats:['qr_code']})}catch(e){det=null}}
+  const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+  const tick=async()=>{if(!stream)return;let txt=null;
+   try{if(det){const r=await det.detect(v);if(r[0])txt=r[0].rawValue}
+    else if(window.jsQR&&v.videoWidth){cv.width=v.videoWidth;cv.height=v.videoHeight;cx.drawImage(v,0,0);const r=jsQR(cx.getImageData(0,0,cv.width,cv.height).data,cv.width,cv.height);if(r)txt=r.data}}catch(e){}
+   if(txt){const m=txt.match(/[?&]c=([a-z0-9]+)/)||[];const c=clientes.find(x=>x.id===m[1])||clientes.find(x=>x.codigo===txt.trim());
+    if(c){parar();if(navigator.vibrate)navigator.vibrate(80);abrir(c.id);c.sellos>=n.meta?ganar(c):sellar(c);return}
+    toast(txt.includes('n='+nid)?'Ese QR es de un cliente que no existe':'QR no reconocido')}
+   loop=setTimeout(tick,250)};
+  tick();
+ }
+ function parar(){clearTimeout(loop);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('vid').classList.add('hide');$('bStop').classList.add('hide');$('bScan').classList.remove('hide')}
+}
+
+/* ================= RUTAS ================= */
+$('modal').onclick=e=>{if(e.target.id==='modal')cerrar()};
+const nid=P.get('n');
+async function resolverN(x){try{if((await getDoc(doc(db,'negocios',x))).exists())return x;const e=await getDoc(doc(db,'enlaces',x));if(e.exists()&&e.data().tipo==='club')return e.data().id}catch(e){console.error(e)}return x}
+if(nid&&!P.has('panel'))resolverN(slugify(nid)).then(vistaCliente);
+else onAuthStateChanged(auth,u=>{window._panelAbierto=null;u?panelInicio(u):login()});
+</script><script>(function(){var A={"m": "🎁", "msgs": ["¡Junta sellos y gana premios! 🎉", "Cada visita suma un sello ⭐", "¡Ya casi llegas a tu premio!"], "c": ["⭐", "🎉", "💖", "🎁"]};
+document.addEventListener('pointerdown',function(e){var b=e.target.closest('button,.btn,.st,.t');if(!b)return;var r=document.createElement('i');r.className='__rip';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';document.body.appendChild(r);setTimeout(function(){r.remove()},520);if(navigator.vibrate)try{navigator.vibrate(12)}catch(x){}},true);
+var m=document.createElement('div');m.id='__mascot';m.innerHTML='<div class="bb"></div><div class="em">'+A.m+'</div>';document.body.appendChild(m);
+var i=0,bb=m.querySelector('.bb');function say(){bb.textContent=A.msgs[i++%A.msgs.length]}say();var t=setInterval(say,4500);
+setTimeout(function(){m.classList.add('hide');clearInterval(t)},14000);
+window.__confeti=function(){for(var k=0;k<26;k++){var c=document.createElement('span');c.className='__conf';c.textContent=A.c[Math.floor(Math.random()*A.c.length)];c.style.left=Math.random()*100+'vw';c.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(c);setTimeout(function(x){return function(){x.remove()}}(c),2600)}};
+var last='';new MutationObserver(function(){var tx=document.body.innerText;var hit=/(reserva(da)? (enviada|confirmada|lista)|¡listo|cita (agendada|guardada|confirmada)|sello (agregado|sumado)|premio|felicidades)/i.exec(tx);if(hit&&hit[0]!==last){last=hit[0];window.__confeti()}else if(!hit)last=''}).observe(document.body,{childList:true,subtree:true});
+})();</script></body></html>

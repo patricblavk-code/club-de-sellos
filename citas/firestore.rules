@@ -17,7 +17,8 @@ service cloud.firestore {
     // ===== CLUB DE SELLOS =====
     match /negocios/{n} {
       allow read: if true;
-      allow create: if request.auth != null && request.resource.data.owner == request.auth.uid;
+      allow create: if request.auth != null && request.resource.data.owner == request.auth.uid
+        && !exists(/databases/$(database)/documents/enlaces/$(n));
       allow update, delete: if request.auth != null && resource.data.owner == request.auth.uid;
 
       // Códigos QR de un solo uso (uno por venta)
@@ -76,6 +77,22 @@ service cloud.firestore {
         && reservaActiva(c);
     }
 
+    // ===== ENLACES: nombre nuevo para el QR (Club de Sellos y Agenda) =====
+    // Una vez creado no se puede cambiar ni borrar, así el QR viejo nunca se rompe.
+    match /enlaces/{e} {
+      allow get: if true;
+      allow list, update, delete: if false;
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['tipo', 'id'])
+        && e != request.resource.data.id
+        && ((request.resource.data.tipo == 'club'
+              && esDueno(request.resource.data.id)
+              && !exists(/databases/$(database)/documents/negocios/$(e)))
+          || (request.resource.data.tipo == 'citas'
+              && puedeAdministrar(request.resource.data.id)
+              && !exists(/databases/$(database)/documents/consultorios/$(e))));
+    }
+
     match /admins/{uid} {
       allow get: if logueado() && request.auth.uid == uid;
       allow list, write: if false;
@@ -97,9 +114,9 @@ service cloud.firestore {
     match /consultorios/{c} {
       allow get: if true;
       allow list: if esAdmin() || (logueado() && resource.data.owner == request.auth.uid);
-      allow create: if esAdmin() || (cuentaActiva()
+      allow create: if !exists(/databases/$(database)/documents/enlaces/$(c)) && (esAdmin() || (cuentaActiva()
         && request.resource.data.owner == request.auth.uid
-        && request.resource.data.get('bloqueado', false) == false);
+        && request.resource.data.get('bloqueado', false) == false));
       allow update: if esAdmin() || (cuentaActiva()
         && resource.data.owner == request.auth.uid
         && request.resource.data.owner == request.auth.uid
