@@ -24,7 +24,7 @@ html{scroll-padding-top:76px;scroll-behavior:smooth}
 header.top{position:sticky;top:0;z-index:20;background:rgba(18,13,9,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 header.top .wrap{display:flex;align-items:center;gap:12px;height:64px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
-.brand img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
+.brand img{width:44px;height:44px;border-radius:22%;object-fit:contain;padding:3px;background:#0e0e06;border:1px solid var(--gold)}
 .brand b{font:700 19px Cinzel,serif;color:var(--gold2)}
 nav.links{display:flex;gap:18px}
 nav.links a{text-decoration:none;color:var(--mute);font-size:15px}
@@ -150,7 +150,7 @@ textarea{min-height:64px;resize:vertical}
 .intro{position:relative;min-height:calc(100svh - 64px);display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#2e2217 0,var(--bg) 70%);text-align:center}
 .intro .glow{position:absolute;width:70vmin;height:70vmin;left:50%;top:38%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(201,161,90,.22),transparent 65%);pointer-events:none}
 .intro .ic{position:relative;z-index:2;padding:32px 18px 140px;max-width:760px}
-.intro .logo{width:min(300px,62vw);margin:0 auto 18px;border-radius:50%;box-shadow:0 0 90px rgba(201,161,90,.25)}
+.intro .logo{width:min(320px,66vw);margin:0 auto 18px;border-radius:18%;object-fit:contain;padding:4%;background:#0e0e06;border:1.5px solid var(--gold);box-shadow:0 0 0 6px #0e0e06,0 0 0 7px rgba(201,161,90,.35),0 0 90px rgba(201,161,90,.25)}
 .intro small{display:block;color:var(--gold);font:600 15px Cinzel,serif;margin-bottom:10px}
 .intro h1{font-size:clamp(36px,6vw,64px)}
 .intro h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
