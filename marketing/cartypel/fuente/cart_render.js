@@ -2,7 +2,7 @@ const { chromium } = require('playwright'); const { spawn } = require('child_pro
 (async () => {
   const [dir, src, out, ...prev] = process.argv.slice(2); const fps = 30;
   const srv=http.createServer((q,r)=>{const f=path.join(dir,decodeURIComponent(q.url.split('?')[0])==='/'?'index.html':decodeURIComponent(q.url.split('?')[0]));
-    const ty={'.html':'text/html','.js':'text/javascript','.json':'application/json','.woff2':'font/woff2'}[path.extname(f)]||'application/octet-stream';
+    const ty={'.html':'text/html','.js':'text/javascript','.json':'application/json','.woff2':'font/woff2','.png':'image/png'}[path.extname(f)]||'application/octet-stream';
     fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);r.end();}else{r.writeHead(200,{'Content-Type':ty});r.end(d);}});}).listen(8765);
   const b = await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']}); const pg = await b.newPage({ viewport: { width: 1080, height: 960 } });
   pg.on('console',m=>{if(m.type()==='error')console.log('ERR',m.text())});pg.on('pageerror',e=>console.log('PAGEERR',e.message));
