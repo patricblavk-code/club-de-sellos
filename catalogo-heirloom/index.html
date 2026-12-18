@@ -148,6 +148,10 @@ textarea{min-height:64px;resize:vertical}
 /* ===== recorrido con scroll ===== */
 .progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(0);z-index:30}
 .intro{position:relative;min-height:calc(100svh - 64px);display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#2e2217 0,var(--bg) 70%);text-align:center}
+.intro .bgimg{position:absolute;inset:0;background:url(img/portada-finca.jpg) center 60%/cover no-repeat;opacity:.42;z-index:0}
+.intro .bgimg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,13,9,.55) 0,rgba(18,13,9,.35) 40%,var(--bg) 100%)}
+.step .sp{width:100%;max-width:480px;aspect-ratio:4/3;object-fit:cover;border-radius:16px;border:1px solid var(--line);margin-bottom:18px;box-shadow:0 20px 40px rgba(0,0,0,.45)}
+@media(max-width:760px){.step .sp{max-width:340px;aspect-ratio:16/10;margin-inline:auto}}
 .intro .glow{position:absolute;width:70vmin;height:70vmin;left:50%;top:38%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(201,161,90,.22),transparent 65%);pointer-events:none}
 .intro .ic{position:relative;z-index:2;padding:32px 18px 140px;max-width:760px}
 .intro .logo{width:min(320px,66vw);margin:0 auto 18px;border-radius:18%;object-fit:contain;padding:4%;background:#0e0e06;border:1.5px solid var(--gold);box-shadow:0 0 0 6px #0e0e06,0 0 0 7px rgba(201,161,90,.35),0 0 90px rgba(201,161,90,.25)}
@@ -226,6 +230,12 @@ textarea{min-height:64px;resize:vertical}
 .card{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s,box-shadow .4s}
 .card.in{opacity:1;transform:none}
 .card.glow{box-shadow:0 0 0 2px var(--gold),0 0 40px rgba(201,161,90,.45)}
+.howto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:28px}
+.howto .hs{display:flex;gap:14px;align-items:flex-start;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:18px}
+.howto .hs>b{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;font:700 18px Cinzel,serif;color:var(--gold2)}
+.howto h3{font-size:18px;margin-bottom:4px}
+.howto p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:760px){.howto{grid-template-columns:minmax(0,1fr)}}
 .quiz{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:24px;margin-bottom:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;align-items:center}
 .quiz h3{font-size:24px}
 .quiz p{color:var(--mute);margin:6px 0 0}
@@ -255,6 +265,7 @@ textarea{min-height:64px;resize:vertical}
 </header>
 
 <section class="intro" id="inicio">
+  <div class="bgimg" role="img" aria-label="Finca de café en las montañas andinas al amanecer"></div>
   <div class="glow"></div>
   <div class="beans" id="beans"></div>
   <div class="ic">
@@ -309,15 +320,12 @@ textarea{min-height:64px;resize:vertical}
 <section id="catalogo">
   <div class="wrap">
     <div class="head">
-      <div><h2>Nuestros cafés</h2><p>Elige tamaño, molienda y cantidad. Pide un producto o arma tu pedido completo por WhatsApp.</p></div>
+      <div><h2>Nuestros cafés</h2><p>Elige tamaño y cantidad. Pide un producto o arma tu pedido completo por WhatsApp.</p></div>
     </div>
-    <div class="quiz">
-      <div><h3>¿Qué café es para ti?</h3><p>Responde dos preguntas y te mostramos tu café ideal, listo para pedir.</p></div>
-      <div class="qs">
-        <div><div class="lbl">¿Qué sabores te gustan más?</div><div class="opts" id="q1"></div></div>
-        <div><div class="lbl">¿Cómo preparas tu café?</div><div class="opts" id="q2"></div></div>
-        <div class="res" id="qres" aria-live="polite"></div>
-      </div>
+    <div class="howto">
+      <div class="hs"><b>1</b><div><h3>Elige tu café</h3><p>Orígenes Andinos o Reliquias Andinas, en 250 g, 500 g o 1 kg.</p></div></div>
+      <div class="hs"><b>2</b><div><h3>Arma tu pedido</h3><p>Agrega uno o varios cafés y la cantidad que necesites.</p></div></div>
+      <div class="hs"><b>3</b><div><h3>Envíalo por WhatsApp</h3><p>Te confirmamos y lo entregamos recién tostado en Quito.</p></div></div>
     </div>
     <div class="tools">
       <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Buscar café, origen, variedad…" aria-label="Buscar"></label>
@@ -382,15 +390,15 @@ const PRODUCTS = [
   {id:'origenes', cat:'tostado', badge:'Selección regional', name:'Orígenes Andinos', sub:'Selección Regional', img:'img/bolsa-blanca.jpg',
    specs:[['Origen','Tulipe'],['Finca','Varios productores'],['Variedad','Típica & Caturra'],['Proceso','Lavado'],['Altura','1550 msnm']],
    taza:'Dulzor balanceado, acidez limpia, notas a cacao y frutos secos.',
-   sizes:[['250 g',8.50],['500 g',12.50],['1 kg',17.50]], grind:true, notes:['Cacao','Frutos secos','Dulzor balanceado','Acidez limpia']},
+   sizes:[['250 g',8.50],['500 g',12.50],['1 kg',17.50]], grind:false, notes:['Cacao','Frutos secos','Dulzor balanceado','Acidez limpia']},
   {id:'reliquias', cat:'microlote', badge:'Microlote', name:'Reliquias Andinas', sub:'Selección ML · Microlotes de carácter excepcional', img:'img/bolsa-negra.jpg',
    specs:[['Origen','Napo'],['Productor','W.C'],['Variedad','Sidra'],['Proceso','Natural, fermentación extendida'],['Altura','1450 msnm'],['Calidad','87 puntos']],
    taza:'Frutal intenso, notas vínicas, cuerpo sedoso y final prolongado.',
-   sizes:[['250 g',12],['500 g',16],['1 kg',25]], grind:true, notes:['Frutal intenso','Vínico','Cuerpo sedoso','Final prolongado']},
-  {id:'verde-tipica', cat:'verde', badge:'Café verde', name:'Café verde Típica', sub:'Lavado · Venta por volumen', img:'img/rama1.jpg', cover:true,
+   sizes:[['250 g',12],['500 g',16],['1 kg',25]], grind:false, notes:['Frutal intenso','Vínico','Cuerpo sedoso','Final prolongado']},
+  {id:'verde-tipica', cat:'verde', badge:'Café verde', name:'Café verde Típica', sub:'Lavado · Venta por volumen', img:'img/verde-tipica.jpg', cover:true,
    specs:[['Variedad','Típica'],['Proceso','Lavado'],['Selección','Por calidad física y perfil de sabor']],
    taza:'Precio según volumen. Escríbenos y te cotizamos.', sizes:[], grind:false, notes:['Grano verde','Lavado','Para tostar']},
-  {id:'verde-bourbon', cat:'verde', badge:'Café verde', name:'Café verde Bourbon', sub:'Lavado · Venta por volumen', img:'img/rama1.jpg', cover:true,
+  {id:'verde-bourbon', cat:'verde', badge:'Café verde', name:'Café verde Bourbon', sub:'Lavado · Venta por volumen', img:'img/verde-bourbon.jpg', cover:true,
    specs:[['Variedad','Bourbon'],['Proceso','Lavado'],['Selección','Por calidad física y perfil de sabor']],
    taza:'Precio según volumen. Escríbenos y te cotizamos.', sizes:[], grind:false, notes:['Grano verde','Lavado','Para tostar']}
 ];
@@ -595,6 +603,7 @@ $('yr').textContent = new Date().getFullYear();
 
 addEventListener('claude:export', e => e.detail.setRows('#grid', PRODUCTS.map(p => ({Producto:p.name, Detalle:p.sub, Precios:p.sizes.length ? p.sizes.map(([t,v]) => t + ' ' + money(v)).join(', ') : 'A consultar', 'Perfil en taza':p.taza}))));
 
+/* cuestionario eliminado */ if (false) {
 const Q1 = [['cup','Chocolate, cacao y nueces','origenes'],['leaf','Frutas, vino y dulzor intenso','reliquias']];
 const Q2 = [['Grano, lo muelo yo',0],['Espresso',1],['Filtro / V60',2],['Prensa francesa',3],['Cafetera de goteo',4]];
 const quiz = {a:null, b:null};
@@ -612,12 +621,13 @@ function renderQuiz() {
 }
 $('q1').addEventListener('click', e => { const b = e.target.closest('[data-q1]'); if (b) { quiz.a = +b.dataset.q1; renderQuiz(); } });
 $('q2').addEventListener('click', e => { const b = e.target.closest('[data-q2]'); if (b) { quiz.b = +b.dataset.q2; renderQuiz(); } });
+}
 $('beans').innerHTML = Array.from({length: 14}, (_, i) => BEAN('', 'left:' + (i * 7.3 % 100) + '%;animation-duration:' + (9 + (i * 3.7 % 8)) + 's;animation-delay:-' + (i * 1.9 % 12) + 's;width:' + (14 + i % 4 * 5) + 'px')).join('');
 
 function start(d) {
   if (d && Array.isArray(d.cart)) state = Object.assign(state, d);
   $('cName').value = state.name || ''; $('cAddr').value = state.addr || '';
-  renderChips(); renderGrid(); renderCart(); renderQuiz();
+  renderChips(); renderGrid(); renderCart();
 }
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 }
@@ -635,7 +645,8 @@ const STEPS = [
   ['04 · Tostado','Tostado artesanal en Quito','Tostamos por lotes para resaltar el carácter único de cada origen, y te lo entregamos recién tostado.','Recién tostado','Tostado'],
   ['05 · Tu taza','De la finca a tu taza','Entrega directa en tu local, con trazabilidad y transparencia de principio a fin.','','Listo para tu taza']
 ];
-$('steps').innerHTML = STEPS.map((s,i) => '<article class="step"><em>' + s[0] + '</em><h3>' + s[1] + '</h3><p>' + s[2] + '</p>' + (s[3] ? '<div class="big">' + s[3] + '</div>' : '') + (i === 4 ? '<a class="btn gold" href="#catalogo">Elegir mi café</a>' : '') + '</article>').join('');
+const SIMG = [['cerezas','Mano cosechando cerezas de café maduras'],['verde-bourbon','Manos con granos de café verde seleccionados'],['secado','Agricultor secando café en camas al sol'],null,['taza-v60','Café preparado en V60 servido en taza']];
+$('steps').innerHTML = STEPS.map((s,i) => '<article class="step">' + (SIMG[i] ? '<img class="sp" src="img/' + SIMG[i][0] + '.jpg" alt="' + SIMG[i][1] + '" loading="lazy">' : '') + '<em>' + s[0] + '</em><h3>' + s[1] + '</h3><p>' + s[2] + '</p>' + (s[3] ? '<div class="big">' + s[3] + '</div>' : '') + (i === 4 ? '<a class="btn gold" href="#catalogo">Elegir mi café</a>' : '') + '</article>').join('');
 const words = ['Tulipe','Napo','Sidra','Típica','Caturra','Bourbon','Lavado','Natural','Quito','Ecuador'];
 $('marq').innerHTML = [0,1,2].map(() => words.map(w => w + ' <span>✦</span>').join(' ')).join(' ');
 
@@ -696,7 +707,7 @@ if (window.gsap && window.ScrollTrigger && !calm) {
   gsap.fromTo('.bagL', {xPercent: -70, rotate: -18, opacity: 0}, {xPercent: 0, rotate: -4, opacity: 1, scrollTrigger: sl});
   gsap.fromTo('.bagR', {xPercent: 70, rotate: 18, opacity: 0}, {xPercent: 0, rotate: 4, opacity: 1, scrollTrigger: sl});
   gsap.from('.st', {y: 50, opacity: 0, scrollTrigger: {trigger: '.sel', start: 'top 85%', end: 'top 45%', scrub: 1}});
-  gsap.utils.toArray('.head h2, .quiz, .also .it, .gal button').forEach(el => gsap.from(el, {y: 50, opacity: 0, duration: .9, ease: 'power3.out', scrollTrigger: {trigger: el, start: 'top 88%'}}));
+  gsap.utils.toArray('.head h2, .howto .hs, .also .it, .gal button').forEach(el => gsap.from(el, {y: 50, opacity: 0, duration: .9, ease: 'power3.out', scrollTrigger: {trigger: el, start: 'top 88%'}}));
 }
 }
 </script>
