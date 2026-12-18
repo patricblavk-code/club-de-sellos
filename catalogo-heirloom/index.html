@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heirloom D · Catálogo de café</title>
+<meta name="claude:search" content="Catálogo digital de café de especialidad ecuatoriano con pedidos por WhatsApp. Cada producto muestra origen, variedad, proceso, perfil en taza y precios por 250 g, 500 g y 1 kg; se elige tamaño, molienda y cantidad y se pide por WhatsApp o se arma un pedido completo. Estilo oscuro con dorado, tipo tienda online o menú de cafetería.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#120d09;--bg2:#1c1510;--card:#211912;--line:#4a3a26;--ink:#efe4d2;--mute:#b9a88f;--gold:#c9a15a;--gold2:#e3c27f;--wa:#25d366}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lora,Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.1;margin:0;color:var(--gold2);font-weight:700}
+a{color:inherit}
+img{display:block;max-width:100%}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* barra */
+header.top{position:sticky;top:0;z-index:20;background:rgba(18,13,9,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:12px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
+.brand b{font:700 19px Cinzel,serif;color:var(--gold2)}
+nav.links{display:flex;gap:18px}
+nav.links a{text-decoration:none;color:var(--mute);font-size:15px}
+nav.links a:hover{color:var(--gold2)}
+@media(max-width:760px){nav.links{display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold2);text-decoration:none;cursor:pointer;font-weight:600;font-size:15px}
+.btn:hover{background:rgba(201,161,90,.12)}
+.btn.gold{background:var(--gold);color:#1a120a;border-color:var(--gold)}
+.btn.gold:hover{background:var(--gold2)}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:#06260f}
+.btn.wa:hover{filter:brightness(1.08)}
+.btn svg{width:20px;height:20px;flex:none}
+.cartbtn{position:relative;padding:0 14px}
+.cartbtn i{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;border-radius:11px;background:var(--wa);color:#06260f;font:700 12px/22px system-ui;text-align:center;font-style:normal}
+.cartbtn i:empty{display:none}
+
+/* portada */
+.hero{position:relative;background:radial-gradient(ellipse at 50% 20%,#2b2016 0,var(--bg) 70%);border-bottom:1px solid var(--line);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;padding-block:48px}
+.hero .logo{width:min(380px,80%);margin:0 auto;border-radius:50%;box-shadow:0 0 80px rgba(201,161,90,.18)}
+.hero small{display:block;color:var(--gold);font:600 15px Cinzel,serif;margin-bottom:10px}
+.hero h1{font-size:clamp(34px,5vw,52px)}
+.hero p{color:var(--mute);font-size:17px;max-width:520px}
+.hero .made{color:var(--gold);font-style:italic}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr);text-align:center;padding-block:32px}.hero p{margin-inline:auto}.hero .cta{justify-content:center}.hero .logo{width:min(260px,70%)}}
+
+/* valores */
+.vals{background:var(--bg2);border-bottom:1px solid var(--line)}
+.vals .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-block:22px}
+.val{display:flex;align-items:center;gap:12px;color:var(--ink);font:600 14px Cinzel,serif}
+.val span{flex:none;width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold2)}
+.val svg{width:24px;height:24px}
+@media(max-width:760px){.vals .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* catálogo */
+section{padding-block:44px}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin-bottom:20px}
+.head h2{font-size:clamp(28px,4vw,40px)}
+.head p{margin:6px 0 0;color:var(--mute)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.search{flex:1 1 240px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:0 16px;min-height:46px}
+.search input{border:0;background:none;outline:0;width:100%;font-size:16px}
+.search svg{width:18px;color:var(--mute);flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;color:var(--mute)}
+.chip[aria-pressed=true]{background:var(--gold);color:#1a120a;border-color:var(--gold);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.pic{position:relative;background:linear-gradient(#2a1f15,#140f0b);aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden;cursor:zoom-in;border:0;padding:0;width:100%}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:10px;transition:transform .3s}
+.pic.cover img{object-fit:cover;padding:0}
+.card:hover .pic img{transform:scale(1.04)}
+.badge{position:absolute;top:12px;left:12px;background:var(--gold);color:#1a120a;font:700 12px Cinzel,serif;padding:5px 10px;border-radius:999px}
+.body{padding:18px;display:flex;flex-direction:column;gap:12px;flex:1}
+.body h3{font-size:22px}
+.body .sub{color:var(--gold);font:600 13px Cinzel,serif;margin-top:4px}
+.specs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 12px;font-size:14.5px}
+.specs li b{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.taza{border-left:2px solid var(--gold);padding-left:12px;font-style:italic;color:var(--ink);font-size:15px}
+.lbl{font-size:13px;color:var(--mute);margin-bottom:6px}
+.sizes{display:flex;flex-wrap:wrap;gap:8px}
+.size{flex:1 1 0;min-height:52px;border-radius:12px;border:1px solid var(--line);background:#1a130d;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;padding:4px 8px}
+.size b{font-size:15px}.size small{color:var(--gold2);font-size:13px}
+.size[aria-pressed=true]{border-color:var(--gold);background:rgba(201,161,90,.16);box-shadow:inset 0 0 0 1px var(--gold)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.row>div{flex:1 1 140px}
+select,input.f,textarea{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line);background:#1a130d;padding:8px 12px;font-size:16px}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:#1a130d;height:44px}
+.qty button{width:44px;height:44px;border:0;background:none;cursor:pointer;font-size:20px;color:var(--gold2)}
+.qty output{flex:1;text-align:center;font-weight:600}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed var(--line);padding-top:12px;margin-top:auto}
+.total span{color:var(--mute);font-size:14px}
+.total b{font:700 26px Cinzel,serif;color:var(--gold2)}
+.acts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.acts .btn{padding:0 10px;font-size:14px}
+.empty{color:var(--mute);text-align:center;padding:40px 0}
+
+/* también */
+.also{background:var(--bg2);border-block:1px solid var(--line)}
+.also .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.also .it{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--card)}
+.also .it span{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:1px solid var(--gold);color:var(--gold2);margin-bottom:12px}
+.also .it svg{width:26px;height:26px}
+.also .it h3{font-size:17px;margin-bottom:6px}
+.also .it p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:900px){.also .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.also .grid4{grid-template-columns:minmax(0,1fr)}}
+
+/* carta */
+.gal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.gal button{border:1px solid var(--line);border-radius:16px;overflow:hidden;padding:0;background:none;cursor:zoom-in}
+.gal img{width:100%;height:100%;object-fit:cover}
+@media(max-width:600px){.gal{grid-template-columns:minmax(0,1fr)}}
+
+footer{border-top:1px solid var(--line);padding:36px 0 110px;color:var(--mute);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+footer .brand img{width:64px;height:64px}
+
+/* flotante */
+.float{position:fixed;right:18px;bottom:18px;z-index:25;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.float svg{width:32px;height:32px;color:#fff}
+
+/* pedido */
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+.shade.on{opacity:1;pointer-events:auto}
+aside.cart{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg2);border-left:1px solid var(--line);z-index:41;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column}
+aside.cart.on{transform:none}
+.cart .ch{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line)}
+.cart .ch h2{font-size:22px}
+.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer;font-size:22px;color:var(--gold2)}
+.cart .cl{flex:1;overflow:auto;padding:12px 18px;display:flex;flex-direction:column;gap:10px}
+.li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--card)}
+.li img{width:56px;height:56px;object-fit:contain;background:#140f0b;border-radius:8px}
+.li b{display:block;font-size:15px}.li small{color:var(--mute);font-size:13px}
+.li .r{text-align:right;display:flex;flex-direction:column;align-items:end;gap:4px}
+.li .r button{border:0;background:none;color:var(--mute);cursor:pointer;font-size:13px;text-decoration:underline;min-height:28px}
+.mini{display:flex;align-items:center;gap:6px;margin-top:4px}
+.mini button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--gold2);cursor:pointer}
+.cart .cf{border-top:1px solid var(--line);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.cart .cf .total{border:0;padding:0}
+.cart .cf .btn{width:100%}
+textarea{min-height:64px;resize:vertical}
+
+/* visor */
+.viewer{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.9);display:none;place-items:center;padding:20px;cursor:zoom-out}
+.viewer.on{display:grid}
+.viewer img{max-height:92vh;width:auto;border-radius:10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--gold);color:#1a120a;padding:12px 20px;border-radius:999px;font-weight:600;z-index:60;transition:transform .3s}
+.toast.on{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><img src="img/logo.jpg" alt="Logo Heirloom D"><b>Heirloom D</b></a>
+    <nav class="links"><a href="#catalogo">Catálogo</a><a href="#servicios">Servicios</a><a href="#carta">Nuestra carta</a></nav>
+    <button class="btn cartbtn" id="openCart" aria-label="Ver mi pedido">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 7h14l-1.5 12h-11z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+      Mi pedido<i id="count"></i>
+    </button>
+  </div>
+</header>
+
+<div class="hero" id="inicio">
+  <div class="wrap">
+    <img class="logo" src="img/logo.jpg" alt="Heirloom D Ecuador">
+    <div>
+      <small>Café de origen ecuatoriano</small>
+      <h1>No negociamos la calidad</h1>
+      <p>Café de origen ecuatoriano cuidadosamente seleccionado, procesado con precisión y tostado para resaltar su carácter único.</p>
+      <p class="made">Hecho en Quito, Ecuador.</p>
+      <div class="cta">
+        <a class="btn gold" href="#catalogo">Ver catálogo</a>
+        <a class="btn wa" id="heroWa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2s.2-1.1.1-1.2l-.5-.3z"/></svg>Escríbenos</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="vals"><div class="wrap" id="vals"></div></div>
+
+<section id="catalogo">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Nuestros cafés</h2><p>Elige tamaño, molienda y cantidad. Pide un producto o arma tu pedido completo por WhatsApp.</p></div>
+    </div>
+    <div class="tools">
+      <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Buscar café, origen, variedad…" aria-label="Buscar"></label>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="also" id="servicios">
+  <div class="wrap">
+    <div class="head"><div><h2>También disponemos</h2></div></div>
+    <div class="grid4" id="also"></div>
+  </div>
+</section>
+
+<section id="carta">
+  <div class="wrap">
+    <div class="head"><div><h2>Nuestra carta</h2><p>Toca una imagen para verla completa.</p></div></div>
+    <div class="gal">
+      <button data-zoom="img/menu.jpg"><img src="img/menu.jpg" alt="Carta de precios Heirloom D" loading="lazy"></button>
+      <button data-zoom="img/flyer.jpg"><img src="img/flyer.jpg" alt="Afiche de cafés Heirloom D" loading="lazy"></button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#inicio"><img src="img/logo.jpg" alt=""><b>Heirloom D</b></a>
+    <div>Quito, Ecuador · Café de especialidad<br><span id="phoneTxt"></span></div>
+    <div>© <span id="yr"></span> Heirloom D</div>
+  </div>
+</footer>
+
+<a class="float" id="floatWa" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2s.2-1.1.1-1.2l-.5-.3z"/></svg></a>
+
+<div class="shade" id="shade"></div>
+<aside class="cart" id="cart" aria-label="Mi pedido">
+  <div class="ch"><h2>Mi pedido</h2><button class="x" id="closeCart" aria-label="Cerrar">×</button></div>
+  <div class="cl" id="lines"></div>
+  <div class="cf">
+    <input class="f" id="cName" placeholder="Tu nombre" autocomplete="name">
+    <textarea id="cAddr" placeholder="Dirección o local de entrega (opcional)"></textarea>
+    <div class="total"><span>Total</span><b id="cTotal">$0.00</b></div>
+    <a class="btn wa" id="sendCart" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+    <button class="btn" id="clearCart">Vaciar pedido</button>
+  </div>
+</aside>
+
+<div class="viewer" id="viewer"><img id="vImg" alt=""></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+/* ====== CONFIGURACIÓN: cambia aquí tu número y productos ====== */
+// Número con código de país, sin + ni espacios. Ej: 593991234567
+const WHATSAPP = '';
+
+const CATS = [['todos','Todos'],['tostado','Café tostado'],['microlote','Microlotes'],['verde','Café verde']];
+
+const PRODUCTS = [
+  {id:'origenes', cat:'tostado', badge:'Selección regional', name:'Orígenes Andinos', sub:'Selección Regional', img:'img/bolsa-blanca.jpg',
+   specs:[['Origen','Tulipe'],['Finca','Varios productores'],['Variedad','Típica & Caturra'],['Proceso','Lavado'],['Altura','1550 msnm']],
+   taza:'Dulzor balanceado, acidez limpia, notas a cacao y frutos secos.',
+   sizes:[['250 g',8.50],['500 g',12.50],['1 kg',17.50]], grind:true},
+  {id:'reliquias', cat:'microlote', badge:'Microlote', name:'Reliquias Andinas', sub:'Selección ML · Microlotes de carácter excepcional', img:'img/bolsa-negra.jpg',
+   specs:[['Origen','Napo'],['Productor','W.C'],['Variedad','Sidra'],['Proceso','Natural, fermentación extendida'],['Altura','1450 msnm'],['Calidad','87 puntos']],
+   taza:'Frutal intenso, notas vínicas, cuerpo sedoso y final prolongado.',
+   sizes:[['250 g',12],['500 g',16],['1 kg',25]], grind:true},
+  {id:'verde-tipica', cat:'verde', badge:'Café verde', name:'Café verde Típica', sub:'Lavado · Venta por volumen', img:'img/rama1.jpg', cover:true,
+   specs:[['Variedad','Típica'],['Proceso','Lavado'],['Selección','Por calidad física y perfil de sabor']],
+   taza:'Precio según volumen. Escríbenos y te cotizamos.', sizes:[], grind:false},
+  {id:'verde-bourbon', cat:'verde', badge:'Café verde', name:'Café verde Bourbon', sub:'Lavado · Venta por volumen', img:'img/rama1.jpg', cover:true,
+   specs:[['Variedad','Bourbon'],['Proceso','Lavado'],['Selección','Por calidad física y perfil de sabor']],
+   taza:'Precio según volumen. Escríbenos y te cotizamos.', sizes:[], grind:false}
+];
+const GRINDS = ['En grano','Molido para espresso','Molido para filtro / V60','Molido para prensa francesa','Molido para cafetera de goteo'];
+/* ============================================================== */
+
+const $ = i => document.getElementById(i);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => '$' + n.toFixed(2);
+const wa = text => (WHATSAPP ? 'https://wa.me/' + WHATSAPP : 'https://wa.me/') + '?text=' + encodeURIComponent(text);
+const byId = Object.fromEntries(PRODUCTS.map(p => [p.id, p]));
+
+const ic = {
+  mount:'<path d="M3 19 9 9l4 6 3-4 5 8z"/>', bean:'<ellipse cx="12" cy="12" rx="6" ry="8.5" transform="rotate(30 12 12)"/><path d="M9 6c3 3 3 9 6 12"/>',
+  leaf:'<path d="M5 19C5 10 11 5 19 5c0 8-5 14-14 14z"/><path d="M5 19 14 10"/>', cup:'<path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v3M12 3v3"/>',
+  truck:'<path d="M2 6h11v10H2zM13 9h4l4 4v3h-8z"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>', fire:'<path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 3-7 1 2 2 3 3 3 0-3 0-5 0-7z"/>',
+  eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', medal:'<circle cx="12" cy="9" r="6"/><path d="m9 14-2 7 5-3 5 3-2-7"/>'
+};
+const svg = k => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">' + ic[k] + '</svg>';
+
+$('vals').innerHTML = [['mount','Orígenes andinos'],['bean','Selección regional'],['leaf','Tostado artesanal'],['cup','Perfil de sabor único']]
+  .map(([k,t]) => '<div class="val"><span>' + svg(k) + '</span>' + t + '</div>').join('');
+$('also').innerHTML = [
+  ['truck','Entrega directa','En el local del cliente, aquí en Quito.'],
+  ['fire','Café recién tostado','Tostamos por lotes para que llegue fresco.'],
+  ['eye','Trazabilidad y transparencia','Sabes de qué finca y productor viene tu café.'],
+  ['medal','Selección por calidad','Por calidad física y perfil de sabor. Venta de café verde: Típica y Bourbon lavados.']
+].map(([k,t,d]) => '<div class="it"><span>' + svg(k) + '</span><h3>' + t + '</h3><p>' + d + '</p></div>').join('');
+
+/* estado */
+const KEY = 'heirloom-pedido';
+let state = {cart:[], name:'', addr:''};
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.cart)) state = Object.assign(state, s); } catch(e) {}
+const sel = {};
+PRODUCTS.forEach(p => sel[p.id] = {size:0, grind:0, qty:1});
+let cat = 'todos', q = '';
+
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {} }
+
+function renderChips() {
+  $('chips').innerHTML = CATS.map(([k,t]) => '<button class="chip" data-cat="' + k + '" aria-pressed="' + (cat === k) + '">' + t + '</button>').join('');
+}
+
+function cardHTML(p) {
+  const s = sel[p.id];
+  const price = p.sizes.length ? p.sizes[s.size][1] * s.qty : 0;
+  return '<article class="card" data-id="' + p.id + '">' +
+    '<button class="pic' + (p.cover ? ' cover' : '') + '" data-zoom="' + p.img + '" aria-label="Ampliar foto"><img src="' + p.img + '" alt="' + esc(p.name) + '" loading="lazy"><span class="badge">' + esc(p.badge) + '</span></button>' +
+    '<div class="body">' +
+      '<div><h3>' + esc(p.name) + '</h3><div class="sub">' + esc(p.sub) + '</div></div>' +
+      '<ul class="specs">' + p.specs.map(([a,b]) => '<li><b>' + esc(a) + '</b>' + esc(b) + '</li>').join('') + '</ul>' +
+      '<div class="taza"><span class="lbl" style="font-style:normal;display:block">Perfil en taza</span>' + esc(p.taza) + '</div>' +
+      (p.sizes.length ?
+        '<div><div class="lbl">Tamaño</div><div class="sizes">' + p.sizes.map(([t,v],i) => '<button class="size" data-size="' + i + '" aria-pressed="' + (s.size === i) + '"><b>' + t + '</b><small>' + money(v) + '</small></button>').join('') + '</div></div>' +
+        '<div class="row">' +
+          (p.grind ? '<div><div class="lbl">Molienda</div><select data-grind aria-label="Molienda">' + GRINDS.map((g,i) => '<option value="' + i + '"' + (s.grind === i ? ' selected' : '') + '>' + g + '</option>').join('') + '</select></div>' : '') +
+          '<div style="flex:0 1 140px"><div class="lbl">Cantidad</div><div class="qty"><button data-q="-1" aria-label="Menos">−</button><output>' + s.qty + '</output><button data-q="1" aria-label="Más">+</button></div></div>' +
+        '</div>' +
+        '<div class="total"><span>Total</span><b>' + money(price) + '</b></div>' +
+        '<div class="acts"><button class="btn" data-add>Agregar al pedido</button><a class="btn wa" target="_blank" rel="noopener" href="' + esc(wa(oneMsg(p))) + '">Pedir por WhatsApp</a></div>'
+      :
+        '<div class="total"><span>Precio</span><b style="font-size:18px">A consultar</b></div>' +
+        '<div class="acts" style="grid-template-columns:minmax(0,1fr)"><a class="btn wa" target="_blank" rel="noopener" href="' + esc(wa(oneMsg(p))) + '">Cotizar por WhatsApp</a></div>') +
+    '</div></article>';
+}
+
+function oneMsg(p) {
+  const s = sel[p.id];
+  if (!p.sizes.length) return 'Hola Heirloom D, quiero cotizar *' + p.name + '* (' + p.sub + '). ¿Qué cantidades y precios manejan?';
+  const [t,v] = p.sizes[s.size];
+  return 'Hola Heirloom D, quiero pedir:\n• ' + s.qty + ' x *' + p.name + '* ' + t + (p.grind ? ' (' + GRINDS[s.grind] + ')' : '') + ' – ' + money(v * s.qty) + '\n\nTotal: ' + money(v * s.qty);
+}
+
+function renderGrid() {
+  const t = q.trim().toLowerCase();
+  const list = PRODUCTS.filter(p => (cat === 'todos' || p.cat === cat) &&
+    (!t || [p.name, p.sub, p.taza, ...p.specs.flat()].join(' ').toLowerCase().includes(t)));
+  $('grid').innerHTML = list.length ? list.map(cardHTML).join('') : '<p class="empty">No encontramos cafés con esa búsqueda.</p>';
+}
+
+function updateCard(id) {
+  const old = document.querySelector('.card[data-id="' + id + '"]');
+  if (!old) return;
+  const tmp = document.createElement('div'); tmp.innerHTML = cardHTML(byId[id]);
+  old.replaceWith(tmp.firstChild);
+}
+
+function cartMsg() {
+  let tot = 0;
+  const lines = state.cart.map(l => { const p = byId[l.id]; const v = p.sizes[l.size][1] * l.qty; tot += v;
+    return '• ' + l.qty + ' x *' + p.name + '* ' + p.sizes[l.size][0] + (p.grind ? ' (' + GRINDS[l.grind] + ')' : '') + ' – ' + money(v); });
+  return 'Hola Heirloom D, quiero hacer este pedido:\n' + lines.join('\n') + '\n\n*Total: ' + money(tot) + '*' +
+    (state.name.trim() ? '\nNombre: ' + state.name.trim() : '') + (state.addr.trim() ? '\nEntrega: ' + state.addr.trim() : '');
+}
+
+function renderCart() {
+  state.cart = state.cart.filter(l => byId[l.id] && byId[l.id].sizes[l.size]);
+  const n = state.cart.reduce((a,l) => a + l.qty, 0);
+  $('count').textContent = n || '';
+  let tot = 0;
+  $('lines').innerHTML = state.cart.length ? state.cart.map((l,i) => { const p = byId[l.id]; const v = p.sizes[l.size][1] * l.qty; tot += v;
+    return '<div class="li"><img src="' + p.img + '" alt=""><div><b>' + esc(p.name) + '</b><small>' + p.sizes[l.size][0] + (p.grind ? ' · ' + GRINDS[l.grind] : '') + '</small>' +
+      '<div class="mini"><button data-li="' + i + '" data-d="-1" aria-label="Menos">−</button>' + l.qty + '<button data-li="' + i + '" data-d="1" aria-label="Más">+</button></div></div>' +
+      '<div class="r"><b>' + money(v) + '</b><button data-rm="' + i + '">Quitar</button></div></div>'; }).join('')
+    : '<p class="empty">Tu pedido está vacío.<br>Agrega cafés desde el catálogo.</p>';
+  $('cTotal').textContent = money(tot);
+  const s = $('sendCart');
+  if (state.cart.length) { s.href = wa(cartMsg()); s.removeAttribute('aria-disabled'); s.style.opacity = 1; }
+  else { s.removeAttribute('href'); s.setAttribute('aria-disabled','true'); s.style.opacity = .5; }
+  save();
+  window.claude?.hot?.snapshot?.(() => state);
+}
+
+let tt;
+function toast(t) { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('on'), 1800); }
+function openCart(on) { $('cart').classList.toggle('on', on); $('shade').classList.toggle('on', on); }
+
+$('chips').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (!b) return; cat = b.dataset.cat; renderChips(); renderGrid(); });
+$('q').addEventListener('input', e => { q = e.target.value; renderGrid(); });
+
+$('grid').addEventListener('click', e => {
+  const card = e.target.closest('.card'); if (!card) return;
+  const id = card.dataset.id, s = sel[id], p = byId[id];
+  let b;
+  if (b = e.target.closest('[data-size]')) { s.size = +b.dataset.size; updateCard(id); }
+  else if (b = e.target.closest('[data-q]')) { s.qty = Math.max(1, Math.min(99, s.qty + +b.dataset.q)); updateCard(id); }
+  else if (e.target.closest('[data-add]')) {
+    const ex = state.cart.find(l => l.id === id && l.size === s.size && l.grind === s.grind);
+    if (ex) ex.qty += s.qty; else state.cart.push({id, size:s.size, grind:s.grind, qty:s.qty});
+    renderCart(); toast('Agregado: ' + p.name + ' ' + p.sizes[s.size][0]);
+  }
+});
+$('grid').addEventListener('change', e => { if (e.target.matches('[data-grind]')) { const id = e.target.closest('.card').dataset.id; sel[id].grind = +e.target.value; updateCard(id); } });
+
+$('lines').addEventListener('click', e => {
+  let b;
+  if (b = e.target.closest('[data-rm]')) state.cart.splice(+b.dataset.rm, 1);
+  else if (b = e.target.closest('[data-li]')) { const l = state.cart[+b.dataset.li]; l.qty += +b.dataset.d; if (l.qty < 1) state.cart.splice(+b.dataset.li, 1); }
+  else return;
+  renderCart();
+});
+$('cName').addEventListener('input', e => { state.name = e.target.value; renderCart(); });
+$('cAddr').addEventListener('input', e => { state.addr = e.target.value; renderCart(); });
+$('clearCart').addEventListener('click', () => { state.cart = []; renderCart(); });
+$('openCart').addEventListener('click', () => openCart(true));
+$('closeCart').addEventListener('click', () => openCart(false));
+$('shade').addEventListener('click', () => openCart(false));
+$('sendCart').addEventListener('click', e => { if (!state.cart.length) { e.preventDefault(); toast('Agrega al menos un café'); } });
+
+document.addEventListener('click', e => { const z = e.target.closest('[data-zoom]'); if (!z) return; $('vImg').src = z.dataset.zoom; $('viewer').classList.add('on'); });
+$('viewer').addEventListener('click', () => $('viewer').classList.remove('on'));
+addEventListener('keydown', e => { if (e.key === 'Escape') { $('viewer').classList.remove('on'); openCart(false); } });
+
+const hello = 'Hola Heirloom D, quiero información sobre sus cafés.';
+$('heroWa').href = wa(hello); $('floatWa').href = wa(hello);
+$('phoneTxt').textContent = WHATSAPP ? 'WhatsApp: +' + WHATSAPP : '';
+$('yr').textContent = new Date().getFullYear();
+
+addEventListener('claude:export', e => e.detail.setRows('#grid', PRODUCTS.map(p => ({Producto:p.name, Detalle:p.sub, Precios:p.sizes.length ? p.sizes.map(([t,v]) => t + ' ' + money(v)).join(', ') : 'A consultar', 'Perfil en taza':p.taza}))));
+
+function start(d) {
+  if (d && Array.isArray(d.cart)) state = Object.assign(state, d);
+  $('cName').value = state.name || ''; $('cAddr').value = state.addr || '';
+  renderChips(); renderGrid(); renderCart();
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
