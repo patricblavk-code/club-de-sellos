@@ -1,0 +1,154 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function esDueno(n) {
+      return request.auth != null &&
+        get(/databases/$(database)/documents/negocios/$(n)).data.owner == request.auth.uid;
+    }
+    function reservaActiva(c) {
+      return get(/databases/$(database)/documents/consultorios/$(c)).data.get('reserva', {}).get('activa', false) == true;
+    }
+    function esDuenoC(c) {
+      return request.auth != null &&
+        get(/databases/$(database)/documents/consultorios/$(c)).data.owner == request.auth.uid;
+    }
+
+    // ===== CLUB DE SELLOS =====
+    match /negocios/{n} {
+      allow read: if true;
+      allow create: if request.auth != null && request.resource.data.owner == request.auth.uid;
+      allow update, delete: if request.auth != null && resource.data.owner == request.auth.uid;
+
+      // Códigos QR de un solo uso (uno por venta)
+      match /ventas/{v} {
+        allow get: if true;
+        allow list, create, delete: if esDueno(n);
+        allow update: if esDueno(n) || (
+          resource.data.usado == false
+          && request.time < resource.data.exp
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['usado', 'cliente', 'usadoEn'])
+          && request.resource.data.usado == true
+          && request.resource.data.usadoEn == request.time
+          && getAfter(/databases/$(database)/documents/negocios/$(n)/clientes/$(request.resource.data.cliente)).data.ultimaVenta == v
+        );
+      }
+
+      match /clientes/{id} {
+        allow get: if true;
+        allow list, delete: if esDueno(n);
+        allow create: if request.resource.data.sellos == 0
+                      && request.resource.data.canjes == 0
+                      && request.resource.data.nombre is string
+                      && request.resource.data.nombre.size() < 60;
+        // El dueño cambia lo que quiera. El cliente solo puede sumarse 1 sticker
+        // usando un código de venta válido, sin usar y sin vencer.
+        allow update: if esDueno(n) || (
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['sellos', 'total', 'ultima', 'hist', 'ultimaVenta'])
+          && request.resource.data.sellos == resource.data.sellos + 1
+          && request.resource.data.total == resource.data.get('total', 0) + 1
+          && resource.data.sellos < get(/databases/$(database)/documents/negocios/$(n)).data.meta
+          && request.resource.data.ultima == request.time
+          && request.resource.data.hist is list
+          && request.resource.data.hist.size() <= 41
+          && request.resource.data.ultimaVenta != resource.data.get('ultimaVenta', '')
+          && get(/databases/$(database)/documents/negocios/$(n)/ventas/$(request.resource.data.ultimaVenta)).data.usado == false
+          && getAfter(/databases/$(database)/documents/negocios/$(n)/ventas/$(request.resource.data.ultimaVenta)).data.cliente == id
+        );
+      }
+    }
+
+    // ===== AGENDA DE CITAS (CitaYa) =====
+    // Cuentas aprobadas por la administradora
+    function logueado() { return request.auth != null; }
+    function esAdmin() {
+      return logueado() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    function cuentaActiva() {
+      let ruta = /databases/$(database)/documents/cuentas/$(request.auth.uid);
+      return logueado() && exists(ruta)
+        && get(ruta).data.estado == 'activa'
+        && (get(ruta).data.get('vence', 0) == 0 || request.time.toMillis() < get(ruta).data.get('vence', 0));
+    }
+    function puedeAdministrar(c) { return esAdmin() || (cuentaActiva() && esDuenoC(c)); }
+    function abierto(c) {
+      return get(/databases/$(database)/documents/consultorios/$(c)).data.get('bloqueado', false) == false
+        && reservaActiva(c);
+    }
+
+    match /admins/{uid} {
+      allow get: if logueado() && request.auth.uid == uid;
+      allow list, write: if false;
+    }
+    match /config/{id} {
+      allow read: if true;
+      allow write: if esAdmin();
+    }
+    match /cuentas/{uid} {
+      allow get: if logueado() && (request.auth.uid == uid || esAdmin());
+      allow list: if esAdmin();
+      allow create: if esAdmin() || (logueado() && request.auth.uid == uid
+        && request.resource.data.estado == 'pendiente');
+      allow update: if esAdmin() || (logueado() && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['email']));
+      allow delete: if esAdmin();
+    }
+
+    match /consultorios/{c} {
+      allow get: if true;
+      allow list: if esAdmin() || (logueado() && resource.data.owner == request.auth.uid);
+      allow create: if esAdmin() || (cuentaActiva()
+        && request.resource.data.owner == request.auth.uid
+        && request.resource.data.get('bloqueado', false) == false);
+      allow update: if esAdmin() || (cuentaActiva()
+        && resource.data.owner == request.auth.uid
+        && request.resource.data.owner == request.auth.uid
+        && request.resource.data.get('bloqueado', false) == resource.data.get('bloqueado', false));
+      allow delete: if esAdmin() || (cuentaActiva() && resource.data.owner == request.auth.uid);
+
+      match /servicios/{x} {
+        allow read: if true;
+        allow write: if puedeAdministrar(c);
+      }
+      match /profesionales/{x} {
+        allow read: if true;
+        allow write: if puedeAdministrar(c);
+      }
+      match /clientes/{x} {
+        allow read, write: if puedeAdministrar(c);
+      }
+      // Horarios ocupados (sin nombres ni teléfonos), para la reserva en línea
+      match /ocupado/{f} {
+        allow read: if true;
+        allow write: if puedeAdministrar(c);
+        allow create: if abierto(c)
+          && request.resource.data.keys().hasOnly(['items'])
+          && request.resource.data.items.size() == 1;
+        allow update: if abierto(c)
+          && request.resource.data.keys().hasOnly(['items'])
+          && request.resource.data.items.size() == resource.data.items.size() + 1
+          && request.resource.data.items.hasAll(resource.data.items);
+      }
+      match /citas/{t} {
+        allow get: if true;
+        allow list, delete: if puedeAdministrar(c);
+        allow create: if puedeAdministrar(c) || (
+          abierto(c)
+          && request.resource.data.origen == 'online'
+          && request.resource.data.keys().hasOnly(['paciente','tel','fecha','hora','duracion','motivo','servicioId','profesionalId','precio','nota','estado','origen','creado'])
+          && request.resource.data.paciente is string && request.resource.data.paciente.size() > 1 && request.resource.data.paciente.size() < 60
+          && request.resource.data.tel is string && request.resource.data.tel.size() >= 9 && request.resource.data.tel.size() <= 15
+          && request.resource.data.nota is string && request.resource.data.nota.size() <= 120
+          && request.resource.data.creado == request.time
+          && (request.resource.data.estado == 'pendiente'
+            || (request.resource.data.estado == 'confirmado'
+              && get(/databases/$(database)/documents/consultorios/$(c)).data.reserva.confirmarAuto == true))
+        );
+        allow update: if puedeAdministrar(c) || (
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado', 'respondido'])
+          && request.resource.data.estado in ['confirmado', 'cancelado']
+        );
+      }
+    }
+  }
+}
