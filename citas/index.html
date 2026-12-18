@@ -553,7 +553,9 @@ function agenda(cid){
   $('sec').innerHTML=`<p class="sub" style="margin-bottom:8px">${esc(fLarga(hoy))}</p>
   <div class="kpis"><div class="kpi dest"><b>${lh.length}</b><span>Citas de hoy</span></div><div class="kpi"><b>${conf}</b><span>Confirmadas</span></div><div class="kpi"><b>${pend}</b><span>Sin confirmar</span></div><div class="kpi"><b>${money(cobradoHoy)}</b><span>Cobrado hoy · de ${money(ing)}</span></div></div>
   ${pm?`<div class="aviso">🔔 Mañana tienes ${pm} ${pm==1?'cita':'citas'} sin recordar. <a href="#" id="hMan" style="color:inherit">Ir a recordar</a></div>`:''}
+  <button class="btn" id="hWalk" style="margin-bottom:10px">🚶 Llegó un cliente sin cita · atender ahora</button>
   <div class="card"><h2>Citas de hoy</h2><div class="chips" id="hTabs">${GR.map(([k,v,f])=>`<button data-h="${k}" class="${k===hoyTab?'on':''}">${v}<b>${lh.filter(f).length}</b></button>`).join('')}</div><div id="lista"></div></div>`;
+  $('hWalk').onclick=()=>{const d=new Date(),m=d.getHours()*60+d.getMinutes();editarCita(null,{fecha:HOY(),hora:aHH(m-m%5),estado:'confirmado',origen:'local'})};
   $('hTabs').querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{hoyTab=b.dataset.h;secHoy()});
   $('lista').innerHTML=prox.map(t=>tarjeta(t)).join('')||`<p class="sub">${VAC[hoyTab]}</p>`;
   enlazar($('lista'));
@@ -689,7 +691,7 @@ function agenda(cid){
  function msg(t){return (c.plantilla||PLANTILLA).replaceAll('{nombre}',t.paciente.split(' ')[0]).replaceAll('{motivo}',t.motivo||'').replaceAll('{cuando}',cuando(t.fecha)).replaceAll('{hora}',hora12(t.hora))
    .replaceAll('{negocio}',c.nombre).replaceAll('{direccion}',c.direccion||'').replaceAll('{link}',`${BASE}?c=${cid}&t=${t.id}`).replace(/cita de  /,'cita ').replace(/📍 \s*\n/,'\n')}
  function tarjeta(t,conFecha){const [txt,cls]=EST[t.estado]||EST.pendiente,pasada=t.fecha<HOY();
-  return `<div class="t"><div class="fila"><div class="h">${t.hora}</div><div class="n"><b>${esc(t.paciente)}${t.origen==='online'?' <span class="tag" style="background:#e6f4ff">🌐 En línea</span>':''}</b><span>${conFecha?`<span>${esc(fLarga(t.fecha))}</span> · `:''}${esc(sv(t.servicioId)?.nombre||t.motivo||'')}${pf(t.profesionalId)?` · <span style="color:${pf(t.profesionalId).color||'#333'};font-weight:700">${esc(pf(t.profesionalId).nombre)}</span>`:''}${t.precio?' · '+money(t.precio):''}</span></div><span class="est ${cls}">${txt}</span></div>
+  return `<div class="t"><div class="fila"><div class="h">${t.hora}</div><div class="n"><b>${esc(t.paciente)}${t.origen==='online'?' <span class="tag" style="background:#e6f4ff">🌐 En línea</span>':t.origen==='local'?' <span class="tag" style="background:#fff3d6">🚶 Sin cita</span>':''}</b><span>${conFecha?`<span>${esc(fLarga(t.fecha))}</span> · `:''}${esc(sv(t.servicioId)?.nombre||t.motivo||'')}${pf(t.profesionalId)?` · <span style="color:${pf(t.profesionalId).color||'#333'};font-weight:700">${esc(pf(t.profesionalId).nombre)}</span>`:''}${t.precio?' · '+money(t.precio):''}</span></div><span class="est ${cls}">${txt}</span></div>
   ${pasada||['atendido','falto'].includes(t.estado)?'':`<a class="btn wa" target="_blank" data-wa="${t.id}" href="https://wa.me/${telWa(t.tel)}?text=${encodeURIComponent(msg(t))}">${t.estado==='enviado'||t.estado==='confirmado'?'Volver a escribir':'Recordar por WhatsApp'}</a>`}
   ${t.nota?`<p class="sub" style="margin-top:6px">📝 ${esc(t.nota)}</p>`:''}<div>${t.origen==='online'&&t.estado==='pendiente'&&!pasada?`<button class="btn mini" style="background:var(--ok);color:#fff" data-cf="${t.id}">✓ Confirmar reserva</button>`:''}<button class="btn mini" data-ed="${t.id}">✏️ Editar</button>${['cancelado','falto'].includes(t.estado)?'':`<a class="btn mini" target="_blank" href="${gcal(t)}">📆 Google Calendar</a>`}${t.fecha<=HOY()?`<button class="btn mini" data-at="${t.id}">✓ Atendido</button><button class="btn mini" data-fa="${t.id}">No vino</button>`:''}</div></div>`}
  function render(){
@@ -810,12 +812,20 @@ function agenda(cid){
   };
   modal('');pintar();
  }
+ const aMn=x=>{const [a,b]=String(x||'0:0').split(':').map(Number);return a*60+b},aHH=m=>`${String(m/60|0).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;
+ const cruza=(x,f,h,dur,exc)=>x.id!==exc&&x.fecha===f&&!['cancelado','falto'].includes(x.estado)&&aMn(x.hora)<aMn(h)+dur&&aMn(h)<aMn(x.hora)+(+x.duracion||30);
+ // Una cita sin profesional asignado solo choca si no queda otro profesional libre para atenderla
+ const otroLibre=(x,pid,exc)=>profes.some(p=>p.id!==pid&&p.activo!==false&&(!x.servicioId||!(p.servicios||[]).length||(p.servicios||[]).includes(x.servicioId))&&(!p.dias||p.dias.includes(deIso(x.fecha).getDay()))&&!todas.some(y=>y.profesionalId===p.id&&cruza(y,x.fecha,x.hora,+x.duracion||30,exc)));
+ const choquesDe=(f,h,dur,pid,exc)=>todas.filter(x=>cruza(x,f,h,dur,exc)&&(!pid||x.profesionalId===pid||(!x.profesionalId&&!otroLibre(x,pid,exc)))).sort((a,b)=>a.hora.localeCompare(b.hora));
+ const libresDe=(f,h,dur,svId,exc)=>profes.filter(p=>p.activo!==false&&(!svId||!(p.servicios||[]).length||(p.servicios||[]).includes(svId))&&(!p.dias||p.dias.includes(deIso(f).getDay()))&&!choquesDe(f,h,dur,p.id,exc).length);
+ const proxLibres=(f,h,dur,pid,exc)=>{const hd=horario()[deIso(f).getDay()];if(!hd||!hd.on)return[];const paso=Math.min(+R().intervalo||30,15),out=[];
+  for(let m=Math.max(aMn(hd.desde),Math.ceil((aMn(h)+1)/paso)*paso);m+dur<=aMn(hd.hasta)&&out.length<4;m+=paso){const hh=aHH(m);if(!choquesDe(f,hh,dur,pid,exc).length)out.push(hh)}return out};
  function editarCita(id,pre={}){
   const t=id?todas.find(x=>x.id===id):{fecha:seccion==='agenda'&&vista==='dia'?dia:HOY(),hora:'09:00',estado:'pendiente',...pre};
   const svA=servicios.filter(x=>x.activo!==false||x.id===t.servicioId),pfA=profes.filter(x=>x.activo!==false||x.id===t.profesionalId);
-  modal(`<button class="x" onclick="cerrar()">✕</button><h2>${id?'Editar cita':'Nueva cita'}</h2>
+  modal(`<button class="x" onclick="cerrar()">✕</button><h2>${id?'Editar cita':pre.origen==='local'?'🚶 Cliente sin cita':'Nueva cita'}</h2>${!id&&pre.origen==='local'?'<p class="sub">Regístralo para que ese horario quede ocupado y nadie lo reserve en línea.</p>':''}
   <label>Nombre del cliente</label><input id="cNom" value="${esc(t.paciente||'')}" maxlength="50" autocomplete="off"><div class="sug hide" id="sug"></div>
-  <label>WhatsApp</label><input id="cTel" value="${esc(t.tel||'')}" inputmode="tel" placeholder="0991234567" maxlength="15">
+  <label>WhatsApp${!id&&pre.origen==='local'?' (opcional)':''}</label><input id="cTel" value="${esc(t.tel||'')}" inputmode="tel" placeholder="0991234567" maxlength="15">
   <div class="row"><div><label>Fecha</label><input id="cFec" type="date" value="${t.fecha}"></div><div><label>Hora</label><input id="cHor" type="time" value="${t.hora}"></div></div>
   ${svA.length?`<label>Servicio</label><select id="cSv"><option value="">— Elegir servicio —</option>${svA.map(x=>`<option value="${x.id}" ${x.id===t.servicioId?'selected':''}>${esc(x.nombre)} · ${x.duracion||30} min · ${money(x.precio)}</option>`).join('')}</select>`:''}
   ${pfA.length?`<label>Profesional</label><select id="cPf"><option value="">— Cualquiera —</option>${pfA.map(x=>`<option value="${x.id}" ${x.id===t.profesionalId?'selected':''}>${esc(x.nombre)}</option>`).join('')}</select>`:''}
@@ -829,24 +839,34 @@ function agenda(cid){
   const avisar=()=>{const f=$('cFec').value,h=$('cHor').value,dur=+$('cDur').value,pid=$('cPf')?.value;if(!f||!h)return;const av=[];
    const fh=fueraDeHorario(f,h,dur);if(fh)av.push('⚠️ '+fh);
    const p=pid&&pf(pid);if(p&&p.dias&&!p.dias.includes(deIso(f).getDay()))av.push(`⚠️ ${p.nombre} no atiende ese día`);
-   $('cAv').innerHTML=av.join('<br>')};
-  ['cFec','cHor','cDur','cPf'].forEach(k=>{if($(k))$(k).addEventListener('change',avisar)});avisar();
+   const ch=choquesDe(f,h,dur,pid,id);let extra='';
+   if(ch.length){const svId=$('cSv')?.value||'',lib=pfA.length?libresDe(f,h,dur,svId,id):[],px=proxLibres(f,h,dur,pid,id),o=ch[0],np=pf(o.profesionalId);
+    const wa=`¡Hola ${(o.paciente||'').split(' ')[0]}! 👋 Te escribimos de ${c.nombre} por tu cita de hoy a las ${hora12(o.hora)}. Tuvimos un imprevisto y quizá nos demoremos unos minutos. ¿Te parece bien venir un poquito más tarde o prefieres cambiar tu cita a otro horario? Disculpa la molestia 🙏`;
+    extra=`<div style="background:#fff5f5;border:2px solid #c53030;border-radius:12px;padding:10px;margin-top:6px;color:#333;font-weight:500">
+     <b style="color:#c53030">⛔ A esa hora ya hay ${ch.length==1?'una cita':ch.length+' citas'}:</b><br>${ch.map(x=>`${hora12(x.hora)} · ${esc(x.paciente)} · ${esc(sv(x.servicioId)?.nombre||x.motivo||'')}${pf(x.profesionalId)?' · '+esc(pf(x.profesionalId).nombre):''}`).join('<br>')}
+     ${lib.length&&!(pid&&lib.some(p=>p.id===pid))?`<p style="margin-top:8px"><b>✅ Libre a esa hora:</b></p><div class="chips" style="flex-wrap:wrap">${lib.map(p=>`<button type="button" data-lp="${p.id}">${esc(p.nombre)}</button>`).join('')}</div>`:''}
+     ${px.length?`<p style="margin-top:8px"><b>🕐 Próximas horas libres${pid&&pf(pid)?' de '+esc(pf(pid).nombre):''}:</b></p><div class="chips" style="flex-wrap:wrap">${px.map(x=>`<button type="button" data-ph="${x}">${hora12(x)}</button>`).join('')}</div>`:''}
+     ${o.tel&&f===HOY()?`<a class="btn wa" target="_blank" style="margin-top:8px" href="https://wa.me/${telWa(o.tel)}?text=${encodeURIComponent(wa)}">💬 Escribir a ${esc((o.paciente||'').split(' ')[0])} para mover su cita</a>`:''}</div>`}
+   $('cAv').innerHTML=av.join('<br>')+extra;
+   $('cAv').querySelectorAll('[data-lp]').forEach(b=>b.onclick=()=>{$('cPf').value=b.dataset.lp;$('cOk').dataset.ok='';avisar()});
+   $('cAv').querySelectorAll('[data-ph]').forEach(b=>b.onclick=()=>{$('cHor').value=b.dataset.ph;$('cOk').dataset.ok='';avisar()})};
+  ['cFec','cHor','cDur','cPf','cSv'].forEach(k=>{if($(k))$(k).addEventListener('change',()=>{$('cOk').dataset.ok='';$('cOk').textContent=id?'Guardar cambios':'Agendar cita';avisar()})});avisar();
   $('cNom').oninput=()=>{const q=$('cNom').value.toLowerCase().trim(),m=Object.entries(pacientes).filter(([tel,n])=>q&&n.toLowerCase().includes(q)).slice(0,5);
    $('sug').classList.toggle('hide',!m.length);$('sug').innerHTML=m.map(([tel,n])=>`<div data-t="${esc(tel)}" data-n="${esc(n)}">${esc(n)} · ${esc(tel)}</div>`).join('');
    $('sug').querySelectorAll('div').forEach(d=>d.onclick=()=>{$('cNom').value=d.dataset.n;$('cTel').value=d.dataset.t;$('sug').classList.add('hide')})};
   $('cOk').onclick=async()=>{
    const paciente=$('cNom').value.trim(),tel=$('cTel').value.replace(/\D/g,''),fecha=$('cFec').value,hora=$('cHor').value;
-   if(paciente.length<2)return toast('Escribe el nombre');if(tel.length<9)return toast('Revisa el WhatsApp');if(!fecha||!hora)return toast('Elige fecha y hora');
+   if(paciente.length<2)return toast('Escribe el nombre');if(tel.length<9&&!(pre.origen==='local'&&!tel))return toast('Revisa el WhatsApp');if(!fecha||!hora)return toast('Elige fecha y hora');
    const dur=+$('cDur').value,pid=$('cPf')?.value||'',min=x=>{const [a,b]=x.split(':').map(Number);return a*60+b};
-   const choque=todas.find(x=>x.id!==id&&x.fecha===fecha&&!['cancelado','falto'].includes(x.estado)&&(!pid||!x.profesionalId||x.profesionalId===pid)&&min(x.hora)<min(hora)+dur&&min(hora)<min(x.hora)+(x.duracion||30));
-   const aviso=choque?`Choca con ${choque.paciente} (${choque.hora})`:$('cAv').textContent.replace('⚠️ ','');
+   const choque=choquesDe(fecha,hora,dur,pid,id)[0];
+   const aviso=choque?`⛔ Choca con ${choque.paciente} (${hora12(choque.hora)})`:$('cAv').textContent.replace('⚠️ ','');
    if(aviso&&$('cOk').dataset.ok!=='1'){$('cOk').dataset.ok='1';$('cOk').textContent=aviso+' · tocar para agendar igual';return}
    const data={paciente,tel,fecha,hora,duracion:dur,motivo:$('cMot').value.trim(),servicioId:$('cSv')?.value||'',profesionalId:pid,precio:Math.max(0,+$('cPre').value||0)};
    const cambioHorario=id&&(t.fecha!==fecha||t.hora!==hora);
    if(id)data.estado=cambioHorario&&!$('cEst').dataset.touched?'pendiente':$('cEst').value;
    $('cOk').disabled=true;
-   try{if(id)await updateDoc(ref(id),data);else{data.estado='pendiente';data.creado=serverTimestamp();await setDoc(ref(rid(20)),data)}
-    guardarCliente(paciente,tel);
+   try{if(id)await updateDoc(ref(id),data);else{data.estado=pre.estado||'pendiente';if(pre.origen)data.origen=pre.origen;data.creado=serverTimestamp();await setDoc(ref(rid(20)),data)}
+    if(tel)guardarCliente(paciente,tel);
     cerrar();toast(id?(cambioHorario?'Cita movida · recuérdale el nuevo horario':'Cita actualizada'):'Cita agendada ✓');if(seccion==='agenda'&&vista==='dia'&&fecha!==dia)irA(fecha)}
    catch(e){$('cOk').disabled=false;err(e)}};
   if(id){$('cEst').onchange=e=>e.target.dataset.touched='1';
