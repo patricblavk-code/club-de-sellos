@@ -202,6 +202,41 @@ textarea{min-height:64px;resize:vertical}
 .bag b{font:700 22px Cinzel,serif;color:var(--gold2);margin-top:6px}
 .bag small{color:var(--mute)}
 @media(max-width:520px){.bag img{height:46vh}.bag b{font-size:17px}}
+/* ===== video animado ===== */
+.film{padding-block:60px;background:var(--bg)}
+.reel{position:relative;aspect-ratio:16/9;max-width:1100px;margin:0 auto;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 30px 60px rgba(0,0,0,.6)}
+.reel .fr{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
+.reel .fr.on{opacity:1}
+.reel .fr img,.reel .fr video{width:100%;height:100%;object-fit:cover;transform-origin:var(--o,50% 50%)}
+.reel .fr.on img{animation:kb 7s ease-out forwards}
+@keyframes kb{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.18) translate(var(--dx,-2%),var(--dy,-1%))}}
+.reel .end{display:grid;place-items:center;background:radial-gradient(circle,#2a1f15,#0e0e06 70%)}
+.reel .end img{width:auto;height:58%;object-fit:contain;border-radius:18%;animation:none!important}
+.reel .fr.on.end img{animation:pop 1.4s cubic-bezier(.3,1.4,.5,1) forwards!important}
+@keyframes pop{from{transform:scale(.6) rotate(-6deg);opacity:0}to{transform:none;opacity:1}}
+.reel::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.25),transparent 30%,transparent 55%,rgba(0,0,0,.8)),radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.5))}
+.reel canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.cap{position:absolute;left:5%;right:5%;bottom:11%;z-index:3;color:#fff;text-align:left}
+.cap em{display:block;font:700 13px Cinzel,serif;color:var(--gold2);font-style:normal;margin-bottom:6px}
+.cap b{display:block;font:700 clamp(22px,4vw,44px)/1.08 Cinzel,serif;text-shadow:0 2px 18px rgba(0,0,0,.7)}
+.cap.in em,.cap.in b{animation:capin .9s cubic-bezier(.2,.8,.3,1) both}
+.cap.in b{animation-delay:.15s}
+@keyframes capin{from{opacity:0;transform:translateY(24px)}}
+.rctl{position:absolute;left:5%;right:5%;bottom:5%;z-index:3;display:flex;gap:10px;align-items:center}
+.rctl .dots{flex:1;display:flex;gap:6px}
+.rctl .dots button{flex:1;height:4px;border:0;border-radius:2px;background:rgba(255,255,255,.28);padding:0;cursor:pointer;position:relative;overflow:hidden}
+.rctl .dots button::before{content:"";position:absolute;inset:-10px 0}
+.rctl .dots button i{position:absolute;inset:0;background:var(--gold2);transform-origin:0 50%;transform:scaleX(0)}
+.rctl .dots button.done i{transform:none}
+.rctl .dots button.on i{animation:fill var(--t,7s) linear forwards}
+.reel.paused .rctl .dots button.on i{animation-play-state:paused}
+.reel.paused .fr.on img{animation-play-state:paused}
+@keyframes fill{to{transform:none}}
+.rplay{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.45);color:#fff;cursor:pointer;display:grid;place-items:center}
+.rplay svg{width:18px;height:18px}
+.film .note{text-align:center;color:var(--mute);font-size:14px;margin-top:14px}
+@media(max-width:600px){.reel{aspect-ratio:4/5;border-radius:16px}.cap{bottom:14%}}
+@media(prefers-reduced-motion:reduce){.reel .fr.on img{animation:none}.reel canvas{display:none}}
 /* ===== interactivo ===== */
 @keyframes fall{to{transform:translateY(120vh) rotate(540deg)}}
 .size{position:relative;flex-direction:row;gap:8px}
@@ -305,6 +340,18 @@ textarea{min-height:64px;resize:vertical}
   </div>
 </section>
 
+<section class="film" id="video">
+  <div class="wrap">
+    <h2 class="st">Nuestro café <span>en movimiento</span></h2>
+    <div class="reel" id="reel">
+      <div id="frames"></div>
+      <canvas id="dust"></canvas>
+      <div class="cap" id="cap"></div>
+      <div class="rctl"><div class="dots" id="rdots"></div><button class="rplay" id="rplay" aria-label="Pausar"></button></div>
+    </div>
+  </div>
+</section>
+
 <section class="sel" id="selecciones">
   <div class="wrap">
     <h2 class="st">Dos selecciones, <span>un mismo estándar</span></h2>
@@ -382,7 +429,7 @@ textarea{min-height:64px;resize:vertical}
 {
 /* ====== CONFIGURACIÓN: cambia aquí tu número y productos ====== */
 // Número con código de país, sin + ni espacios. Ej: 593991234567
-const WHATSAPP = '';
+const WHATSAPP = '593983879163';
 
 const CATS = [['todos','Todos'],['tostado','Café tostado'],['microlote','Microlotes'],['verde','Café verde']];
 
@@ -684,6 +731,64 @@ document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', 
 }));
 
 /* animaciones GSAP (si no cargan, la página se ve igual, sin movimiento) */
+/* video animado: escenas con movimiento de cámara. Para usar un video real (MP4), pon {video:'img/archivo.mp4', ...} en una escena */
+const SCENES = [
+  {img:'img/portada-finca.jpg', k:'Ecuador', t:'Nace en los Andes', o:'60% 40%', dx:'-3%', dy:'1%'},
+  {img:'img/cerezas.jpg', k:'Cosecha', t:'Solo cerezas maduras, a mano', o:'40% 55%', dx:'2%', dy:'-2%'},
+  {img:'img/secado.jpg', k:'Proceso', t:'Secado con paciencia al sol', o:'50% 70%', dx:'-2%', dy:'-3%'},
+  {img:'img/verde-bourbon.jpg', k:'Selección', t:'Grano a grano, por calidad', o:'50% 45%', dx:'0%', dy:'2%'},
+  {img:'img/taza-v60.jpg', k:'Tu taza', t:'Recién tostado en Quito', o:'50% 50%', dx:'2%', dy:'-1%'},
+  {end:true, k:'Heirloom D', t:'No negociamos la calidad'}
+];
+{
+  const DUR = 7000, reel = $('reel'), playI = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>', pauseI = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+  $('frames').innerHTML = SCENES.map(c => '<div class="fr' + (c.end ? ' end' : '') + '">' + (c.end ? '<img src="img/logo.jpg" alt="Heirloom D">' : c.video ? '<video src="' + c.video + '" muted playsinline loop preload="metadata"></video>' : '<img src="' + c.img + '" alt="' + c.t + '" loading="lazy" style="--o:' + c.o + ';--dx:' + c.dx + ';--dy:' + c.dy + '">') + '</div>').join('');
+  $('rdots').innerHTML = SCENES.map((c,i) => '<button aria-label="Escena ' + (i + 1) + '"><i></i></button>').join('');
+  const frs = [...reel.querySelectorAll('.fr')], dots = [...$('rdots').children];
+  let cur = -1, timer = 0, playing = !calm, visible = false;
+  function show(i) {
+    cur = (i + SCENES.length) % SCENES.length;
+    frs.forEach((f,k) => { f.classList.toggle('on', k === cur); const v = f.querySelector('video'); if (v) k === cur ? v.play().catch(() => {}) : v.pause(); });
+    dots.forEach((d,k) => { d.classList.toggle('on', k === cur); d.classList.toggle('done', k < cur); });
+    const c = SCENES[cur], cap = $('cap'); cap.classList.remove('in'); void cap.offsetWidth;
+    cap.innerHTML = '<em>' + c.k + '</em><b>' + c.t + '</b>'; cap.classList.add('in');
+    const img = frs[cur].querySelector('img'); if (img) { img.style.animation = 'none'; void img.offsetWidth; img.style.animation = ''; }
+    dots[cur].querySelector('i').style.animation = 'none'; void dots[cur].offsetWidth; dots[cur].querySelector('i').style.animation = '';
+    schedule();
+  }
+  let left = DUR, started = 0;
+  function schedule() { clearTimeout(timer); left = DUR; started = Date.now(); if (playing && visible) timer = setTimeout(() => show(cur + 1), left); }
+  function setPlay(on) {
+    playing = on; reel.classList.toggle('paused', !on);
+    $('rplay').innerHTML = on ? pauseI : playI; $('rplay').setAttribute('aria-label', on ? 'Pausar' : 'Reproducir');
+    clearTimeout(timer);
+    if (on && visible) { started = Date.now(); timer = setTimeout(() => show(cur + 1), left); } else left = Math.max(400, left - (Date.now() - started));
+  }
+  $('rplay').addEventListener('click', () => setPlay(!playing));
+  dots.forEach((d,i) => d.addEventListener('click', () => show(i)));
+  reel.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(cur + 1); if (e.key === 'ArrowLeft') show(cur - 1); });
+  reel.tabIndex = 0;
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible && playing) setPlay(true); else if (!visible) { clearTimeout(timer); reel.classList.add('paused'); } }, {threshold: .35}).observe(reel);
+  else visible = true;
+  show(0); setPlay(playing);
+
+  /* polvo dorado flotando sobre el video */
+  const cv = $('dust'), ctx = cv.getContext('2d'); let W = 0, H = 0;
+  const motes = Array.from({length: 40}, () => ({x: Math.random(), y: Math.random(), r: .6 + Math.random() * 1.8, s: .0004 + Math.random() * .0012, a: Math.random() * 6.28}));
+  function size() { const b = cv.getBoundingClientRect(), d = devicePixelRatio || 1; W = cv.width = b.width * d; H = cv.height = b.height * d; }
+  const dustRO = new ResizeObserver(size); dustRO.observe(cv);
+  function tick() {
+    if (visible && !calm) {
+      ctx.clearRect(0, 0, W, H);
+      for (const m of motes) { m.y -= m.s; m.a += .02; if (m.y < -.02) { m.y = 1.02; m.x = Math.random(); }
+        ctx.beginPath(); ctx.arc((m.x + Math.sin(m.a) * .01) * W, m.y * H, m.r * (devicePixelRatio || 1), 0, 6.28);
+        ctx.fillStyle = 'rgba(227,194,127,' + (.25 + .35 * Math.abs(Math.sin(m.a))) + ')'; ctx.fill(); }
+    }
+    requestAnimationFrame(tick);
+  }
+  if (!calm) requestAnimationFrame(tick);
+}
+
 const h1 = $('h1');
 h1.innerHTML = h1.textContent.split(' ').map(w => '<span class="w"><i>' + w + '</i></span>').join(' ');
 if (window.gsap && window.ScrollTrigger && !calm) {
@@ -707,7 +812,7 @@ if (window.gsap && window.ScrollTrigger && !calm) {
   gsap.fromTo('.bagL', {xPercent: -70, rotate: -18, opacity: 0}, {xPercent: 0, rotate: -4, opacity: 1, scrollTrigger: sl});
   gsap.fromTo('.bagR', {xPercent: 70, rotate: 18, opacity: 0}, {xPercent: 0, rotate: 4, opacity: 1, scrollTrigger: sl});
   gsap.from('.st', {y: 50, opacity: 0, scrollTrigger: {trigger: '.sel', start: 'top 85%', end: 'top 45%', scrub: 1}});
-  gsap.utils.toArray('.head h2, .howto .hs, .also .it, .gal button').forEach(el => gsap.from(el, {y: 50, opacity: 0, duration: .9, ease: 'power3.out', scrollTrigger: {trigger: el, start: 'top 88%'}}));
+  gsap.utils.toArray('.film .st, .head h2, .howto .hs, .also .it, .gal button').forEach(el => gsap.from(el, {y: 50, opacity: 0, duration: .9, ease: 'power3.out', scrollTrigger: {trigger: el, start: 'top 88%'}}));
 }
 }
 </script>
