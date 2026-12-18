@@ -151,6 +151,7 @@ const aMin=h=>{const [a,b]=h.split(':').map(Number);return a*60+b},aHora=m=>`${S
 const moneyG=n=>'$'+(Math.round((+n||0)*100)/100).toFixed(2);
 const icoHtml=c=>c?.logo&&/^data:image\//.test(c.logo)?`<img class="lg" src="${esc(c.logo)}" alt="">`:esc(c?.icono||'📅');
 const top=(c,sub)=>`<div class="top"><h1>${icoHtml(c)} <span>${esc(c.nombre)}</span></h1><p>${esc(sub)}</p></div>`;
+const avatar=(x,sz=46)=>x?.foto&&/^data:image\//.test(x.foto)?`<img src="${esc(x.foto)}" alt="" style="width:${sz}px;height:${sz}px;border-radius:50%;object-fit:cover;border:2px solid var(--osc);flex-shrink:0">`:`<span style="width:${sz}px;height:${sz}px;border-radius:50%;background:${esc(x?.color||'#ccc')};border:2px solid var(--osc);display:grid;place-items:center;font-weight:800;font-size:${sz*.42|0}px;color:#fff;flex-shrink:0">${esc((x?.nombre||'?').trim().replace(/^(dra?|lic|ing|sr|sra|srta)\.?\s+/i,'').charAt(0).toUpperCase())}</span>`;
 const achicarLogo=f=>new Promise((ok,no)=>{if(!f||!/^image\//.test(f.type))return no(new Error('Elige una imagen'));const r=new FileReader();r.onerror=()=>no(new Error('No se pudo leer la imagen'));r.onload=()=>{const im=new Image();im.onerror=()=>no(new Error('Imagen no válida'));im.onload=()=>{const L=256,k=Math.min(1,L/Math.max(im.width,im.height)),w=Math.round(im.width*k),h=Math.round(im.height*k),cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);ok(cv.toDataURL('image/jpeg',.85))};im.src=r.result};r.readAsDataURL(f)});
 
 /* ============ PÁGINA DEL PACIENTE (confirmar) ============ */
@@ -203,12 +204,12 @@ async function reservar(cid){
  const paso=(n,t)=>`<p class="sub" style="font-weight:700;margin-bottom:6px">Paso ${n} de 4 · ${t}</p>`;
  function p1(){
   if(!servicios.length){st.sv={id:'',nombre:'Cita',duracion:R.intervalo,precio:0};return profes.length>1?p2():p3()}
-  app.innerHTML=cab()+`<div class="card">${paso(1,'Elige el servicio')}${servicios.map(x=>`<div class="t" data-s="${x.id}" style="cursor:pointer"><div class="fila"><span class="dot" style="width:12px;height:12px;border-radius:50%;background:${x.color||'#ccc'}"></span><div class="n"><b>${esc(x.nombre)}</b><span>${x.duracion||30} min${x.precio?' · '+moneyG(x.precio):''}</span></div><b>›</b></div></div>`).join('')}</div>`;
+  app.innerHTML=cab()+`<div class="card">${paso(1,'Elige el servicio')}${servicios.map(x=>`<div class="t" data-s="${x.id}" style="cursor:pointer;border-left:8px solid ${x.color||'#ccc'}"><div class="fila"><div class="n"><b style="font-size:16px">${esc(x.nombre)}</b><span>⏱ ${x.duracion||30} min${(()=>{const q=profesDe(x);return q.length?' · 🧑‍⚕️ '+q.length+' profesional'+(q.length>1?'es':''):''})()}</span></div>${x.precio?`<b style="font-size:16px">${moneyG(x.precio)}</b>`:''}<b>›</b></div></div>`).join('')}</div>${profes.length?`<div class="card"><h2>🧑‍⚕️ Nuestro equipo</h2>${profes.map(p=>`<div class="fila" style="display:flex;align-items:center;gap:10px;margin:8px 0">${avatar(p,40)}<div class="n"><b>${esc(p.nombre)}</b><span class="sub" style="display:block">${esc(p.especialidad||'')}</span></div></div>`).join('')}</div>`:''}`;
   app.querySelectorAll('[data-s]').forEach(e=>e.onclick=()=>{st.sv=servicios.find(x=>x.id===e.dataset.s);profesDe(st.sv).length>1?p2():(st.pf=profesDe(st.sv)[0]?.id||'',p3())});
  }
  function p2(){const l=profesDe(st.sv);
   app.innerHTML=cab()+`<div class="card">${paso(2,'¿Con quién?')}<div class="t" data-p="" style="cursor:pointer"><div class="fila"><div class="n"><b>✨ Cualquiera disponible</b><span>Te damos el primer horario libre</span></div><b>›</b></div></div>
-  ${l.map(p=>`<div class="t" data-p="${p.id}" style="cursor:pointer"><div class="fila"><span style="width:12px;height:12px;border-radius:50%;background:${p.color||'#ccc'}"></span><div class="n"><b>${esc(p.nombre)}</b><span>${esc(p.especialidad||'')}</span></div><b>›</b></div></div>`).join('')}
+  ${l.map(p=>`<div class="t" data-p="${p.id}" style="cursor:pointer"><div class="fila">${avatar(p)}<div class="n"><b>${esc(p.nombre)}</b><span>${esc(p.especialidad||'')}</span></div><b>›</b></div></div>`).join('')}
   <button class="btn" id="atr">‹ Atrás</button></div>`;
   app.querySelectorAll('[data-p]').forEach(e=>e.onclick=()=>{st.pf=e.dataset.p;p3()});$('atr').onclick=p1;
  }
@@ -465,21 +466,24 @@ function agenda(cid){
   $('sec').innerHTML=`<div class="card"><h2>🧑‍⚕️ Profesionales</h2><p class="sub">Quién atiende: doctores, estilistas, barberos… Cada cita se puede asignar a uno.</p>
   <div id="pfL"></div><button class="btn p" id="pfN">➕ Agregar profesional</button></div>`;
   $('pfL').innerHTML=profes.map(x=>{const n=todas.filter(t=>t.profesionalId===x.id&&t.fecha===HOY()&&!['cancelado','falto'].includes(t.estado)).length;
-   return `<div class="it" data-id="${x.id}"><span class="dot" style="background:${x.color||'#ccc'}"></span><div class="n"><b>${esc(x.nombre)} ${x.activo===false?'<span class="tag">inactivo</span>':''}</b><span>${esc(x.especialidad||'')}${x.especialidad?' · ':''}${(x.dias||[1,2,3,4,5]).map(d=>DIAS[d]).join(' ')} · ${n} hoy</span></div><span>›</span></div>`}).join('')||'<p class="sub">Aún no hay profesionales.</p>';
+   return `<div class="it" data-id="${x.id}">${avatar(x,36)}<div class="n"><b>${esc(x.nombre)} ${x.activo===false?'<span class="tag">inactivo</span>':''}</b><span>${esc(x.especialidad||'')}${x.especialidad?' · ':''}${(x.dias||[1,2,3,4,5]).map(d=>DIAS[d]).join(' ')} · ${n} hoy</span></div><span>›</span></div>`}).join('')||'<p class="sub">Aún no hay profesionales.</p>';
   $('pfL').querySelectorAll('[data-id]').forEach(e=>e.onclick=()=>editProfe(e.dataset.id));$('pfN').onclick=()=>editProfe(null);
  }
  function editProfe(id){const x=id?pf(id):{color:'#4a90e2',activo:true,dias:[1,2,3,4,5],servicios:[]};
   modal(`<button class="x" onclick="cerrar()">✕</button><h2>${id?'Editar':'Nuevo'} profesional</h2>
   <label>Nombre</label><input id="pNom" value="${esc(x.nombre||'')}" maxlength="50" placeholder="Dra. Camila Rojas">
   <label>Especialidad</label><input id="pEsp" value="${esc(x.especialidad||'')}" maxlength="50">
+  <label>Foto (opcional)</label><input id="pFoto" type="file" accept="image/*"><div class="lgprev" id="pFotoP"></div>
   <label>Días que atiende</label><div class="dias">${[1,2,3,4,5,6,0].map(d=>`<label><input type="checkbox" value="${d}" ${(x.dias||[]).includes(d)?'checked':''}>${DIAS[d]}</label>`).join('')}</div>
   ${servicios.length?`<label>Servicios que hace</label><div class="dias" id="pSv">${servicios.map(v=>`<label><input type="checkbox" value="${v.id}" ${!(x.servicios||[]).length||(x.servicios||[]).includes(v.id)?'checked':''}>${esc(v.nombre)}</label>`).join('')}</div>`:''}
   <div class="row"><div><label>Color</label><input id="pCol" type="color" value="${x.color||'#4a90e2'}" style="height:46px"></div><div><label>Estado</label><select id="pAct"><option value="1">Activo</option><option value="0" ${x.activo===false?'selected':''}>Inactivo</option></select></div></div>
   <button class="btn d" id="pOk">Guardar</button>${id?'<button class="btn" id="pDel" style="color:#c53030">Eliminar profesional</button>':''}`);
+  let foto=x.foto||'';const vF=()=>{$('pFotoP').innerHTML=foto?`<img src="${esc(foto)}" alt="" style="border-radius:50%"><button class="btn" id="pFotoX" style="width:auto;margin:0">Quitar foto</button>`:'';if(foto)$('pFotoX').onclick=()=>{foto='';$('pFoto').value='';vF()}};vF();
+  $('pFoto').onchange=async e=>{try{foto=await achicarLogo(e.target.files[0]);vF()}catch(z){toast(z.message)}};
   $('pOk').onclick=async()=>{const nombre=$('pNom').value.trim();if(nombre.length<2)return toast('Escribe el nombre');
    const dias=[...$('mbody').querySelectorAll('.dias:not(#pSv) input:checked')].map(i=>+i.value);if(!dias.length)return toast('Elige al menos un día');
    const svs=$('pSv')?[...$('pSv').querySelectorAll('input:checked')].map(i=>i.value):[];
-   const d={nombre,especialidad:$('pEsp').value.trim(),dias,servicios:svs.length===servicios.length?[]:svs,color:$('pCol').value,activo:$('pAct').value==='1'};
+   const d={nombre,especialidad:$('pEsp').value.trim(),dias,servicios:svs.length===servicios.length?[]:svs,color:$('pCol').value,foto,activo:$('pAct').value==='1'};
    try{if(id)await updateDoc(doc(db,'consultorios',cid,'profesionales',id),d);else await setDoc(doc(db,'consultorios',cid,'profesionales',rid(12)),d);cerrar();toast('Profesional guardado')}catch(e){err(e)}};
   if(id)$('pDel').onclick=async e=>{if(e.target.dataset.ok!=='1'){e.target.dataset.ok='1';e.target.textContent='Toca otra vez para eliminar';return}try{await deleteDoc(doc(db,'consultorios',cid,'profesionales',id));cerrar();toast('Eliminado')}catch(x){err(x)}};
  }
