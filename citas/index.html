@@ -334,14 +334,14 @@ function login(){
 let unsubC=null;
 /* ===== Aprobación de cuentas ===== */
 async function revisarCuenta(user){
- let ad=null,cu=null;try{ad=await getDoc(doc(db,'admins',user.uid))}catch(e){}
+ let ad=null,cu=null,permiso=false;try{ad=await getDoc(doc(db,'admins',user.uid))}catch(e){permiso=String(e?.code||'').includes('permission')}
  if(ad&&ad.exists())return{ok:true,admin:true};
  try{cu=await getDoc(doc(db,'cuentas',user.uid))}catch(e){}
  let d=cu&&cu.exists()?cu.data():null;
  if(!d){d={email:user.email||'',estado:'pendiente',creado:serverTimestamp()};try{await setDoc(doc(db,'cuentas',user.uid),d)}catch(e){console.error(e)}}
  if(!d.email&&user.email&&d.estado){try{await updateDoc(doc(db,'cuentas',user.uid),{email:user.email})}catch(e){}}
  const venc=+d.vence&&Date.now()>+d.vence;
- return{ok:d.estado==='activa'&&!venc,estado:venc?'vencida':d.estado,d};
+ return{ok:d.estado==='activa'&&!venc,estado:venc?'vencida':d.estado,d,permiso};
 }
 let unsubA=null,fAdm='pendiente';
 function panelAdmin(box){
@@ -391,7 +391,10 @@ async function bloqueada(user,r){
  const txt=`Hola, me registré en ${pl.nombre||'CitaYa'} con el correo ${user.email} y quiero ${r.estado==='pendiente'?'activar':'reactivar'} mi cuenta.`;
  app.innerHTML=top({nombre:pl.nombre||'CitaYa',icono:'📅'},user.email||'')+`<div class="card c"><div class="big">${T[0]}</div><h2>${T[1]}</h2><p class="sub">${T[2]}</p>
  ${pl.whatsapp?`<a class="btn wa" target="_blank" href="https://wa.me/${telWa(pl.whatsapp)}?text=${encodeURIComponent(txt)}">💬 Escribir para activar mi cuenta</a>`:''}
- <button class="btn p" id="bRev">🔄 Ya me aprobaron, revisar otra vez</button><button class="btn" id="bOut">Cerrar sesión</button></div>`;
+ <button class="btn p" id="bRev">🔄 Ya me aprobaron, revisar otra vez</button><button class="btn" id="bOut">Cerrar sesión</button>
+ <p class="sub" style="margin-top:12px;font-size:11px">Tu ID de usuario (UID):<br><code style="word-break:break-all;user-select:all">${esc(user.uid)}</code></p><button class="btn" id="bUid" style="font-size:12px;padding:6px">📋 Copiar mi UID</button>
+ ${r.permiso?'<p class="sub" style="font-size:11px;color:#c53030">⚠️ Sin permiso para leer las reglas nuevas: revisa que estén publicadas.</p>':''}</div>`;
+ $('bUid').onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(user.uid):Promise.reject()).then(()=>toast('UID copiado'),()=>toast(user.uid))};
  $('bRev').onclick=()=>inicio(user);$('bOut').onclick=()=>signOut(auth);
 }
 async function inicio(user){
