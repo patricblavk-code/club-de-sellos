@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:P;src:url(p600.woff2) format('woff2');font-weight:600}
+@font-face{font-family:P;src:url(p800.woff2) format('woff2');font-weight:800}
+@font-face{font-family:P;src:url(p900.woff2) format('woff2');font-weight:900}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:960px;overflow:hidden;background:#000}
+#st{position:relative;width:1080px;height:960px;overflow:hidden;font-family:P,sans-serif;color:#fff;
+ background:radial-gradient(ellipse at 50% 40%,#16305e 0%,#0a1630 55%,#050b18 100%)}
+canvas{position:absolute;left:0;top:0}
+.o{position:absolute;opacity:0;text-align:center;font-weight:900;text-transform:uppercase}
+.h{left:0;width:1080px;font-size:74px;line-height:1.05;text-shadow:0 6px 0 rgba(0,0,0,.35),0 0 40px rgba(255,60,60,.5)}
+.red{color:#ff3b4a}.gold{color:#FFC93C}.grn{color:#3ddc6b}
+.lbl{font-size:40px;padding:6px 20px;border-radius:14px;background:rgba(255,255,255,.95);color:#c8102e;box-shadow:0 0 30px rgba(255,255,255,.4)}
+#subs{position:absolute;left:30px;width:1020px;top:800px;text-align:center;font-weight:900;font-size:58px;text-transform:uppercase}
+#subs span{display:inline-block;padding:0 12px;margin:0 3px;border-radius:12px;text-shadow:0 5px 0 rgba(0,0,0,.45)}
+#subs span.on{background:#FFC93C;color:#7a0a16;text-shadow:none;box-shadow:0 0 30px rgba(255,201,60,.6)}
+.card{position:absolute;opacity:0;background:rgba(10,22,48,.85);border:4px solid rgba(255,201,60,.7);border-radius:30px;box-shadow:0 0 50px rgba(255,201,60,.3);padding:26px 34px;font-weight:900;font-size:52px;text-align:left}
+.ck{display:inline-flex;width:66px;height:66px;border-radius:50%;background:#3ddc6b;color:#062;align-items:center;justify-content:center;margin-right:22px;font-size:44px;vertical-align:middle}
+#wa{position:absolute;opacity:0;left:150px;width:780px;top:250px;height:150px;border-radius:80px;background:linear-gradient(90deg,#25D366,#12a84a);display:flex;align-items:center;justify-content:center;gap:26px;font-weight:900;font-size:66px;box-shadow:0 0 70px rgba(37,211,102,.7)}
+#tel{left:0;width:1080px;top:440px;font-size:76px;line-height:1.15;color:#fff}
+#line{position:absolute;left:0;top:952px;width:1080px;height:8px;background:linear-gradient(90deg,#c8102e,#FFC93C,#3ddc6b,#FFC93C,#c8102e);box-shadow:0 0 30px rgba(255,201,60,.9)}
+#logo{position:absolute;opacity:0;left:240px;top:250px;width:600px;height:400px;border-radius:40px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 90px rgba(255,255,255,.4)}
+.lp{display:inline-block;font-size:36px;padding:4px 16px;border-radius:12px;background:#fff;color:#c8102e;box-shadow:0 0 26px rgba(255,255,255,.4)}</style></head><body><div id="st">
+<canvas id="c" width="1080" height="960"></canvas>
+<div class="o h" id="tA" style="top:60px">LA NAVIDAD<br><span class="red">SE VIVE EN</span> <span class="gold">CARTYPEL</span></div>
+<div class="o h" id="tB" style="top:70px;font-size:86px"><span class="gold">¡SORPRENDE</span><br>A TUS CLIENTES!</div>
+<div class="o h" id="tC" style="top:70px;font-size:82px">CAJAS<br><span class="red">NAVIDEÑAS</span></div>
+<div class="o h" id="tD" style="top:50px;font-size:60px">IDEALES PARA <span class="gold">PRESENTAR</span></div>
+<div class="o lbl" id="l1" style="left:19px;width:300px;top:665px;background:none;box-shadow:none;padding:0"><span class="lp">CUPCAKES</span></div>
+<div class="o lbl" id="l2" style="left:390px;width:300px;top:665px;background:none;box-shadow:none;padding:0"><span class="lp">CHOCOLATES</span></div>
+<div class="o lbl" id="l3" style="left:741px;width:340px;top:665px;background:none;box-shadow:none;padding:0"><span class="lp">CHOCOBOMBAS</span></div>
+<div class="o h gold" id="l4" style="top:730px;font-size:54px">¡Y MUCHO MÁS!</div>
+<div class="o h" id="tE" style="top:50px;font-size:66px">DISEÑOS <span class="gold">ESPECIALES</span><br><span style="font-size:52px">POR TEMPORADA</span></div>
+<div class="o h" id="tF" style="top:60px;font-size:80px"><span class="gold">CONSULTA</span></div>
+<div class="card" id="c1" style="left:330px;top:250px;width:640px"><span class="ck">✓</span>DISPONIBILIDAD</div>
+<div class="card" id="c2" style="left:330px;top:430px;width:640px"><span class="ck">✓</span>MODELOS</div>
+<div id="wa"><svg width="90" height="90" viewBox="0 0 32 32"><path fill="#fff" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.9-3.9-1.9-6.1C5 9.9 9.9 5.2 16 5.2s11 4.7 11 10.6-4.9 10.6-11 10.6zm6-7.9c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.5 0-.6l-1.1-2.6c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.9 5.1 2.9 1.1 3.5.9 4.1.9.6-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.6-.4z"/></svg>ESCRÍBENOS</div>
+<div class="o" id="tel" style="text-transform:none">0998823844<br>0983754896</div>
+<div class="o h" id="tG" style="top:70px;font-size:64px">REALIZA TU <span class="gold">PEDIDO</span></div>
+<div id="logo">
+ <svg width="170" height="170" viewBox="0 0 100 100"><path d="M50 8 L88 28 L50 48 L12 28Z" fill="#2b7fd0"/><path d="M12 28 L50 48 L50 92 L12 72Z" fill="#3aa635"/><path d="M88 28 L50 48 L50 92 L88 72Z" fill="#f39200"/></svg>
+ <div style="font-weight:900;font-size:96px;color:#1b5aa6;line-height:1;margin-top:8px">CARTYPEL</div>
+ <div style="font-weight:800;font-size:34px;color:#3aa635;letter-spacing:6px">EMPAQUES PERFECTOS</div>
+</div>
+<div id="subs"></div>
+<div id="line"></div>
+</div>
+<script type="module">
+import * as THREE from './three.module.js';
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),p=(t,a,b)=>cl((t-a)/(b-a)),eo=x=>1-Math.pow(1-x,3);
+const bk=x=>{const c1=2,c3=3;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const $=id=>document.getElementById(id);
+const DUR=16.3;
+const W=await (await fetch('words.json')).json();
+
+const R=new THREE.WebGLRenderer({canvas:$('c'),antialias:true,alpha:true,preserveDrawingBuffer:true});
+R.setSize(1080,960,false);R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMapping;
+const scene=new THREE.Scene();const cam=new THREE.PerspectiveCamera(35,1080/960,.1,100);cam.position.set(0,0.4,9);cam.lookAt(0,0,0);
+scene.add(new THREE.HemisphereLight(0xdde8ff,0x331122,1.6));
+const dl=new THREE.DirectionalLight(0xffffff,2.6);dl.position.set(4,6,6);scene.add(dl);
+const rim=new THREE.PointLight(0xffc93c,40,20);rim.position.set(-4,2,3);scene.add(rim);
+
+// textures
+function heartPath(ctx,x,y,s){ctx.beginPath();ctx.moveTo(x,y+s*.3);ctx.bezierCurveTo(x,y,x-s*.5,y,x-s*.5,y+s*.3);ctx.bezierCurveTo(x-s*.5,y+s*.6,x,y+s*.8,x,y+s);ctx.bezierCurveTo(x,y+s*.8,x+s*.5,y+s*.6,x+s*.5,y+s*.3);ctx.bezierCurveTo(x+s*.5,y,x,y,x,y+s*.3);ctx.closePath();}
+function boxTex(col,window){const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.fillStyle=col;g.fillRect(0,0,512,512);
+ g.fillStyle='rgba(255,255,255,.85)';let s=11;const r=()=>{s=(s*9301+49297)%233280;return s/233280};
+ for(let i=0;i<26;i++){heartPath(g,r()*512,r()*512,18+r()*22);g.fill();}
+ g.strokeStyle='rgba(255,255,255,.7)';g.lineWidth=4;for(let i=0;i<10;i++){const x=r()*512,y=r()*512,z=14+r()*12;for(let k=0;k<3;k++){g.beginPath();const a=k*Math.PI/3;g.moveTo(x-Math.cos(a)*z,y-Math.sin(a)*z);g.lineTo(x+Math.cos(a)*z,y+Math.sin(a)*z);g.stroke();}}
+ if(window){g.fillStyle='#3a1608';heartPath(g,256,150,240);g.fill();g.fillStyle='#e9b36a';g.beginPath();g.ellipse(256,330,90,50,0,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(256,270,60,Math.PI,0);g.fill();g.fillStyle='#d0142c';g.beginPath();g.arc(256,215,22,0,7);g.fill();g.strokeStyle='#fff';g.lineWidth=10;heartPath(g,256,150,240);g.stroke();}
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
+function heartShape(s){const sh=new THREE.Shape();sh.moveTo(0,-.3*s);sh.bezierCurveTo(0,0,-.5*s,0,-.5*s,-.3*s);sh.bezierCurveTo(-.5*s,-.6*s,0,-.8*s,0,-s);sh.bezierCurveTo(0,-.8*s,.5*s,-.6*s,.5*s,-.3*s);sh.bezierCurveTo(.5*s,0,0,0,0,-.3*s);return sh;}
+function makeBox(col){const grp=new THREE.Group();const side=new THREE.MeshStandardMaterial({map:boxTex(col,false),roughness:.55});const front=new THREE.MeshStandardMaterial({map:boxTex(col,true),roughness:.5});
+ const body=new THREE.Mesh(new THREE.BoxGeometry(2,2,2),[side,side,side,side,front,front]);grp.add(body);
+ const lid=new THREE.Mesh(new THREE.BoxGeometry(2.08,.18,2.08),side);lid.position.y=1.06;grp.add(lid);
+ const hg=new THREE.ExtrudeGeometry(heartShape(1.3),{depth:.12,bevelEnabled:true,bevelSize:.04,bevelThickness:.04});hg.center();
+ const heart=new THREE.Mesh(hg,front);heart.position.y=1.75;grp.add(heart);grp.userData={lid,heart};return grp;}
+const box=makeBox('#d0142c');scene.add(box);
+// carousel boxes
+const carCols=['#d0142c','#1f8f3a','#d9a21b','#f3f0ea'];const car=new THREE.Group();carCols.forEach((c,i)=>{const b=makeBox(c);b.scale.setScalar(.6);car.add(b);});scene.add(car);
+// cupcake
+function cupcake(){const g=new THREE.Group();const cup=new THREE.Mesh(new THREE.CylinderGeometry(.62,.45,.8,20,1,false),new THREE.MeshStandardMaterial({color:0xff5a7a,roughness:.6}));g.add(cup);
+ const fr=new THREE.Mesh(new THREE.SphereGeometry(.68,24,16,0,Math.PI*2,0,Math.PI/2),new THREE.MeshStandardMaterial({color:0xfff3f7,roughness:.4}));fr.position.y=.4;fr.scale.y=1.1;g.add(fr);
+ const sw=new THREE.Mesh(new THREE.ConeGeometry(.42,.6,20),new THREE.MeshStandardMaterial({color:0xfff3f7}));sw.position.y=1.05;g.add(sw);
+ const ch=new THREE.Mesh(new THREE.SphereGeometry(.17,16,12),new THREE.MeshStandardMaterial({color:0xd0142c,roughness:.2}));ch.position.y=1.42;g.add(ch);return g;}
+function chocolate(){const g=new THREE.Group();const m=new THREE.MeshStandardMaterial({color:0x5a2e14,roughness:.35,metalness:.1});
+ for(let x=0;x<3;x++)for(let y=0;y<4;y++){const b=new THREE.Mesh(new THREE.BoxGeometry(.42,.42,.22),m);b.position.set((x-1)*.46,(y-1.5)*.46,0);g.add(b);}
+ const wr=new THREE.Mesh(new THREE.BoxGeometry(1.46,.8,.3),new THREE.MeshStandardMaterial({color:0xd9a21b,metalness:.6,roughness:.3}));wr.position.y=-.75;g.add(wr);g.rotation.z=.15;return g;}
+function chocobomba(){const g=new THREE.Group();g.add(new THREE.Mesh(new THREE.SphereGeometry(.7,32,24),new THREE.MeshStandardMaterial({color:0x4a2410,roughness:.3,metalness:.15})));
+ const m=new THREE.MeshStandardMaterial({color:0xfff3f7,roughness:.4});for(let i=0;i<4;i++){const tor=new THREE.Mesh(new THREE.TorusGeometry(.7,.045,8,48),m);tor.rotation.set(Math.PI/2+.25*(i-1.5),0,.3*i);tor.scale.setScalar(1-.02*i);g.add(tor);}
+ const sp=new THREE.Group();for(let i=0;i<30;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(.05,6,6),new THREE.MeshStandardMaterial({color:[0xd0142c,0x3ddc6b,0xffc93c][i%3]}));const a=i*2.4,b=Math.acos(1-2*((i+.5)/30));if(Math.cos(b)<.1)continue;s.position.setFromSphericalCoords(.72,b,a);sp.add(s);}g.add(sp);return g;}
+const items=[cupcake(),chocolate(),chocobomba()];items.forEach(i=>scene.add(i));
+// snow
+const N=500,sg=new THREE.BufferGeometry(),sp=new Float32Array(N*3),sd=[];let s=5;const rnd=()=>{s=(s*9301+49297)%233280;return s/233280};
+for(let i=0;i<N;i++){sd.push([rnd()*16-8,rnd()*12-6,rnd()*6-4,0.3+rnd()*.8,rnd()*6]);}
+sg.setAttribute('position',new THREE.BufferAttribute(sp,3));
+const snowTex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');const gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
+const snow=new THREE.Points(sg,new THREE.PointsMaterial({size:.12,map:snowTex,transparent:true,depthWrite:false,opacity:.9}));scene.add(snow);
+// sparkles
+const K=80,kg=new THREE.BufferGeometry(),kp=new Float32Array(K*3),kd=[];for(let i=0;i<K;i++)kd.push([rnd()*Math.PI*2,rnd()*2-1,1.5+rnd()*2.5]);
+kg.setAttribute('position',new THREE.BufferAttribute(kp,3));const spark=new THREE.Points(kg,new THREE.PointsMaterial({size:.25,map:snowTex,color:0xffc93c,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));scene.add(spark);
+
+// subtitle chunks
+const CH=[];{let cur=[];W.forEach((w,i)=>{cur.push(w);const end=/[.,]$/.test(w.w)||cur.length==3||i==W.length-1||(W[i+1].s-w.e>0.25);if(end){CH.push({ws:cur,s:cur[0].s,e:cur[cur.length-1].e});cur=[];}});}
+CH.forEach((c,i)=>c.hold=CH[i+1]?CH[i+1].s:c.e+.6);
+const KEY=/navidad|cartipel|sorprende|navideñas|cupcakes|chocolates|chocobombas|especiales|temporada|consulta|modelos|escríbenos|pedido/i;
+
+function show(id,a,b,mode='pop'){const e=$(id),k=p(t_,a,a+.3)*(1-p(t_,b-.25,b));e.style.opacity=k;e.style.transform=mode=='pop'?`scale(${k>0?bk(p(t_,a,a+.35)):0})`:`translateY(${(1-eo(p(t_,a,a+.35)))*60}px)`;}
+let t_=0;
+function render(t){t_=t;
+ // scene windows
+ show('tA',0.05,1.5);show('tB',1.5,2.92);show('tC',2.92,4.55);show('tD',4.55,7.9,'up');
+ show('l1',5.42,7.9);show('l2',6.04,7.9);show('l3',6.54,7.9);show('l4',7.16,7.9);
+ show('tE',7.9,10.05);show('tF',10.05,12.15);show('c1',10.42,12.15,'up');show('c2',11.2,12.15,'up');
+ const wa=$('wa');const wk=p(t,12.2,12.5)*(1-p(t,14.1,14.4));wa.style.opacity=wk;wa.style.transform=`scale(${(wk>0?bk(p(t,12.2,12.55)):0)*(1+.04*Math.sin(t*9))})`;
+ show('tel',12.6,14.4,'up');show('tG',12.9,14.4);
+ const lg=p(t,14.3,14.7);$('logo').style.opacity=lg;$('logo').style.transform=`scale(${bk(lg)})`;
+ // main box
+ let bx=0,by=0,bsc=.85,ry=t*.9,rx=.18;
+ const fall=eo(p(t,0,.7));by=4*(1-fall)+Math.abs(Math.sin(p(t,.55,1.1)*Math.PI))*.25*(t<1.1)-0.85;
+ if(t>=1.5&&t<2.92){ry=t*.9+eo(p(t,1.5,2.3))*Math.PI*2;bsc=.85+.1*Math.sin(p(t,1.5,2.92)*Math.PI);}
+ if(t>=2.92&&t<4.55){ry=t*.9;bsc=.9;}
+ const toSide=eo(p(t,4.4,4.9))*(1-eo(p(t,7.8,8.1)));
+ 
+ const hideBox=p(t,4.4,4.62)*(1-p(t,10.0,10.3));
+ const fside=p(t,10.0,10.4);if(t>=10){bx=-2.4*eo(fside);by=-.5;bsc=.6;}
+ 
+ const out=p(t,12.0,12.25);
+ box.position.set(bx,by,0);box.scale.setScalar(Math.max(.001,bsc*(1-hideBox)*(1-out)));box.rotation.set(rx,ry,0);
+ box.userData.lid.position.y=1.06+(t>1.5&&t<2.9?Math.sin(p(t,1.6,2.6)*Math.PI)*.35:0);
+ box.userData.heart.position.y=1.75+(t>1.5&&t<2.9?Math.sin(p(t,1.6,2.6)*Math.PI)*.35:0);
+ // carousel
+ const ck=p(t,7.95,8.3)*(1-p(t,9.8,10.05));car.children.forEach((b,i)=>{const a=i/4*Math.PI*2+t*1.2;b.position.set(Math.sin(a)*2.0,-.6+Math.sin(t*2+i)*.1,Math.cos(a)*1.6-0.5);b.rotation.y=t*1.5+i;b.scale.setScalar(Math.max(.001,.62*bk(ck)));});
+ // items
+ const st=[5.42,6.04,6.54],xs=[-2.2,0,2.2];items.forEach((m,i)=>{const k=p(t,st[i],st[i]+.35)*(1-p(t,7.75,7.95));m.visible=k>0;m.position.set(xs[i],-0.45+Math.sin(t*2.4+i)*.08,0);m.rotation.y=t*1.4+i;m.scale.setScalar(Math.max(.001,bk(p(t,st[i],st[i]+.4))*(1-p(t,7.75,7.95))*.9));});
+ // snow
+ for(let i=0;i<N;i++){const d=sd[i];let y=((d[1]-t*d[3])%12+18)%12-6;sp[i*3]=d[0]+Math.sin(t*.8+d[4])*.3;sp[i*3+1]=y;sp[i*3+2]=d[2];}sg.attributes.position.needsUpdate=true;
+ // sparkles bursts at 1.5 and 12.2
+ const bursts=[1.55,7.16,12.2];let bt=bursts.filter(b=>t>=b).pop();const bp=bt!==undefined?p(t,bt,bt+1.1):1;
+ spark.material.opacity=bp<1?(1-bp):0;const cx=bt==7.16?0:(bt==12.2?0:0),cy=bt==7.16?-1.6:(bt==12.2?1.4:0);
+ for(let i=0;i<K;i++){const [a,z,r]=kd[i];const rr=r*eo(bp);kp[i*3]=cx+Math.cos(a)*rr*Math.sqrt(1-z*z);kp[i*3+1]=cy+Math.sin(a)*rr*Math.sqrt(1-z*z);kp[i*3+2]=z*rr*.5;}kg.attributes.position.needsUpdate=true;
+ cam.position.x=Math.sin(t*.4)*.4;cam.lookAt(0,0,0);
+ R.render(scene,cam);
+ // subtitles (hidden on outro)
+ const sb=$('subs');const c=CH.find(c=>t>=c.s-.05&&t<c.hold);
+ if(c){const key=c.s.toFixed(2);if(sb.dataset.k!==key){sb.dataset.k=key;sb.innerHTML=c.ws.map(w=>`<span>${w.w.replace(/[.,]/g,'').replace(/Cartipel/i,'Cartypel').replace(/Sepone/i,'Sorprende').replace(/^viva$/i,'vive')}</span>`).join(' ');}
+  [...sb.children].forEach((e,i)=>{const w=c.ws[i];e.className=(KEY.test(w.w)&&t>=w.s)||(t>=w.s&&t<w.e)?'on':'';});
+  sb.style.opacity=1;sb.style.transform=`scale(${.85+.15*bk(p(t,c.s-.05,c.s+.12))})`;} else sb.style.opacity=0;
+}
+window.render=render;window.DUR=DUR;render(0);window.READY=true;
+</script></body></html>
