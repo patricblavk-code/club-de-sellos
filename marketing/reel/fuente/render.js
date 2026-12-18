@@ -2,7 +2,7 @@ const { chromium } = require('playwright'); const { spawn } = require('child_pro
 (async () => {
   const [dir, audio, out] = process.argv.slice(2); const fps = 30;
   const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: 1080, height: 1920 } });
-  await pg.goto('file://' + dir + '/index.html'); await pg.evaluate(() => document.fonts.ready);
+  await pg.goto('file://' + dir + '/' + (process.env.PAGE||'index.html')); await pg.evaluate(() => document.fonts.ready);
   const dur = await pg.evaluate(() => DUR); const n = Math.round(dur * fps);
   const ff = spawn('ffmpeg', ['-v','error','-y','-f','image2pipe','-framerate',''+fps,'-c:v','mjpeg','-i','-','-i',audio,
     '-filter_complex','[1]apad,atrim=0:'+dur+',loudnorm=I=-14:TP=-1.5[a]','-map','0:v','-map','[a]','-c:v','libx264','-preset','medium','-crf','18','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart','-t',''+dur, out], { stdio: ['pipe','inherit','inherit'] });

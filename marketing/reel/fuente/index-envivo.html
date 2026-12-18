@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:P;src:url(fonts/p600.woff2) format('woff2');font-weight:600}
+@font-face{font-family:P;src:url(fonts/p800.woff2) format('woff2');font-weight:800}
+@font-face{font-family:P;src:url(fonts/p900.woff2) format('woff2');font-weight:900}
+:root{--gold:#FFB31A;--orange:#FF7A00;--cream:#F7E9D7;--cafe:#6B4226;--esp:#1a0f09;--red:#FF4D2E}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:P,sans-serif;color:var(--cream);
+ background:radial-gradient(ellipse at 50% 30%,#3a2213 0%,#1c110a 45%,#0b0604 100%)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,179,26,.06) 2px,transparent 2px),linear-gradient(90deg,rgba(255,179,26,.06) 2px,transparent 2px);background-size:72px 72px}
+.abs{position:absolute}
+.scene{position:absolute;left:0;top:0;width:1080px;height:1300px;opacity:0}
+.card{background:linear-gradient(160deg,#3b2416,#1f130b);border:3px solid rgba(255,179,26,.45);border-radius:40px;box-shadow:0 0 70px rgba(255,122,0,.28),inset 0 0 40px rgba(0,0,0,.4)}
+.t{font-weight:900;text-transform:uppercase;letter-spacing:1px;text-align:center}
+.pill{display:inline-block;padding:10px 28px;border-radius:999px;background:var(--gold);color:#1a0f09;font-weight:800;font-size:34px}
+#top{position:absolute;top:70px;left:0;width:1080px;text-align:center}
+#top .brand{font-weight:900;font-size:40px;letter-spacing:6px;color:var(--gold)}
+#top .sub{font-weight:600;font-size:26px;letter-spacing:4px;color:rgba(247,233,215,.6);margin-top:4px}
+#subs{position:absolute;left:40px;width:1000px;top:1735px;z-index:5;text-align:center;font-weight:900;font-size:62px;line-height:1.2;text-transform:uppercase}
+#subs span{display:inline-block;padding:2px 14px;margin:4px 4px;border-radius:14px;color:var(--cream);text-shadow:0 6px 0 rgba(0,0,0,.5)}
+#subs span.on{background:var(--gold);color:#1a0f09;text-shadow:none;box-shadow:0 0 40px rgba(255,179,26,.6)}
+.stamp-slot{width:120px;height:120px;border-radius:50%;border:5px dashed rgba(255,179,26,.5);display:flex;align-items:center;justify-content:center}
+.stamp-fill{width:100px;height:100px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFD26A,#FF8A00);box-shadow:0 0 30px rgba(255,150,0,.8);display:flex;align-items:center;justify-content:center;color:#3b2416;font-weight:900;font-size:56px}
+#tophalf{position:absolute;left:0;top:0;width:1080px;height:960px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#3a2213,#120a05 75%)}
+#scaler{position:absolute;left:0;top:0;width:1080px;height:1300px;transform:translate(108px,-150px) scale(.8);transform-origin:0 0}
+#studio{position:absolute;left:0;top:960px;width:1080px;height:960px;overflow:hidden;background:linear-gradient(#24160d,#0e0805)}
+.bk{position:absolute;border-radius:50%;filter:blur(60px)}
+#banner{position:absolute;left:0;top:930px;width:1080px;z-index:4;text-align:center}
+#banner .live{display:inline-block;background:#FF3B30;color:#fff;font-weight:900;font-size:30px;padding:6px 22px;border-radius:8px;letter-spacing:3px}
+#banner .box{margin:10px 40px 0;border:4px solid var(--gold);background:rgba(18,10,5,.92);border-radius:14px;padding:14px 10px;box-shadow:0 0 40px rgba(255,179,26,.4)}
+#banner .l1{font-weight:900;font-size:50px;color:var(--cream);letter-spacing:2px}
+#banner .l2{font-weight:800;font-size:30px;color:var(--gold);letter-spacing:3px}
+#s8{z-index:10;background:radial-gradient(ellipse at 50% 45%,#3a2213,#0b0604 80%)}
+</style></head>
+<body><div id="stage">
+<div id="studio">
+ <div class="bk" style="left:-120px;top:60px;width:420px;height:420px;background:rgba(255,122,0,.45)"></div>
+ <div class="bk" style="left:760px;top:20px;width:440px;height:440px;background:rgba(40,120,255,.35)"></div>
+ <div class="bk" style="left:380px;top:420px;width:380px;height:300px;background:rgba(255,179,26,.25)"></div>
+ <div style="position:absolute;left:90px;top:230px;width:220px;height:300px;border:6px solid rgba(255,179,26,.25);border-radius:20px"></div>
+ <div style="position:absolute;left:790px;top:250px;width:200px;height:12px;background:rgba(255,179,26,.35);border-radius:6px;box-shadow:0 60px 0 rgba(255,179,26,.25),0 120px 0 rgba(255,179,26,.18)"></div>
+ <div style="position:absolute;left:0;top:740px;width:1080px;height:220px;background:linear-gradient(#5a361f,#2a1a10);border-top:6px solid #8a5532"></div>
+</div>
+<div id="tophalf"><div class="grid"></div><div id="scaler">
+<div id="parts"></div>
+<div id="top" style="display:none"><div class="brand">CLUB DE SELLOS</div><div class="sub">TARJETAS DE FIDELIDAD DIGITALES</div></div>
+
+<!-- S1 HOOK -->
+<div class="scene" id="s1">
+  <div class="abs card" id="s1rec" style="left:140px;top:280px;width:800px;height:300px;display:flex;align-items:center;gap:40px;padding:40px">
+    <svg width="200" height="220" viewBox="0 0 200 220" id="s1cust"><circle cx="100" cy="60" r="48" fill="#F7E9D7"/><path d="M20 210 Q20 120 100 120 Q180 120 180 210Z" fill="#F7E9D7"/></svg>
+    <div><div style="font-weight:800;font-size:40px;color:rgba(247,233,215,.7)">COMPRA #1</div><div style="font-weight:900;font-size:90px;color:var(--gold)">✓ $12</div></div>
+  </div>
+  <div class="abs t" id="s1never" style="left:0;width:1080px;top:650px;font-size:120px;color:var(--red);text-shadow:0 0 50px rgba(255,77,46,.6)">¿NUNCA<br>VUELVEN?</div>
+  <div class="abs t" id="s1stamp" style="left:190px;top:640px;width:700px;padding:30px 0;font-size:110px;color:var(--gold);border:12px solid var(--gold);border-radius:30px;background:rgba(26,15,9,.85);box-shadow:0 0 80px rgba(255,179,26,.6)">SE ACABA<br>HOY</div>
+</div>
+
+<!-- S2 TITLE + CARD -->
+<div class="scene" id="s2">
+  <div class="abs t" id="s2title" style="left:0;width:1080px;top:260px;font-size:120px;color:var(--gold);line-height:1.05;text-shadow:0 0 60px rgba(255,140,0,.6)">CLUB DE<br>SELLOS</div>
+  <div class="abs card" id="s2card" style="left:120px;top:590px;width:840px;height:560px;padding:44px">
+    <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:900;font-size:50px">TU NEGOCIO</div><div class="pill">10 = PREMIO</div></div>
+    <div style="font-weight:600;font-size:30px;color:rgba(247,233,215,.6);margin-top:6px">Tarjeta de fidelidad digital</div>
+    <div id="s2slots" style="display:grid;grid-template-columns:repeat(5,120px);gap:30px 32px;margin-top:50px"></div>
+  </div>
+</div>
+
+<!-- S3 PHONE QR -->
+<div class="scene" id="s3">
+  <div class="abs" id="s3phone" style="left:290px;top:260px;width:500px;height:940px;border-radius:70px;background:#0d0805;border:14px solid #4a2d1a;box-shadow:0 0 90px rgba(255,122,0,.35)">
+    <div class="abs" style="left:170px;top:22px;width:130px;height:30px;border-radius:20px;background:#000"></div>
+    <div class="abs" id="s3qrwrap" style="left:46px;top:200px;width:380px;height:380px;background:#F7E9D7;border-radius:24px;padding:24px">
+      <svg id="s3qr" viewBox="0 0 25 25" width="332" height="332" shape-rendering="crispEdges"></svg>
+      <div class="abs" id="s3scan" style="left:0;width:380px;height:10px;background:var(--orange);box-shadow:0 0 30px 8px rgba(255,122,0,.8)"></div>
+    </div>
+    <div class="abs t" id="s3lbl" style="left:0;width:472px;top:640px;font-size:44px;color:var(--gold)">ESCANEA<br>EL QR</div>
+    <div class="abs" id="s3saved" style="left:30px;top:200px;width:412px;opacity:0">
+      <div class="card" style="padding:30px;border-radius:30px">
+        <div style="font-weight:900;font-size:38px">TU NEGOCIO</div>
+        <div id="s3mini" style="display:grid;grid-template-columns:repeat(5,56px);gap:16px;margin-top:24px"></div>
+      </div>
+      <div class="t" style="margin-top:40px;font-size:46px;color:var(--gold)">✓ GUARDADA<br>EN TU CELULAR</div>
+    </div>
+  </div>
+</div>
+
+<!-- S4 STAMPS FROM CAJA -->
+<div class="scene" id="s4">
+  <div class="abs" style="left:0;width:1080px;top:270px;text-align:center"><span class="pill" style="font-size:44px">DESDE LA CAJA</span></div>
+  <div class="abs card" style="left:120px;top:400px;width:840px;height:560px;padding:44px">
+    <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:900;font-size:50px">TU NEGOCIO</div><div id="s4count" style="font-weight:900;font-size:56px;color:var(--gold)">3/10</div></div>
+    <div id="s4slots" style="display:grid;grid-template-columns:repeat(5,120px);gap:30px 32px;margin-top:80px"></div>
+  </div>
+  <div class="abs t" id="s4plus" style="left:0;width:1080px;top:990px;font-size:130px;color:var(--gold);text-shadow:0 0 60px rgba(255,179,26,.8)">+1 SELLO</div>
+</div>
+
+<!-- S5 SIN... -->
+<div class="scene" id="s5"><div id="s5rows" class="abs" style="left:110px;top:300px;width:860px"></div></div>
+
+<!-- S6 PREMIO -->
+<div class="scene" id="s6">
+  <div class="abs card" id="s6card" style="left:120px;top:280px;width:840px;height:400px;padding:40px">
+    <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:900;font-size:46px">TU NEGOCIO</div><div id="s6count" style="font-weight:900;font-size:52px;color:var(--gold)">8/10</div></div>
+    <div id="s6slots" style="display:grid;grid-template-columns:repeat(5,120px);gap:20px 32px;margin-top:30px;transform:scale(.8);transform-origin:left top"></div>
+  </div>
+  <div class="abs" id="s6gift" style="left:340px;top:830px;width:400px;height:400px">
+    <svg viewBox="0 0 400 400" width="400" height="400">
+      <g id="s6rays"></g>
+      <rect x="90" y="190" width="220" height="160" rx="16" fill="#FF7A00"/>
+      <rect x="70" y="140" width="260" height="60" rx="14" fill="#FFB31A"/>
+      <rect x="185" y="140" width="30" height="210" fill="#F7E9D7"/>
+      <path d="M200 140 C150 70 100 110 140 140Z M200 140 C250 70 300 110 260 140Z" fill="#F7E9D7"/>
+    </svg>
+  </div>
+  <div class="abs t" id="s6prem" style="left:0;width:1080px;top:730px;font-size:110px;color:var(--gold);text-shadow:0 0 60px rgba(255,179,26,.8)">¡PREMIO!</div>
+  <div class="abs" id="s6loop" style="left:290px;top:700px;width:500px;height:500px;opacity:0">
+    <svg viewBox="0 0 500 500" width="500" height="500"><g id="s6arrow"><path d="M250 60 A190 190 0 1 1 70 190" fill="none" stroke="#FFB31A" stroke-width="34" stroke-linecap="round"/><path d="M30 150 L120 170 L60 245Z" fill="#FFB31A"/></g>
+    <text x="250" y="232" text-anchor="middle" font-family="P" font-weight="900" font-size="72" fill="#F7E9D7">VUELVE</text>
+    <text x="250" y="310" text-anchor="middle" font-family="P" font-weight="900" font-size="56" fill="#FFB31A">OTRA VEZ</text></svg>
+  </div>
+</div>
+
+<!-- S7 CTA -->
+<div class="scene" id="s7">
+  <div class="abs t" id="s7h" style="left:0;width:1080px;top:300px;font-size:96px;line-height:1.1">HAZ QUE TUS<br>CLIENTES<br><span style="color:var(--gold)">REGRESEN</span></div>
+  <div class="abs" id="s7btn" style="left:140px;top:760px;width:800px;height:190px;border-radius:100px;background:linear-gradient(90deg,#FFB31A,#FF7A00);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:76px;color:#1a0f09;box-shadow:0 0 80px rgba(255,140,0,.8)">ESCRÍBENOS HOY</div>
+  <svg class="abs" id="s7cur" width="120" height="140" viewBox="0 0 60 70" style="left:760px;top:880px"><path d="M5 3 L5 55 L18 43 L27 64 L36 60 L27 39 L45 39Z" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>
+  <div class="abs t" id="s7sub" style="left:0;width:1080px;top:1010px;font-size:54px;color:rgba(247,233,215,.85)">Activa tu Club de Sellos</div>
+</div>
+
+<!-- S8 LOGO -->
+<div class="scene" id="s8" style="height:1920px">
+  <div class="abs" id="s8box" style="left:90px;top:640px;width:900px;height:440px;border-radius:50px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 120px rgba(255,179,26,.5)">
+    <img src="logo.png" style="width:800px">
+  </div>
+  <div class="abs t" id="s8txt" style="left:0;width:1080px;top:1140px;font-size:46px;color:var(--gold)">CLUB DE SELLOS · ESCRÍBENOS HOY</div>
+</div>
+
+</div></div><div id="banner"><div class="live">● EN VIVO</div><div class="box"><div class="l1">CLIENTES QUE SIEMPRE VUELVEN</div><div class="l2">COMENTA "SELLOS" Y TE CUENTO CÓMO</div></div></div><div id="subs"></div>
+
+<!-- MASCOT -->
+<div class="abs" id="masc" style="left:0;top:0;width:360px;height:440px;transform-origin:50% 100%">
+<svg viewBox="0 0 360 440" width="360" height="440">
+  <defs>
+    <linearGradient id="wood" x1="0" x2="1"><stop offset="0" stop-color="#8a5532"/><stop offset=".5" stop-color="#b07445"/><stop offset="1" stop-color="#6b4226"/></linearGradient>
+    <linearGradient id="body" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5a361f"/><stop offset="1" stop-color="#3b2416"/></linearGradient>
+    <linearGradient id="pad" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FFC94D"/><stop offset="1" stop-color="#FF8A00"/></linearGradient>
+  </defs>
+  <ellipse cx="180" cy="425" rx="150" ry="14" fill="rgba(0,0,0,.45)"/>
+  <circle cx="180" cy="62" r="52" fill="url(#wood)"/>
+  <rect x="150" y="100" width="60" height="70" rx="12" fill="url(#wood)"/>
+  <rect x="50" y="160" width="260" height="210" rx="40" fill="url(#body)" stroke="#FFB31A" stroke-width="5"/>
+  <rect x="34" y="360" width="292" height="56" rx="18" fill="url(#pad)"/>
+  <g id="arml"><path d="M55 260 Q10 270 15 320" stroke="#3b2416" stroke-width="22" fill="none" stroke-linecap="round"/></g>
+  <g id="armr"><path d="M305 260 Q350 240 345 190" stroke="#3b2416" stroke-width="22" fill="none" stroke-linecap="round"/><circle cx="345" cy="185" r="20" fill="#FFB31A"/></g>
+  <g id="eyes">
+    <ellipse cx="135" cy="235" rx="30" ry="34" fill="#fff"/><ellipse cx="225" cy="235" rx="30" ry="34" fill="#fff"/>
+    <circle id="pl" cx="140" cy="240" r="15" fill="#1a0f09"/><circle id="pr" cx="230" cy="240" r="15" fill="#1a0f09"/>
+    <circle cx="146" cy="232" r="5" fill="#fff"/><circle cx="236" cy="232" r="5" fill="#fff"/>
+  </g>
+  <rect id="lidl" x="100" y="196" width="70" height="0" fill="#4d2e1a"/><rect id="lidr" x="190" y="196" width="70" height="0" fill="#4d2e1a"/>
+  <ellipse cx="100" cy="290" rx="18" ry="10" fill="rgba(255,122,0,.45)"/><ellipse cx="260" cy="290" rx="18" ry="10" fill="rgba(255,122,0,.45)"/>
+  <ellipse id="mouth" cx="180" cy="305" rx="34" ry="6" fill="#1a0f09"/>
+  <ellipse id="tongue" cx="180" cy="315" rx="18" ry="0" fill="#FF6B5B"/>
+</svg></div>
+</div>
+
+<script src="env.js"></script>
+<script>
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const bk=x=>{const c1=2.2,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const $=id=>document.getElementById(id);
+const DUR=33.3;
+const SC=[["s1",0,5.25],["s2",5.25,9.85],["s3",9.85,13.95],["s4",13.95,16.95],["s5",16.95,20.75],["s6",20.75,25.25],["s7",25.25,30.35],["s8",30.35,DUR+1]];
+
+// voice segments (from silence detection) and their text
+const SEG=[[0.34,1.92,"¿Tus clientes compran una vez..."],[2.17,3.02,"y nunca vuelven?"],[3.68,4.74,"Eso se acaba hoy."],
+[5.51,6.55,"Con Club de Sellos,"],[6.90,9.51,"tu negocio tiene tarjetas de fidelidad digitales."],[10.08,11.74,"Tu cliente escanea un QR,"],
+[12.15,13.73,"guarda su tarjeta en el celular,"],[14.07,16.63,"y en cada compra le sumas un sello desde la caja."],[17.13,17.79,"Sin papel."],
+[18.14,18.72,"Sin apps."],[19.04,20.36,"Sin tarjetas perdidas."],[21.04,22.29,"Cuando completa sus sellos,"],[22.56,23.45,"gana su premio..."],
+[23.83,24.87,"y vuelve otra vez."],[25.53,27.03,"Haz que tus clientes regresen."],[27.49,30.01,"Escríbenos hoy y activa tu Club de Sellos."]];
+// word timings proportional to length, then chunks of <=3 words
+const CHUNKS=[];
+for(const [a,b,txt] of SEG){
+  const ws=txt.split(" "); const wt=ws.map(w=>w.replace(/[^\wáéíóúñ]/gi,"").length+2);
+  const tot=wt.reduce((x,y)=>x+y,0); let acc=a; const W=ws.map((w,i)=>{const s=acc;acc+=(b-a)*wt[i]/tot;return {w,s,e:acc}});
+  const n=Math.ceil(W.length/3), size=Math.ceil(W.length/n);
+  for(let i=0;i<W.length;i+=size){const c=W.slice(i,i+size);CHUNKS.push({ws:c,s:c[0].s,e:c[c.length-1].e});}
+}
+for(let i=0;i<CHUNKS.length;i++){const nx=CHUNKS[i+1];CHUNKS[i].hold=nx?Math.min(nx.s,CHUNKS[i].e+0.5):CHUNKS[i].e+0.5;}
+
+// build slots
+function slots(id,n){const el=$(id);for(let i=0;i<10;i++){const d=document.createElement('div');d.className='stamp-slot';d.innerHTML='<div class="stamp-fill">★</div>';el.appendChild(d);}return [...el.querySelectorAll('.stamp-fill')];}
+const S2=slots('s2slots'),S4=slots('s4slots'),S6=slots('s6slots');
+const mini=$('s3mini');for(let i=0;i<10;i++){const d=document.createElement('div');d.style.cssText='width:56px;height:56px;border-radius:50%;'+(i<1?'background:radial-gradient(circle at 35% 35%,#FFD26A,#FF8A00)':'border:4px dashed rgba(255,179,26,.5)');mini.appendChild(d);}
+// QR (deterministic pattern)
+(function(){let s=7,h='';const r=()=>{s=(s*9301+49297)%233280;return s/233280};
+ const fin=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="#1a0f09"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#F7E9D7"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#1a0f09"/>`;
+ for(let y=0;y<25;y++)for(let x=0;x<25;x++){const inF=(x<8&&y<8)||(x>16&&y<8)||(x<8&&y>16);if(!inF&&r()>.52)h+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#1a0f09"/>`;}
+ $('s3qr').innerHTML=h+fin(0,0)+fin(18,0)+fin(0,18);})();
+// S5 rows
+const ROWS=[[17.13,"SIN PAPEL"],[18.14,"SIN APPS"],[19.04,"SIN TARJETAS PERDIDAS"]];
+$('s5rows').innerHTML=ROWS.map((r,i)=>`<div id="r${i}" class="card" style="display:flex;align-items:center;gap:40px;padding:36px 44px;margin-bottom:46px;border-radius:34px">
+ <div style="flex:none;width:130px;height:130px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:90px;color:#fff;box-shadow:0 0 40px rgba(255,77,46,.7)">✕</div>
+ <div style="font-weight:900;font-size:${i==2?62:80}px;line-height:1.05">${r[1]}</div></div>`).join('');
+// rays
+$('s6rays').innerHTML=Array.from({length:12},(_,i)=>`<rect x="194" y="0" width="12" height="90" rx="6" fill="#FFB31A" transform="rotate(${i*30} 200 200)"/>`).join('');
+// particles
+const PT=[];(function(){let s=3;const r=()=>{s=(s*9301+49297)%233280;return s/233280};const box=$('parts');
+ for(let i=0;i<34;i++){const d=document.createElement('div');const z=4+r()*10;d.style.cssText=`position:absolute;width:${z}px;height:${z}px;border-radius:50%;background:${r()>.5?'#FFB31A':'#FF7A00'};filter:blur(1px)`;box.appendChild(d);PT.push({d,x:r()*1080,y:r()*1920,v:20+r()*60,a:.15+r()*.4,ph:r()*6});}})();
+
+function fillSlots(arr,count,t,t0,step){arr.forEach((f,i)=>{let sc;if(i<count.base)sc=1;else{const st=t0+(i-count.base)*step;sc=i<count.max?bk(p(t,st,st+.25)):0;}
+ f.style.transform=`scale(${sc})`;f.style.opacity=sc>0?1:0;});}
+
+function env(t){const i=Math.floor(t*30);return (window.ENV&&ENV[i])||0}
+
+function render(t){
+  // particles
+  for(const q of PT){const y=((q.y-q.v*t)%1920+1920)%1920;q.d.style.transform=`translate(${q.x+Math.sin(t+q.ph)*20}px,${y}px)`;q.d.style.opacity=q.a;}
+  // scenes in/out
+  for(const [id,a,b] of SC){const el=$(id);const k=p(t,a,a+.35)*(1-p(t,b-.3,b));el.style.opacity=k;el.style.transform=`scale(${.94+.06*eo(p(t,a,a+.4))})`;el.style.visibility=k>0?'visible':'hidden';}
+  $('top').style.opacity=1-p(t,30.2,30.6);
+  // S1
+  const rk=bk(p(t,.3,.8));$('s1rec').style.transform=`scale(${rk})`;
+  const gone=eo(p(t,2.2,3.0));$('s1cust').style.transform=`translateX(${gone*700}px)`;$('s1cust').style.opacity=1-gone;
+  const nv=bk(p(t,2.17,2.5));$('s1never').style.transform=`scale(${nv}) translateX(${Math.sin(t*60)*6*(1-p(t,2.5,3.3))}px)`;$('s1never').style.opacity=p(t,2.17,2.3)*(1-p(t,3.6,3.75));
+  const sl=p(t,3.68,3.95);$('s1stamp').style.opacity=sl>0?1:0;$('s1stamp').style.transform=`scale(${2.4-1.4*eo(sl)}) rotate(${-8*eo(sl)}deg)`;
+  // S2
+  $('s2title').style.transform=`scale(${bk(p(t,5.5,5.95))})`;
+  $('s2card').style.transform=`translateY(${(1-eo(p(t,6.9,7.4)))*500}px)`;$('s2card').style.opacity=p(t,6.9,7.2);
+  fillSlots(S2,{base:0,max:3},t,7.6,.3);
+  // S3
+  $('s3phone').style.transform=`translateY(${(1-eo(p(t,9.85,10.3)))*600}px)`;
+  $('s3scan').style.top=(20+340*(0.5-0.5*Math.cos((t-10)*4)))+'px';
+  const sv=p(t,12.1,12.45);$('s3qrwrap').style.opacity=1-sv;$('s3lbl').style.opacity=1-sv;$('s3saved').style.opacity=sv;$('s3saved').style.transform=`scale(${.8+.2*bk(sv)})`;
+  // S4
+  const stepT=[14.3,14.8,15.3,15.8,16.3];let c4=3;S4.forEach((f,i)=>{let sc=i<3?1:(i<8?bk(p(t,stepT[i-3],stepT[i-3]+.25)):0);f.style.transform=`scale(${sc})`;f.style.opacity=sc>0?1:0;});
+  stepT.forEach(s=>{if(t>=s)c4++});$('s4count').textContent=c4+'/10';
+  const lastStep=stepT.filter(s=>t>=s).pop()||14.0;const pk=p(t,lastStep,lastStep+.45);$('s4plus').style.opacity=t>=14.3?(1-pk*.6):0;$('s4plus').style.transform=`translateY(${-40*pk}px) scale(${1+.15*(1-pk)})`;
+  // S5
+  ROWS.forEach((r,i)=>{const k=p(t,r[0],r[0]+.3);const e=$('r'+i);e.style.opacity=k;e.style.transform=`translateX(${(1-eo(k))*-400}px)`;});
+  // S6
+  S6.forEach((f,i)=>{let sc=i<8?1:bk(p(t,21.2+(i-8)*.5,21.45+(i-8)*.5));f.style.transform=`scale(${sc})`;f.style.opacity=sc>0?1:0;});
+  $('s6count').textContent=(t>=21.7?10:t>=21.2?9:8)+'/10';
+  const gf=p(t,22.5,22.85),gout=p(t,23.7,23.95);$('s6gift').style.opacity=(gf>0?1:0)*(1-gout);$('s6gift').style.transform=`scale(${bk(gf)}) rotate(${Math.sin(t*12)*4}deg)`;
+  $('s6rays').style.transform=`rotate(${t*40}deg)`;$('s6rays').style.transformOrigin='200px 200px';
+  $('s6prem').style.opacity=(gf>0?1:0)*(1-gout);$('s6prem').style.transform=`translateY(${-10*eo(gf)}px) scale(${bk(gf)})`;
+  const lp=p(t,23.83,24.15);$('s6loop').style.opacity=lp;$('s6loop').style.transform=`scale(${bk(lp)})`;
+  $('s6arrow').style.transform=`rotate(${-(t-23.8)*160}deg)`;$('s6arrow').style.transformOrigin='250px 250px';
+  // S7
+  $('s7h').style.transform=`scale(${bk(p(t,25.5,25.9))})`;
+  const bt=p(t,27.4,27.8);$('s7btn').style.opacity=bt;$('s7btn').style.transform=`scale(${bk(bt)*(1+.04*Math.sin(t*8)*(t>27.8))})`;
+  const cu=eo(p(t,28,28.6));$('s7cur').style.transform=`translate(${(1-cu)*200}px,${(1-cu)*200}px) scale(${t>28.7&&t<28.9?.8:1})`;$('s7cur').style.opacity=p(t,28,28.2);
+  $('s7sub').style.opacity=p(t,28.5,28.8);
+  // S8
+  const lg=p(t,30.45,30.95);$('s8box').style.transform=`scale(${bk(lg)})`;$('s8txt').style.opacity=p(t,31.0,31.4);
+  // subtitles
+  const ch=CHUNKS.find(c=>t>=c.s-0.05&&t<c.hold);const sb=$('subs');
+  if(ch){const key=ch.s.toFixed(2);if(sb.dataset.k!==key){sb.dataset.k=key;sb.innerHTML=ch.ws.map(w=>`<span>${w.w}</span>`).join(' ');}
+    [...sb.children].forEach((s,i)=>s.className=(t>=ch.ws[i].s&&(t<ch.ws[i].e||i==ch.ws.length-1))?'on':'');
+    const k=p(t,ch.s-0.05,ch.s+.12);sb.style.transform=`scale(${.85+.15*bk(k)})`;sb.style.opacity=1;} else {sb.style.opacity=0;}
+  // mascot: big & centered for hook/CTA, small bottom-right otherwise
+  const big=Math.max(1-p(t,4.9,5.5),p(t,25.0,25.6)*(1-p(t,30.1,30.5)));
+  const sc=1.3, x=360, y=1265;
+  const e=env(t);const bob=Math.sin(t*6)*6+e*-14;
+  const hide=p(t,30.2,30.5);
+  const m=$('masc');m.style.transform=`translate(${x}px,${y+bob+hide*600}px) scale(${sc*(1+e*.04)},${sc*(1-e*.03)})`;
+  $('mouth').setAttribute('ry',4+e*30);$('mouth').setAttribute('rx',30+e*8);$('tongue').setAttribute('ry',e>.3?e*10:0);$('tongue').setAttribute('cy',300+e*24);
+  const bl=((t%3.7)<.14)?34:0;$('lidl').setAttribute('height',bl+ (e>.85?6:0));$('lidr').setAttribute('height',bl+(e>.85?6:0));
+  const look=Math.sin(t*.9)*5;['pl','pr'].forEach((id,i)=>$(id).setAttribute('cx',(i?230:140)+look));
+  $('armr').style.transform=`rotate(${Math.sin(t*5)*10*e}deg)`;$('armr').style.transformOrigin='305px 260px';
+  $('arml').style.transform=`rotate(${Math.sin(t*4+1)*8}deg)`;$('arml').style.transformOrigin='55px 260px';
+}
+document.getElementById('stage').appendChild($('s8'));window.render=render;window.DUR=DUR;render(0);
+</script>
+</body></html>
