@@ -64,7 +64,9 @@ label{display:block;font-size:13px;font-weight:700;margin-top:10px}
 .dias input{width:auto;margin:0}
 .hrow{display:grid;grid-template-columns:90px 1fr 1fr;gap:6px;align-items:center;margin-top:6px}.hrow label{margin:0;display:flex;gap:6px;align-items:center}.hrow input[type=time]{margin:0;padding:8px}
 .tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:#f2f2f2;margin-right:4px}
-@media(min-width:900px){
+.tb{width:100%;border-collapse:collapse;font-size:14px}.tb th,.tb td{padding:8px 4px;border-bottom:1px solid #eee;text-align:left}.tb th{font-size:12px;color:#666}.tb .r{text-align:right;white-space:nowrap}.tb tr[data-d]{cursor:pointer}.tb tr[data-d]:hover{background:#faf6ea}
+#hTabs{flex-wrap:wrap}.bgrid{display:grid;gap:0}.chips button b{margin-left:4px}
+@media(min-width:900px){.bgrid{grid-template-columns:1fr 1fr;gap:12px}.bgrid>.card{margin-bottom:0}
  body{padding:20px}.app.ancho{max-width:1100px;display:grid;grid-template-columns:210px 1fr;gap:18px;align-items:start}
  .app.ancho #cab{grid-column:1/-1}
  .app.ancho .nav{flex-direction:column;position:sticky;top:14px;overflow:visible;padding:0}
@@ -357,7 +359,7 @@ function agenda(cid){
   if(vistos){const nuevas=todas.filter(t=>!vistos.has(t.id)&&t.origen==='online');
    nuevas.forEach(t=>{toast(`🌐 Nueva reserva: ${t.paciente} · ${t.hora}`);if(navigator.vibrate)navigator.vibrate([100,50,100]);guardarCliente(t.paciente,t.tel)})}
   vistos=ids}
- const SECS=[['hoy','🏠 Hoy'],['agenda','📅 Agenda'],['clientes','👥 Clientes'],['servicios','🧾 Servicios'],['profes','🧑‍⚕️ Profesionales'],['horarios','🕒 Horarios'],['ajustes','⚙️ Ajustes']];
+ const SECS=[['hoy','🏠 Hoy'],['agenda','📅 Agenda'],['balance','💰 Balance'],['clientes','👥 Clientes'],['servicios','🧾 Servicios'],['profes','🧑‍⚕️ Profesionales'],['horarios','🕒 Horarios'],['ajustes','⚙️ Ajustes']];
  function armar(){
   app.classList.add('ancho');
   app.innerHTML=`<div id="cab">${top(c,c.profesional||'Agenda')}</div><div class="nav" id="navS">${SECS.map(([k,v])=>`<button data-s="${k}">${v}</button>`).join('')}</div><div id="sec"></div>
@@ -369,7 +371,7 @@ function agenda(cid){
  function pintar(){
   if(!c||!$('sec'))return;
   app.querySelectorAll('#navS button').forEach(b=>b.classList.toggle('on',b.dataset.s===seccion));
-  const f={hoy:secHoy,agenda:secAgenda,clientes:secClientes,servicios:secServicios,profes:secProfes,horarios:secHorarios,ajustes:secAjustes}[seccion]||secHoy;
+  const f={hoy:secHoy,agenda:secAgenda,balance:secBalance,clientes:secClientes,servicios:secServicios,profes:secProfes,horarios:secHorarios,ajustes:secAjustes}[seccion]||secHoy;
   if($('sec').dataset.s!==seccion){$('sec').dataset.s=seccion;$('sec').innerHTML='';}
   f();
  }
@@ -379,7 +381,7 @@ function agenda(cid){
    <div class="tabs"><button class="${vista==='dia'?'on':''}" data-v="dia">📅 Día</button><button class="${vista==='prox'?'on':''}" data-v="prox">⏭️ Próximas</button></div>
    <div class="dia ${vista==='dia'?'':'hide'}" id="nav"><button id="ant">‹</button><label class="f" for="fd"><b id="fT"></b><span id="fS"></span><input type="date" id="fd"></label><button id="sig">›</button></div>
    <div class="row"><select id="fPr"></select><select id="fSv"></select></div>
-   <div class="chips" id="fEs">${[['','Todas'],['pendiente','Sin confirmar'],['enviado','Recordadas'],['confirmado','Confirmadas'],['atendido','Atendidas'],['cancelado','Canceladas']].map(([k,v])=>`<button data-e="${k}" class="${k===fEst?'on':''}">${v}</button>`).join('')}</div>
+   <div class="chips" id="fEs">${[['','Todas'],['pendiente','Sin confirmar'],['enviado','Recordadas'],['confirmado','Confirmadas'],['atendido','Atendidas'],['falto','No vino'],['cancelado','Canceladas']].map(([k,v])=>`<button data-e="${k}" class="${k===fEst?'on':''}">${v}</button>`).join('')}</div>
    <div class="res" id="res"></div><div id="lista"></div>`;
    $('ant').onclick=()=>irA(sumar(dia,-1));$('sig').onclick=()=>irA(sumar(dia,1));
    $('fd').onchange=e=>e.target.value&&irA(e.target.value);$('fT').parentElement.onclick=()=>{try{$('fd').showPicker()}catch(e){}};
@@ -392,6 +394,34 @@ function agenda(cid){
   $('fPr').parentElement.classList.toggle('hide',!profes.length&&!servicios.length);
   render();
  }
+ let hoyTab='prox',balV='dia',balF=HOY();
+ function secBalance(){
+  const esMes=balV==='mes',mes=balF.slice(0,7);
+  const L=todas.filter(t=>esMes?String(t.fecha||'').slice(0,7)===mes:t.fecha===balF);
+  const A=L.filter(t=>t.estado==='atendido'),abiertas=L.filter(t=>['pendiente','enviado','confirmado'].includes(t.estado));
+  const sum=l=>l.reduce((a,t)=>a+(+t.precio||0),0);
+  const [yy,mm]=mes.split('-').map(Number);
+  const tit=esMes?new Date(yy,mm-1,1).toLocaleDateString('es',{month:'long',year:'numeric'}):(balF===HOY()?'Hoy · ':'')+fLarga(balF);
+  const agrupa=(l,key,name)=>{const m={};l.forEach(t=>{const k=key(t);if(!k)return;const x=m[k]||(m[k]={n:name(t),c:0,v:0});x.c++;x.v+=(+t.precio||0)});return Object.values(m).sort((a,b)=>b.v-a.v||b.c-a.c)};
+  const tabla=(rows,h1)=>rows.length?`<table class="tb"><tr><th>${h1}</th><th class="r">Citas</th><th class="r">Total</th></tr>${rows.map(r=>`<tr><td>${esc(r.n)}</td><td class="r">${r.c}</td><td class="r"><b>${money(r.v)}</b></td></tr>`).join('')}</table>`:'<p class="sub">Sin citas atendidas en este periodo.</p>';
+  const porCli=agrupa(A,t=>t.tel||t.paciente,t=>t.paciente||t.tel);
+  const porSv=agrupa(A,t=>t.servicioId||t.motivo||'—',t=>sv(t.servicioId)?.nombre||t.motivo||'Sin servicio');
+  const porPf=agrupa(A,t=>t.profesionalId||'—',t=>pf(t.profesionalId)?.nombre||'Sin asignar');
+  let dias='';
+  if(esMes){const n=new Date(yy,mm,0).getDate(),rows=[];for(let d=1;d<=n;d++){const f=`${mes}-${String(d).padStart(2,'0')}`,ld=L.filter(t=>t.fecha===f);if(!ld.length)continue;const ad=ld.filter(t=>t.estado==='atendido');rows.push(`<tr data-d="${f}"><td>${esc(fLarga(f))}</td><td class="r">${ad.length}/${ld.length}</td><td class="r"><b>${money(sum(ad))}</b></td></tr>`)}
+   dias=`<div class="card"><h2>📆 Ingresos por día</h2>${rows.length?`<table class="tb"><tr><th>Día</th><th class="r">Atendidas</th><th class="r">Cobrado</th></tr>${rows.join('')}</table><p class="sub" style="margin-top:6px">Toca un día para ver su detalle.</p>`:'<p class="sub">No hay citas este mes.</p>'}</div>`}
+  $('sec').innerHTML=`<div class="tabs"><button data-bv="dia" class="${esMes?'':'on'}">📅 Día</button><button data-bv="mes" class="${esMes?'on':''}">🗓️ Mes</button></div>
+  <div class="dia"><button id="bAnt">‹</button><div class="f"><b style="text-transform:capitalize">${esc(tit)}</b><span>${L.length} ${L.length==1?'cita':'citas'}</span></div><button id="bSig">›</button></div>
+  <div class="kpis"><div class="kpi dest"><b>${money(sum(A))}</b><span>Cobrado (atendidos)</span></div><div class="kpi"><b>${money(sum(abiertas))}</b><span>Por cobrar (agendadas)</span></div><div class="kpi"><b>${A.length}</b><span>Atendidos</span></div><div class="kpi"><b>${L.filter(t=>['falto','cancelado'].includes(t.estado)).length}</b><span>No vino / canceló</span></div></div>
+  ${dias}
+  <div class="bgrid"><div class="card"><h2>👥 Por cliente</h2>${tabla(porCli,'Cliente')}</div><div class="card"><h2>🧾 Por servicio</h2>${tabla(porSv,'Servicio')}</div></div>
+  ${profes.length?`<div class="card"><h2>🧑‍⚕️ Por profesional</h2>${tabla(porPf,'Profesional')}</div>`:''}
+  <p class="sub" style="margin:4px 0 70px">Solo se suman como cobradas las citas marcadas como <b>Atendido</b>.</p>`;
+  $('sec').querySelectorAll('[data-bv]').forEach(b=>b.onclick=()=>{balV=b.dataset.bv;secBalance()});
+  const mover=k=>{if(esMes){const d=new Date(yy,mm-1+k,1);balF=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-01`}else balF=sumar(balF,k);secBalance()};
+  $('bAnt').onclick=()=>mover(-1);$('bSig').onclick=()=>mover(1);
+  $('sec').querySelectorAll('tr[data-d]').forEach(r=>r.onclick=()=>{balV='dia';balF=r.dataset.d;secBalance();window.scrollTo(0,0)});
+ }
  function secHoy(){
   const hoy=HOY(),man=sumar(hoy,1),lh=todas.filter(t=>t.fecha===hoy).sort((a,b)=>a.hora.localeCompare(b.hora));
   const activas=lh.filter(t=>!['cancelado','falto'].includes(t.estado));
@@ -399,12 +429,19 @@ function agenda(cid){
   const ing=activas.reduce((a,t)=>a+(+t.precio||0),0);
   const pm=todas.filter(t=>t.fecha===man&&t.estado==='pendiente').length;
   const ahora=new Date(),hm=`${String(ahora.getHours()).padStart(2,'0')}:${String(ahora.getMinutes()).padStart(2,'0')}`;
-  const prox=activas.filter(t=>t.hora>=hm&&t.estado!=='atendido');
+  const aM=h=>{const[a,b]=String(h||'0:0').split(':').map(Number);return a*60+b},nowM=ahora.getHours()*60+ahora.getMinutes(),fin=t=>aM(t.hora)+(+t.duracion||30);
+  const abiertas=['pendiente','enviado','confirmado'];
+  const GR=[['prox','⏭️ Próximas',t=>abiertas.includes(t.estado)&&fin(t)>nowM],['marcar','⏰ Por marcar',t=>abiertas.includes(t.estado)&&fin(t)<=nowM],['sinconf','🕒 Sin confirmar',t=>['pendiente','enviado'].includes(t.estado)],['conf','✓ Confirmados',t=>t.estado==='confirmado'],['aten','✅ Atendidos',t=>t.estado==='atendido'],['novino','🚫 No vino / canceló',t=>['falto','cancelado'].includes(t.estado)]];
+  const VAC={prox:lh.length?'Ya no quedan citas por atender hoy. 🎉':'No hay citas hoy.',marcar:'Nada pendiente de marcar. 👍',sinconf:'Todos confirmaron. 👏',conf:'Aún nadie ha confirmado hoy.',aten:'Aún no has marcado a nadie como atendido.',novino:'Nadie faltó ni canceló hoy. 🙌'};
+  if(!GR.some(g=>g[0]===hoyTab))hoyTab='prox';
+  const g=GR.find(x=>x[0]===hoyTab),prox=lh.filter(g[2]);
+  const cobradoHoy=lh.filter(t=>t.estado==='atendido').reduce((a,t)=>a+(+t.precio||0),0);
   $('sec').innerHTML=`<p class="sub" style="margin-bottom:8px">${esc(fLarga(hoy))}</p>
-  <div class="kpis"><div class="kpi dest"><b>${lh.length}</b><span>Citas de hoy</span></div><div class="kpi"><b>${conf}</b><span>Confirmadas</span></div><div class="kpi"><b>${pend}</b><span>Sin confirmar</span></div><div class="kpi"><b>${money(ing)}</b><span>Ingresos estimados</span></div></div>
+  <div class="kpis"><div class="kpi dest"><b>${lh.length}</b><span>Citas de hoy</span></div><div class="kpi"><b>${conf}</b><span>Confirmadas</span></div><div class="kpi"><b>${pend}</b><span>Sin confirmar</span></div><div class="kpi"><b>${money(cobradoHoy)}</b><span>Cobrado hoy · de ${money(ing)}</span></div></div>
   ${pm?`<div class="aviso">🔔 Mañana tienes ${pm} ${pm==1?'cita':'citas'} sin recordar. <a href="#" id="hMan" style="color:inherit">Ir a recordar</a></div>`:''}
-  <div class="card"><h2>⏭️ Próximas de hoy</h2><div id="lista"></div></div>`;
-  $('lista').innerHTML=prox.map(t=>tarjeta(t)).join('')||`<p class="sub">${lh.length?'Ya no quedan citas por atender hoy. 🎉':'No hay citas hoy.'}</p>`;
+  <div class="card"><h2>Citas de hoy</h2><div class="chips" id="hTabs">${GR.map(([k,v,f])=>`<button data-h="${k}" class="${k===hoyTab?'on':''}">${v}<b>${lh.filter(f).length}</b></button>`).join('')}</div><div id="lista"></div></div>`;
+  $('hTabs').querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{hoyTab=b.dataset.h;secHoy()});
+  $('lista').innerHTML=prox.map(t=>tarjeta(t)).join('')||`<p class="sub">${VAC[hoyTab]}</p>`;
   enlazar($('lista'));
   if($('hMan'))$('hMan').onclick=e=>{e.preventDefault();seccion='agenda';vista='dia';dia=man;citas=todas.filter(t=>t.fecha===dia);$('sec').dataset.s='';pintar()};
  }
