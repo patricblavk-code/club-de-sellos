@@ -1,0 +1,105 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ================================================================
+    //  1) PEGA AQUÍ TUS REGLAS ACTUALES DEL CLUB DE SELLOS
+    //     (el bloque  match /negocios/...  que ya tienes).
+    //     Borra cualquier regla abierta para todo, por ejemplo:
+    //        match /{document=**} { allow read, write: if true; }
+    //     Si la dejas, cualquiera podría saltarse la aprobación.
+    // ================================================================
+
+
+    // ================================================================
+    //  2) CitaYa: cuentas aprobadas por la administradora
+    // ================================================================
+    function logueado() { return request.auth != null; }
+
+    function esAdmin() {
+      return logueado() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function cuentaActiva() {
+      let ruta = /databases/$(database)/documents/cuentas/$(request.auth.uid);
+      return logueado() && exists(ruta)
+        && get(ruta).data.estado == 'activa'
+        && (get(ruta).data.get('vence', 0) == 0 || request.time.toMillis() < get(ruta).data.get('vence', 0));
+    }
+
+    function negocio(cid) { return get(/databases/$(database)/documents/consultorios/$(cid)).data; }
+    function duenoDe(cid) { return logueado() && negocio(cid).owner == request.auth.uid; }
+    function puedeAdministrar(cid) { return esAdmin() || (cuentaActiva() && duenoDe(cid)); }
+    function abierto(cid) { return negocio(cid).get('bloqueado', false) == false; }
+
+    // Administradoras: se crean a mano en la consola de Firebase.
+    match /admins/{uid} {
+      allow get: if logueado() && request.auth.uid == uid;
+      allow list, write: if false;
+    }
+
+    // Datos de tu plataforma (nombre y WhatsApp para activar cuentas).
+    match /config/{id} {
+      allow read: if true;
+      allow write: if esAdmin();
+    }
+
+    // Cuentas: el usuario nuevo solo puede crearse como "pendiente".
+    match /cuentas/{uid} {
+      allow get: if logueado() && (request.auth.uid == uid || esAdmin());
+      allow list: if esAdmin();
+      allow create: if esAdmin() || (logueado() && request.auth.uid == uid
+        && request.resource.data.estado == 'pendiente');
+      // El dueño solo puede completar su correo; el estado lo cambia la administradora.
+      allow update: if esAdmin() || (logueado() && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['email']));
+      allow delete: if esAdmin();
+    }
+
+    match /consultorios/{cid} {
+      // La página de reservas del cliente necesita leer el negocio.
+      allow get: if true;
+      allow list: if esAdmin() || (logueado() && resource.data.owner == request.auth.uid);
+      allow create: if esAdmin() || (cuentaActiva()
+        && request.resource.data.owner == request.auth.uid
+        && request.resource.data.get('bloqueado', false) == false);
+      // El dueño no puede cambiar de dueño ni quitarse el bloqueo.
+      allow update: if esAdmin() || (cuentaActiva()
+        && resource.data.owner == request.auth.uid
+        && request.resource.data.owner == request.auth.uid
+        && request.resource.data.get('bloqueado', false) == resource.data.get('bloqueado', false));
+      allow delete: if esAdmin() || (cuentaActiva() && resource.data.owner == request.auth.uid);
+
+      match /servicios/{id} {
+        allow read: if true;
+        allow write: if puedeAdministrar(cid);
+      }
+      match /profesionales/{id} {
+        allow read: if true;
+        allow write: if puedeAdministrar(cid);
+      }
+      match /clientes/{id} {
+        allow read, write: if puedeAdministrar(cid);
+      }
+      // Horas ocupadas (sin datos personales): el cliente las lee y las actualiza al reservar.
+      match /ocupado/{fecha} {
+        allow read: if true;
+        allow write: if puedeAdministrar(cid)
+          || (abierto(cid) && request.resource.data.keys().hasOnly(['items']));
+      }
+      match /citas/{id} {
+        // El cliente abre su cita con el enlace (id largo al azar), pero no puede listar las demás.
+        allow get: if true;
+        allow list: if puedeAdministrar(cid);
+        allow create: if puedeAdministrar(cid)
+          || (abierto(cid) && request.resource.data.origen == 'online'
+              && request.resource.data.estado in ['pendiente', 'confirmado']);
+        // El cliente solo puede confirmar o cancelar su propia cita.
+        allow update: if puedeAdministrar(cid)
+          || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado', 'respondido'])
+              && request.resource.data.estado in ['confirmado', 'cancelado']);
+        allow delete: if puedeAdministrar(cid);
+      }
+    }
+  }
+}

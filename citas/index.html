@@ -185,6 +185,7 @@ async function reservar(cid){
  let c,servicios=[],profes=[];
  try{const [a,b,d]=await Promise.all([getDoc(doc(db,'consultorios',cid)),getDocs(collection(db,'consultorios',cid,'servicios')),getDocs(collection(db,'consultorios',cid,'profesionales'))]);
   if(!a.exists()){app.innerHTML='<div class="card c"><h2>Negocio no encontrado</h2></div>';return}
+  if(a.data().bloqueado){app.innerHTML='<div class="card c"><h2>Reservas no disponibles</h2><p class="sub">Este negocio no está recibiendo reservas en línea por ahora.</p></div>';return}
   c=a.data();servicios=b.docs.map(x=>({id:x.id,...x.data()})).filter(x=>x.activo!==false).sort((x,y)=>x.nombre.localeCompare(y.nombre));
   profes=d.docs.map(x=>({id:x.id,...x.data()})).filter(x=>x.activo!==false)}
  catch(e){console.error(e);app.innerHTML='<div class="card c"><h2>Sin conexión</h2><p class="sub">Revisa tu internet.</p></div>';return}
@@ -331,8 +332,72 @@ function login(){
  $('lOlv').onclick=async()=>{const em=$('lEm').value.trim();if(!em)return toast('Escribe tu correo primero');try{await sendPasswordResetEmail(auth,em);toast('Te enviamos un correo')}catch(e){toast('No se pudo enviar')}};
 }
 let unsubC=null;
-function inicio(user){
+/* ===== Aprobación de cuentas ===== */
+async function revisarCuenta(user){
+ let ad=null,cu=null;try{ad=await getDoc(doc(db,'admins',user.uid))}catch(e){}
+ if(ad&&ad.exists())return{ok:true,admin:true};
+ try{cu=await getDoc(doc(db,'cuentas',user.uid))}catch(e){}
+ let d=cu&&cu.exists()?cu.data():null;
+ if(!d){d={email:user.email||'',estado:'pendiente',creado:serverTimestamp()};try{await setDoc(doc(db,'cuentas',user.uid),d)}catch(e){console.error(e)}}
+ if(!d.email&&user.email&&d.estado){try{await updateDoc(doc(db,'cuentas',user.uid),{email:user.email})}catch(e){}}
+ const venc=+d.vence&&Date.now()>+d.vence;
+ return{ok:d.estado==='activa'&&!venc,estado:venc?'vencida':d.estado,d};
+}
+let unsubA=null,fAdm='pendiente';
+function panelAdmin(box){
+ const enSec=!!box;box=box||app;
+ if(!enSec)box.innerHTML=top({nombre:'Cuentas',icono:'🛡️'},'Panel de administrador')+'<div id="admB"></div>';
+ const B=enSec?box:$('admB');B.innerHTML='<p class="sub">Cargando cuentas…</p>';
+ unsubA&&unsubA();
+ const dibujar=async(l)=>{if(!document.body.contains(B)||(enSec&&B.dataset.s!=='admin'))return unsubA&&unsubA();
+  let pl={};try{const x=await getDoc(doc(db,'config','plataforma'));if(x.exists())pl=x.data()}catch(e){}
+  let viejos=[];try{const ids=new Set(l.map(x=>x.id)),q=await getDocs(collection(db,'consultorios')),m={};q.docs.forEach(d=>{const o=d.data().owner;if(o&&!ids.has(o)&&o!==auth.currentUser.uid)(m[o]=m[o]||[]).push(d.data().nombre||d.id)});viejos=Object.entries(m)}catch(e){console.error(e)}
+  const cnt=k=>l.filter(x=>k==='todas'||x.estado===k).length;
+  const ver=l.filter(x=>fAdm==='todas'||x.estado===fAdm).sort((a,b)=>(b.creado?.seconds||0)-(a.creado?.seconds||0));
+  const fd=ms=>ms?new Date(+ms).toLocaleDateString('es'):'';
+  B.innerHTML=`<i id="admMark" hidden></i><div class="card"><h2>🛡️ Cuentas de negocios</h2><p class="sub">Las cuentas nuevas quedan <b>pendientes</b> hasta que tú las apruebes. Sin aprobación no pueden crear ni usar su agenda.</p>
+  <div class="chips" style="flex-wrap:wrap">${[['pendiente','⏳ Pendientes'],['activa','✅ Activas'],['suspendida','⛔ Suspendidas'],['todas','Todas']].map(([k,v])=>`<button data-fa="${k}" class="${fAdm===k?'on':''}">${v} <b>${cnt(k)}</b></button>`).join('')}</div>
+  ${ver.map(x=>{const venc=+x.vence&&Date.now()>+x.vence;return `<div class="t"><div class="fila"><div class="n"><b>${esc(x.email||x.id)}</b><span>${x.creado?.seconds?'Registro: '+new Date(x.creado.seconds*1000).toLocaleDateString('es'):''}${x.vence?` · ${venc?'⚠️ venció':'vence'} ${fd(x.vence)}`:''}${x.nota?' · '+esc(x.nota):''}</span></div><span class="est ${x.estado==='activa'&&!venc?'e-conf':x.estado==='pendiente'?'e-pend':'e-canc'}">${venc?'vencida':x.estado}</span></div>
+   <div style="margin-top:6px">${x.estado!=='activa'?`<button class="btn mini" style="background:var(--ok);color:#fff" data-ap="${x.id}">✅ Aprobar</button>`:`<button class="btn mini" data-su="${x.id}">⛔ Suspender</button>`}<button class="btn mini" data-ve="${x.id}">📅 Vencimiento</button><button class="btn mini" data-no="${x.id}">📝 Nota</button></div></div>`}).join('')||'<p class="sub">No hay cuentas aquí.</p>'}</div>
+  ${viejos.length?`<div class="card"><h2>🗂️ Negocios que ya existían</h2><p class="sub">Se crearon antes de activar la aprobación. Apruébalos para que sigan funcionando.</p>${viejos.map(([o,ns])=>`<div class="t"><div class="fila"><div class="n"><b>${esc(ns.join(', '))}</b><span>Dueño sin cuenta registrada</span></div><button class="btn mini" style="background:var(--ok);color:#fff;width:auto" data-vj="${esc(o)}">✅ Aprobar</button></div></div>`).join('')}<button class="btn" id="vjTodos">✅ Aprobar todos</button></div>`:''}
+  <div class="card"><h2>⚙️ Tu plataforma</h2><p class="sub">Lo ven las cuentas pendientes para escribirte y activarse.</p>
+  <label>Nombre de la plataforma</label><input id="plN" value="${esc(pl.nombre||'CitaYa')}" maxlength="40"><label>Tu WhatsApp (con código de país)</label><input id="plW" value="${esc(pl.whatsapp||'')}" inputmode="tel" maxlength="15" placeholder="593991234567">
+  <button class="btn d" id="plOk">Guardar</button></div>
+  ${enSec?'':'<button class="btn" id="admV">‹ Volver a mis agendas</button>'}`;
+  B.querySelectorAll('[data-fa]').forEach(b=>b.onclick=()=>{fAdm=b.dataset.fa;dibujar(l)});
+  const bloquear=async(uid,v)=>{try{const q=await getDocs(query(collection(db,'consultorios'),where('owner','==',uid)));await Promise.all(q.docs.map(d=>updateDoc(d.ref||doc(db,'consultorios',d.id),{bloqueado:v})))}catch(e){console.error(e)}};
+  B.querySelectorAll('[data-ap]').forEach(b=>b.onclick=async()=>{try{await updateDoc(doc(db,'cuentas',b.dataset.ap),{estado:'activa',aprobado:serverTimestamp()});await bloquear(b.dataset.ap,false);toast('Cuenta aprobada ✅')}catch(e){err(e)}});
+  B.querySelectorAll('[data-su]').forEach(b=>b.onclick=async()=>{if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Toca otra vez para suspender';return}try{await updateDoc(doc(db,'cuentas',b.dataset.su),{estado:'suspendida'});await bloquear(b.dataset.su,true);toast('Cuenta suspendida')}catch(e){err(e)}});
+  B.querySelectorAll('[data-ve]').forEach(b=>b.onclick=()=>{const x=l.find(z=>z.id===b.dataset.ve);const iso2=ms=>{const d=new Date(+ms);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+   modal(`<button class="x" onclick="cerrar()">✕</button><h2>📅 Vencimiento</h2><p class="sub">${esc(x.email||'')}<br>Después de esta fecha la cuenta deja de funcionar hasta que la renueves. Déjalo vacío para que no venza.</p>
+   <div class="chips">${[[7,'+7 días'],[30,'+1 mes'],[90,'+3 meses'],[365,'+1 año']].map(([d,v])=>`<button data-dd="${d}">${v}</button>`).join('')}</div>
+   <label>Fecha</label><input type="date" id="veF" value="${x.vence?iso2(x.vence):''}"><button class="btn d" id="veOk">Guardar</button>`);
+   $('mbody').querySelectorAll('[data-dd]').forEach(z=>z.onclick=()=>{const base=Math.max(Date.now(),+x.vence||0);$('veF').value=iso2(base+ +z.dataset.dd*864e5)});
+   $('veOk').onclick=async()=>{const v=$('veF').value;const ms=v?new Date(v+'T23:59:59').getTime():0;try{await updateDoc(doc(db,'cuentas',x.id),{vence:ms});cerrar();toast('Guardado')}catch(e){err(e)}}});
+  B.querySelectorAll('[data-no]').forEach(b=>b.onclick=()=>{const x=l.find(z=>z.id===b.dataset.no);
+   modal(`<button class="x" onclick="cerrar()">✕</button><h2>📝 Nota</h2><p class="sub">${esc(x.email||'')}</p><input id="noT" value="${esc(x.nota||'')}" maxlength="80" placeholder="Ej: Uñas Divinas, pagó plan mensual"><button class="btn d" id="noOk">Guardar</button>`);
+   $('noOk').onclick=async()=>{try{await updateDoc(doc(db,'cuentas',x.id),{nota:$('noT').value.trim()});cerrar();toast('Guardado')}catch(e){err(e)}}});
+  const aprobarViejo=o=>setDoc(doc(db,'cuentas',o),{email:'',estado:'activa',nota:(viejos.find(v=>v[0]===o)||[,[]])[1].join(', '),creado:serverTimestamp(),aprobado:serverTimestamp()});
+  B.querySelectorAll('[data-vj]').forEach(b=>b.onclick=async()=>{try{await aprobarViejo(b.dataset.vj);toast('Aprobado ✅')}catch(e){err(e)}});
+  if($('vjTodos'))$('vjTodos').onclick=async()=>{try{await Promise.all(viejos.map(v=>aprobarViejo(v[0])));toast('Todos aprobados ✅')}catch(e){err(e)}};
+  $('plOk').onclick=async()=>{try{await setDoc(doc(db,'config','plataforma'),{nombre:$('plN').value.trim()||'CitaYa',whatsapp:$('plW').value.trim()});toast('Guardado')}catch(e){err(e)}};
+  if($('admV'))$('admV').onclick=()=>{unsubA&&unsubA();window._abierto=null;inicio(auth.currentUser)};
+ };
+ unsubA=onSnapshot(collection(db,'cuentas'),s=>dibujar(s.docs.map(d=>({id:d.id,...d.data()}))),e=>{B.innerHTML='<div class="card c"><h2>Sin permiso</h2><p class="sub">Revisa que tu usuario esté en la colección <b>admins</b> y que hayas publicado las reglas.</p></div>';console.error(e)});
+}
+async function bloqueada(user,r){
+ let pl={};try{const x=await getDoc(doc(db,'config','plataforma'));if(x.exists())pl=x.data()}catch(e){}
+ const T={pendiente:['⏳','Tu cuenta está en revisión','Ya recibimos tu registro. Cuando tu cuenta sea aprobada podrás crear tu agenda y usar la app.'],suspendida:['⛔','Tu cuenta está suspendida','Comunícate con nosotros para reactivarla.'],vencida:['📅','Tu plan venció','Comunícate con nosotros para renovarlo.']}[r.estado]||['⏳','Tu cuenta está en revisión',''];
+ const txt=`Hola, me registré en ${pl.nombre||'CitaYa'} con el correo ${user.email} y quiero ${r.estado==='pendiente'?'activar':'reactivar'} mi cuenta.`;
+ app.innerHTML=top({nombre:pl.nombre||'CitaYa',icono:'📅'},user.email||'')+`<div class="card c"><div class="big">${T[0]}</div><h2>${T[1]}</h2><p class="sub">${T[2]}</p>
+ ${pl.whatsapp?`<a class="btn wa" target="_blank" href="https://wa.me/${telWa(pl.whatsapp)}?text=${encodeURIComponent(txt)}">💬 Escribir para activar mi cuenta</a>`:''}
+ <button class="btn p" id="bRev">🔄 Ya me aprobaron, revisar otra vez</button><button class="btn" id="bOut">Cerrar sesión</button></div>`;
+ $('bRev').onclick=()=>inicio(user);$('bOut').onclick=()=>signOut(auth);
+}
+async function inicio(user){
  app.innerHTML='<p class="sub c" style="margin-top:30vh">Cargando…</p>';
+ const rc=await revisarCuenta(user);if(!rc.ok){unsubC&&unsubC();return bloqueada(user,rc)}
+ window._esAdmin=!!rc.admin;
  unsubC&&unsubC();
  unsubC=onSnapshot(query(collection(db,'consultorios'),where('owner','==',user.uid)),s=>{
   if(window._abierto)return;
@@ -340,7 +405,8 @@ function inicio(user){
   const pref=ls.get('citas_panel'),el=cs.find(x=>x.id===pref)||(cs.length===1?cs[0]:null);
   if(el){window._abierto=el.id;return agenda(el.id)}
   app.innerHTML=top({nombre:'Mis agendas',icono:'📅'},user.email)+`<div class="card"><h2>Elige un negocio</h2>${cs.map(x=>`<div class="t" data-c="${x.id}" style="cursor:pointer"><div class="fila"><div class="h">${icoHtml(x).replace('class="lg"','')}</div><div class="n"><b>${esc(x.nombre)}</b><span>${esc(x.profesional||'')}</span></div></div></div>`).join('')||'<p class="sub">Aún no tienes una agenda creada.</p>'}
-  <button class="btn p" id="nv">➕ Crear agenda de negocio</button></div><button class="btn" id="out">Cerrar sesión</button>`;
+  <button class="btn p" id="nv">➕ Crear agenda de negocio</button></div>${window._esAdmin?'<button class="btn d" id="adm">🛡️ Administrar cuentas</button>':''}<button class="btn" id="out">Cerrar sesión</button>`;
+  if($('adm'))$('adm').onclick=()=>{window._abierto='__admin';panelAdmin()};
   app.querySelectorAll('[data-c]').forEach(e=>e.onclick=()=>{ls.set('citas_panel',e.dataset.c);window._abierto=e.dataset.c;agenda(e.dataset.c)});
   $('nv').onclick=()=>editarNeg(null);$('out').onclick=()=>signOut(auth);
   if(!cs.length&&window._nuevo){window._nuevo=false;editarNeg(null)}
@@ -398,7 +464,7 @@ function agenda(cid){
   vistos=ids}
  const SECS=[['hoy','🏠 Hoy'],['agenda','📅 Agenda'],['balance','💰 Balance'],['clientes','👥 Clientes'],['servicios','🧾 Servicios'],['profes','🧑‍⚕️ Profesionales'],['horarios','🕒 Horarios'],['ajustes','⚙️ Ajustes']];
  function armar(){
-  app.classList.add('ancho');
+  app.classList.add('ancho');if(window._esAdmin&&!SECS.some(x=>x[0]==='admin'))SECS.push(['admin','🛡️ Cuentas']);
   app.innerHTML=`<div id="cab">${top(c,c.profesional||'Agenda')}</div><div class="nav" id="navS">${SECS.map(([k,v])=>`<button data-s="${k}">${v}</button>`).join('')}</div><div id="sec"></div>
   <button class="btn p fab" id="bNueva">➕ Nueva cita</button>`;
   app.querySelectorAll('#navS button').forEach(b=>b.onclick=()=>{seccion=b.dataset.s;ls.set('citas_sec',seccion);pintar();window.scrollTo(0,0)});
@@ -408,7 +474,7 @@ function agenda(cid){
  function pintar(){
   if(!c||!$('sec'))return;
   app.querySelectorAll('#navS button').forEach(b=>b.classList.toggle('on',b.dataset.s===seccion));
-  const f={hoy:secHoy,agenda:secAgenda,balance:secBalance,clientes:secClientes,servicios:secServicios,profes:secProfes,horarios:secHorarios,ajustes:secAjustes}[seccion]||secHoy;
+  const f={hoy:secHoy,agenda:secAgenda,balance:secBalance,admin:()=>{if(!window._esAdmin)return secHoy();if(!$('admMark'))panelAdmin($('sec'))},clientes:secClientes,servicios:secServicios,profes:secProfes,horarios:secHorarios,ajustes:secAjustes}[seccion]||secHoy;
   if($('sec').dataset.s!==seccion){$('sec').dataset.s=seccion;$('sec').innerHTML='';}
   f();
  }
