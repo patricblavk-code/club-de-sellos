@@ -249,13 +249,23 @@ async function reservar(cid){
  function listo(tid,nom,p){const link=`${BASE}?c=${cid}&t=${tid}`;
   const [y,mo,d]=st.fecha.split('-').map(Number),[hh,mm]=st.hora.split(':').map(Number),ini=new Date(y,mo-1,d,hh,mm),fin=new Date(ini.getTime()+(st.sv.duracion||30)*6e4),pd=n=>String(n).padStart(2,'0'),ff=x=>`${x.getFullYear()}${pd(x.getMonth()+1)}${pd(x.getDate())}T${pd(x.getHours())}${pd(x.getMinutes())}00`;
   const gc='https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:`${st.sv.nombre} · ${c.nombre}`,dates:`${ff(ini)}/${ff(fin)}`,location:c.direccion||'',details:`Gestiona tu cita: ${link}`});
+  const waMsg=`¡Hola ${c.nombre}! 👋 Acabo de reservar una cita:\n\n👤 Nombre: ${nom}\n🧾 Servicio: ${st.sv.nombre}${p?'\n🧑‍⚕️ Con: '+p.nombre:''}\n📅 Fecha: ${fLarga(st.fecha)}\n🕐 Hora: ${hora12(st.hora)}\n\nVer mi cita: ${link}`;
+  const waUrl=c.telefono?`https://wa.me/${telWa(c.telefono)}?text=${encodeURIComponent(waMsg)}`:'';
+  if(waUrl&&!st._waOk){app.innerHTML=cab()+`<div class="card c"><div class="big">📲</div><h2>¡Último paso!</h2>
+  <p class="sub">Envía tu reserva por WhatsApp a <b>${esc(c.nombre)}</b> para que la vea al instante.</p>
+  <p style="font-size:18px;font-weight:800;margin-top:10px">${esc(fLarga(st.fecha))}</p><p style="font-size:28px;font-weight:800">${hora12(st.hora)}</p>
+  <p class="sub">${esc(st.sv.nombre)}${p?' · '+esc(p.nombre):''}</p>
+  <a class="btn wa" id="waGo" target="_blank" href="${waUrl}" style="font-size:19px;padding:16px">💬 Enviar mi reserva por WhatsApp</a>
+  <p class="sub" style="margin-top:8px">Se abre WhatsApp con el mensaje listo: solo toca <b>Enviar</b> ➤</p></div>`;
+   $('waGo').onclick=()=>{setTimeout(()=>{st._waOk=true;listo(tid,nom,p)},800)};return}
+  st._waOk=false;
   app.innerHTML=cab()+`<div class="card c"><div class="big">${R.confirmarAuto?'✅':'🕒'}</div><h2>${R.confirmarAuto?'¡Cita reservada!':'¡Solicitud enviada!'}</h2>
   <p class="sub">${R.confirmarAuto?'Te esperamos.':'El negocio confirmará tu cita pronto.'}</p>
   <p style="font-size:18px;font-weight:800;margin-top:10px">${esc(fLarga(st.fecha))}</p><p style="font-size:28px;font-weight:800">${hora12(st.hora)}</p>
   <p class="sub">${esc(st.sv.nombre)}${p?' · '+esc(p.nombre):''}</p>${c.direccion?`<p class="sub">📍 ${esc(c.direccion)}</p>`:''}
   <a class="btn" target="_blank" href="${gc}">📆 Agregar a mi Google Calendar</a>
   <a class="btn" href="${link}">Ver o cancelar mi cita</a>
-  ${c.telefono?`<a class="btn wa" target="_blank" href="https://wa.me/${telWa(c.telefono)}?text=${encodeURIComponent(`Hola, soy ${nom}. Acabo de reservar ${st.sv.nombre} el ${fLarga(st.fecha).toLowerCase()} a las ${hora12(st.hora)}.`)}">💬 Avisar por WhatsApp</a>`:''}
+  ${waUrl?`<a class="btn wa" target="_blank" href="${waUrl}">💬 Enviar otra vez por WhatsApp</a>`:''}
   <button class="btn p" id="otra">Reservar otra cita</button></div>`;
   $('otra').onclick=()=>{Object.assign(st,{sv:null,pf:'',fecha:'',hora:'',pfAsig:''});p1()};
  }
