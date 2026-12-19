@@ -42,6 +42,12 @@
   .plato b{font-size:15px}
   .plato span{color:var(--brand2);font-weight:700}
   .plato.has{border-color:var(--brand2);background:#fff7f1}
+  .plato{padding:0;overflow:visible}
+  .pmain{background:none;text-align:left;padding:10px;display:flex;flex-direction:column;gap:4px;flex:1;border-radius:var(--r);color:inherit}
+  .pq{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 8px 8px}
+  .pq button{width:40px;height:36px;background:var(--brand2);color:#fff;font-size:20px;font-weight:800;line-height:1}
+  .pq button:first-child{background:#fff;color:var(--brand2);border:2px solid var(--brand2)}
+  .pq b{font-size:18px}
   .plato .q{position:absolute;top:-8px;right:-8px;background:var(--brand2);color:#fff;border-radius:999px;min-width:26px;height:26px;display:grid;place-items:center;font-weight:700;font-size:14px}
   .row{display:flex;align-items:center;gap:8px}
   .row.sb{justify-content:space-between}
@@ -224,7 +230,8 @@ function renderNuevo(){
     h += `<div class="cat">${esc(c)}</div><div class="platos">`;
     for (const d of S.menu.filter(x=>x.cat===c)){
       const q = draft.items[d.id] || 0;
-      h += `<button class="plato ${q?'has':''}" data-add="${d.id}"><b>${esc(d.name)}</b><span>${money(d.price)}</span>${q?`<i class="q">${q}</i>`:''}</button>`;
+      h += `<div class="plato ${q?'has':''}"><button class="pmain" data-add="${d.id}"><b>${esc(d.name)}</b><span>${money(d.price)}</span></button>${q?`<i class="q">${q}</i>
+        <div class="pq"><button data-minus="${d.id}" aria-label="Quitar uno">${q===1?'🗑':'−'}</button><b>${q}</b><button data-add="${d.id}" aria-label="Agregar uno">+</button></div>`:''}</div>`;
     }
     h += `</div>`;
   }
