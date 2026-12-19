@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7a2e0e">
+<title>Pedidos · Comida Típica</title>
+<style>
+  :root{
+    --bg:#faf6f1; --card:#fff; --ink:#2b1d14; --muted:#7d6b5d; --line:#eadfd3;
+    --brand:#7a2e0e; --brand2:#c2571b; --ok:#2f7d4a; --warn:#c98a00; --bad:#b3261e;
+    --r:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  button{font:inherit;cursor:pointer;border:0;border-radius:10px}
+  input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff;color:var(--ink);width:100%}
+  header{position:sticky;top:0;z-index:5;background:var(--brand);color:#fff;padding:10px 14px calc(8px) ;padding-top:max(10px,env(safe-area-inset-top))}
+  .top{display:flex;align-items:center;gap:10px;justify-content:space-between}
+  .top h1{font-size:18px;margin:0;line-height:1.1}
+  .top small{opacity:.8;font-size:12px}
+  .day{display:flex;align-items:center;gap:6px}
+  .day input{width:auto;padding:6px 8px;border:0;font-size:14px}
+  .day button{background:rgba(255,255,255,.18);color:#fff;padding:6px 10px;font-size:14px}
+  .daylabel{font-size:13px;margin-top:6px;opacity:.9}
+  nav{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:var(--hh,84px);z-index:4}
+  nav button{flex:0 0 auto;background:var(--bg);color:var(--ink);padding:9px 12px;font-size:14px;font-weight:600;white-space:nowrap}
+  nav button.on{background:var(--brand2);color:#fff}
+  .badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:999px;background:rgba(0,0,0,.12);font-size:12px;text-align:center}
+  nav button.on .badge{background:rgba(255,255,255,.3)}
+  main{padding:12px;max-width:900px;margin:0 auto 120px}
+  h2{font-size:17px;margin:14px 2px 8px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;margin-bottom:10px}
+  .mesas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .mesa{background:#fff;border:2px solid var(--line);padding:12px 0;font-size:18px;font-weight:700;position:relative}
+  .mesa.sel{border-color:var(--brand2);background:#fff1e8;color:var(--brand)}
+  .mesa.busy::after{content:"";position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:var(--warn)}
+  .mesa small{display:block;font-size:11px;font-weight:500;color:var(--muted)}
+  .cat{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:14px 2px 6px}
+  .platos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+  .plato{background:#fff;border:2px solid var(--line);border-radius:var(--r);padding:10px;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:84px;position:relative}
+  .plato b{font-size:15px}
+  .plato span{color:var(--brand2);font-weight:700}
+  .plato.has{border-color:var(--brand2);background:#fff7f1}
+  .plato .q{position:absolute;top:-8px;right:-8px;background:var(--brand2);color:#fff;border-radius:999px;min-width:26px;height:26px;display:grid;place-items:center;font-weight:700;font-size:14px}
+  .row{display:flex;align-items:center;gap:8px}
+  .row.sb{justify-content:space-between}
+  .items{width:100%;border-collapse:collapse}
+  .items td{padding:7px 4px;border-bottom:1px dashed var(--line);vertical-align:middle}
+  .items td.n{text-align:right;white-space:nowrap}
+  .qty{display:inline-flex;align-items:center;gap:6px}
+  .qty button{width:32px;height:32px;background:var(--bg);font-weight:700;font-size:18px}
+  .total{display:flex;justify-content:space-between;font-size:20px;font-weight:800;padding-top:10px}
+  .btn{padding:13px 16px;font-weight:700;font-size:16px;background:var(--brand2);color:#fff;width:100%}
+  .btn.ok{background:var(--ok)}
+  .btn.ghost{background:var(--bg);color:var(--ink)}
+  .btn.sm{width:auto;padding:8px 12px;font-size:14px}
+  .btn.bad{background:#fbe9e7;color:var(--bad)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 12px max(10px,env(safe-area-inset-bottom));z-index:6;box-shadow:0 -6px 20px rgba(0,0,0,.06)}
+  .bar .in{max-width:900px;margin:0 auto;display:flex;gap:10px;align-items:center}
+  .bar .sum{flex:1;font-size:13px;color:var(--muted)}
+  .bar .sum b{display:block;font-size:20px;color:var(--ink)}
+  .bar .btn{width:auto;flex:0 0 auto}
+  .ord-h{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px}
+  .ord-h .t{font-size:20px;font-weight:800}
+  .ord-h .m{font-size:12px;color:var(--muted);text-align:right}
+  .tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px}
+  .tag.p{background:#fff4d6;color:#8a5d00}
+  .tag.c{background:#ffe6dc;color:#9b3a10}
+  .tag.k{background:#dff3e5;color:var(--ok)}
+  .chk{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px dashed var(--line)}
+  .chk input{width:22px;height:22px;accent-color:var(--ok);flex:0 0 auto}
+  .chk.done .nm{text-decoration:line-through;color:var(--muted)}
+  .chk .nm{flex:1}
+  .note{font-size:13px;background:var(--bg);border-radius:8px;padding:6px 8px;margin:6px 0}
+  .empty{text-align:center;color:var(--muted);padding:30px 10px}
+  .filters{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:8px}
+  .filters button{flex:0 0 auto;background:#fff;border:1px solid var(--line);padding:7px 11px;font-size:14px;font-weight:600}
+  .filters button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:10px}
+  .stat small{color:var(--muted);font-size:12px}
+  .stat b{display:block;font-size:22px}
+  .mesa-total{background:#fff1e8;border:1px solid #f3cdb4;border-radius:var(--r);padding:10px 12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .mesa-total b{font-size:22px}
+  .menu-row{display:grid;grid-template-columns:1fr 90px 110px 40px;gap:6px;align-items:center;margin-bottom:6px}
+  .menu-row button{height:40px;background:#fbe9e7;color:var(--bad);font-weight:700}
+  .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#2b1d14;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;z-index:20;opacity:0;transition:.25s;pointer-events:none}
+  .toast.on{opacity:1}
+  dialog{border:0;border-radius:16px;padding:16px;width:min(420px,92vw)}
+  dialog::backdrop{background:rgba(0,0,0,.4)}
+  .pay{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+  .pay button{padding:12px;border:2px solid var(--line);background:#fff;font-weight:700}
+  .pay button.on{border-color:var(--ok);background:#e9f6ee;color:var(--ok)}
+  .muted{color:var(--muted);font-size:13px}
+  @media (min-width:640px){.mesas{grid-template-columns:repeat(6,1fr)} .stats{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header id="hdr">
+  <div class="top">
+    <div>
+      <h1 id="rname">Comida Típica</h1>
+      <small>Receptor de pedidos</small>
+    </div>
+    <div class="day">
+      <button id="prevDay" aria-label="Día anterior">‹</button>
+      <input type="date" id="dayInput">
+      <button id="nextDay" aria-label="Día siguiente">›</button>
+    </div>
+  </div>
+  <div class="daylabel" id="dayLabel"></div>
+</header>
+
+<nav id="tabs">
+  <button data-t="nuevo" class="on">➕ Nuevo pedido</button>
+  <button data-t="cocina">🍲 Por entregar <span class="badge" id="bCocina">0</span></button>
+  <button data-t="cobrar">💵 Por cobrar <span class="badge" id="bCobrar">0</span></button>
+  <button data-t="cobrados">✅ Cobrados <span class="badge" id="bCobrados">0</span></button>
+  <button data-t="dias">📅 Días</button>
+  <button data-t="menu">⚙️ Menú</button>
+</nav>
+
+<main id="view"></main>
+<div class="bar" id="bar" hidden></div>
+<div class="toast" id="toast"></div>
+
+<dialog id="dlg"></dialog>
+
+<script>
+/* ============ Datos ============ */
+const KEY = 'pedidos-comida-tipica-v1';
+const MESAS = 12;
+
+const MENU_EJEMPLO = [
+  // Precios de ejemplo: cámbialos en la pestaña Menú
+  {cat:'Sopas', name:'Caldo de gallina', price:3.50},
+  {cat:'Sopas', name:'Caldo de patas', price:3.50},
+  {cat:'Sopas', name:'Yaguarlocro', price:3.50},
+  {cat:'Platos', name:'Guatita', price:3.50},
+  {cat:'Platos', name:'Papas con cuero', price:3.00},
+  {cat:'Platos', name:'Papas con librillo', price:3.00},
+  {cat:'Platos', name:'Seco de pollo', price:4.00},
+  {cat:'Platos', name:'Seco de chivo', price:5.00},
+  {cat:'Platos', name:'Fritada', price:5.00},
+  {cat:'Platos', name:'Hornado', price:5.00},
+  {cat:'Bebidas', name:'Jugo natural', price:1.00},
+  {cat:'Bebidas', name:'Cola', price:0.75},
+  {cat:'Bebidas', name:'Agua', price:0.60},
+];
+
+const uid = () => Math.random().toString(36).slice(2,9) + Date.now().toString(36).slice(-4);
+
+function load(){
+  try{
+    const s = JSON.parse(localStorage.getItem(KEY));
+    if (s && s.menu && s.orders) return s;
+  }catch(e){}
+  return { name:'Comida Típica', menu: MENU_EJEMPLO.map(d=>({id:uid(), ...d})), orders: [] };
+}
+let S = load();
+const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+
+/* ============ Utilidades ============ */
+const money = n => '$' + (Math.round(n*100)/100).toFixed(2);
+const pad = n => String(n).padStart(2,'0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const today = () => ymd(new Date());
+const hora = ts => ts ? new Date(ts).toLocaleTimeString('es-EC',{hour:'2-digit',minute:'2-digit'}) : '';
+const DIAS = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+function diaLargo(s){
+  const [y,m,d] = s.split('-').map(Number);
+  const dt = new Date(y,m-1,d);
+  const txt = dt.toLocaleDateString('es-EC',{day:'numeric',month:'long',year:'numeric'});
+  return `${DIAS[dt.getDay()]} ${txt}`;
+}
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const totalOf = o => o.items.reduce((a,i)=>a + i.price*i.qty, 0);
+const platosOf = o => o.items.reduce((a,i)=>a + i.qty, 0);
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('on');
+  clearTimeout(toast._t); toast._t = setTimeout(()=>t.classList.remove('on'), 1800);
+}
+
+/* ============ Estado de la pantalla ============ */
+let day = today();
+let tab = 'nuevo';
+let draft = { table:null, items:{}, note:'' };   // items: dishId -> qty
+let filtroMesa = 0;                               // 0 = todas
+
+const ordersOfDay = () => S.orders.filter(o => o.date === day);
+const byStatus = st => ordersOfDay().filter(o => o.status === st);
+
+/* ============ Render ============ */
+const view = document.getElementById('view');
+const bar = document.getElementById('bar');
+
+function render(){
+  document.getElementById('rname').textContent = S.name || 'Comida Típica';
+  document.getElementById('dayInput').value = day;
+  document.getElementById('dayLabel').textContent =
+    diaLargo(day) + (day === today() ? ' · hoy' : '');
+  document.getElementById('bCocina').textContent = byStatus('pendiente').length;
+  document.getElementById('bCobrar').textContent = byStatus('por_cobrar').length;
+  document.getElementById('bCobrados').textContent = byStatus('cobrado').length;
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
+  bar.hidden = true;
+  ({nuevo:renderNuevo, cocina:renderCocina, cobrar:renderCobrar, cobrados:renderCobrados, dias:renderDias, menu:renderMenu})[tab]();
+}
+
+/* ---- Nuevo pedido ---- */
+function renderNuevo(){
+  const activas = new Set(ordersOfDay().filter(o=>o.status!=='cobrado').map(o=>o.table));
+  const cats = [...new Set(S.menu.map(d=>d.cat))];
+  let h = `<h2>1. ¿En qué mesa estás?</h2><div class="mesas">`;
+  for (let m=1; m<=MESAS; m++){
+    h += `<button class="mesa ${draft.table===m?'sel':''} ${activas.has(m)?'busy':''}" data-mesa="${m}">${m}<small>${activas.has(m)?'ocupada':'mesa'}</small></button>`;
+  }
+  h += `</div><p class="muted">● naranja = la mesa ya tiene un pedido sin cobrar hoy.</p>`;
+  h += `<h2>2. Toca los platos que piden</h2>`;
+  for (const c of cats){
+    h += `<div class="cat">${esc(c)}</div><div class="platos">`;
+    for (const d of S.menu.filter(x=>x.cat===c)){
+      const q = draft.items[d.id] || 0;
+      h += `<button class="plato ${q?'has':''}" data-add="${d.id}"><b>${esc(d.name)}</b><span>${money(d.price)}</span>${q?`<i class="q">${q}</i>`:''}</button>`;
+    }
+    h += `</div>`;
+  }
+  const lines = Object.entries(draft.items).filter(([,q])=>q>0)
+    .map(([id,q]) => ({d:S.menu.find(x=>x.id===id), q})).filter(x=>x.d);
+  const total = lines.reduce((a,l)=>a+l.d.price*l.q,0);
+  h += `<h2>3. Revisa la orden</h2><div class="card">`;
+  h += `<div class="row sb"><b>${draft.table?`Mesa ${draft.table}`:'<span class="muted">Sin mesa elegida</span>'}</b><span class="muted">${lines.reduce((a,l)=>a+l.q,0)} plato(s)</span></div>`;
+  if (!lines.length) h += `<p class="empty">Todavía no hay platos.</p>`;
+  else {
+    h += `<table class="items">`;
+    for (const l of lines){
+      h += `<tr><td>${esc(l.d.name)}<div class="muted">${money(l.d.price)} c/u</div></td>
+        <td class="n"><span class="qty"><button data-minus="${l.d.id}">−</button><b>${l.q}</b><button data-add="${l.d.id}">+</button></span></td>
+        <td class="n"><b>${money(l.d.price*l.q)}</b></td></tr>`;
+    }
+    h += `</table><div class="total"><span>Total</span><span>${money(total)}</span></div>`;
+  }
+  h += `<div style="margin-top:10px"><textarea id="note" rows="2" placeholder="Nota opcional (ej.: sin cebolla, para llevar)">${esc(draft.note)}</textarea></div>`;
+  if (lines.length || draft.table) h += `<div style="margin-top:10px"><button class="btn ghost" id="clearDraft">Borrar y empezar de nuevo</button></div>`;
+  h += `</div>`;
+  view.innerHTML = h;
+
+  bar.hidden = false;
+  const ok = draft.table && lines.length;
+  bar.innerHTML = `<div class="in"><div class="sum">${draft.table?`Mesa ${draft.table}`:'Elige mesa'} · ${lines.reduce((a,l)=>a+l.q,0)} plato(s)<b>${money(total)}</b></div>
+    <button class="btn ok" id="registrar" ${ok?'':'disabled'}>Registrar pedido</button></div>`;
+}
+
+function registrar(){
+  const lines = Object.entries(draft.items).filter(([,q])=>q>0)
+    .map(([id,q]) => { const d=S.menu.find(x=>x.id===id); return d && {name:d.name, price:d.price, qty:q, delivered:0}; })
+    .filter(Boolean);
+  if (!draft.table || !lines.length) return;
+  const num = ordersOfDay().reduce((a,o)=>Math.max(a,o.num),0) + 1;
+  S.orders.push({ id:uid(), num, date:day, table:draft.table, items:lines, note:draft.note.trim(),
+                  status:'pendiente', createdAt:Date.now() });
+  save();
+  const t = draft.table;
+  draft = { table:null, items:{}, note:'' };
+  toast(`Pedido #${num} · Mesa ${t} registrado`);
+  window.scrollTo(0,0);
+  render();
+}
+
+/* ---- Tarjeta de pedido ---- */
+function ordHead(o, extra=''){
+  const tags = {pendiente:'<span class="tag p">Por entregar</span>', por_cobrar:'<span class="tag c">Por cobrar</span>', cobrado:'<span class="tag k">Cobrado</span>'};
+  let m = `Pedido #${o.num} · ${hora(o.createdAt)}`;
+  if (o.deliveredAt) m += `<br>Entregado ${hora(o.deliveredAt)}`;
+  if (o.paidAt) m += `<br>Cobrado ${hora(o.paidAt)}${o.pay?` · ${esc(o.pay)}`:''}`;
+  return `<div class="ord-h"><div><div class="t">Mesa ${o.table}</div>${tags[o.status]} ${extra}</div><div class="m">${m}</div></div>`;
+}
+function itemsTable(o){
+  let h = `<table class="items">`;
+  for (const i of o.items) h += `<tr><td>${i.qty} × ${esc(i.name)}<div class="muted">${money(i.price)} c/u</div></td><td class="n"><b>${money(i.price*i.qty)}</b></td></tr>`;
+  return h + `</table>` + (o.note?`<div class="note">📝 ${esc(o.note)}</div>`:'') +
+    `<div class="total"><span>Total</span><span>${money(totalOf(o))}</span></div>`;
+}
+
+/* ---- Por entregar (checklist) ---- */
+function renderCocina(){
+  const list = byStatus('pendiente').sort((a,b)=>a.createdAt-b.createdAt);
+  let h = `<h2>Pedidos por entregar</h2><p class="muted">Marca cada plato cuando lo lleves a la mesa. Con todo marcado, el pedido pasa a “Por cobrar”.</p>`;
+  if (!list.length) h += `<div class="empty">No hay pedidos por entregar ${day===today()?'hoy':'este día'}.</div>`;
+  for (const o of list){
+    const all = o.items.every(i=>i.delivered>=i.qty);
+    h += `<div class="card">${ordHead(o)}`;
+    o.items.forEach((i,idx) => {
+      for (let k=0; k<i.qty; k++){
+        const done = k < i.delivered;
+        h += `<label class="chk ${done?'done':''}"><input type="checkbox" data-o="${o.id}" data-i="${idx}" data-k="${k}" ${done?'checked':''}>
+          <span class="nm">${esc(i.name)}${i.qty>1?` <span class="muted">(${k+1} de ${i.qty})</span>`:''}</span><span class="muted">${money(i.price)}</span></label>`;
+      }
+    });
+    if (o.note) h += `<div class="note">📝 ${esc(o.note)}</div>`;
+    h += `<div class="total"><span>Total</span><span>${money(totalOf(o))}</span></div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn ghost sm" data-addto="${o.id}">➕ Agregar platos</button>
+        <button class="btn bad sm" data-del="${o.id}">Anular</button>
+        <button class="btn ok" style="flex:1" data-entregar="${o.id}">${all?'✔ Pedido entregado':'Marcar todo entregado'}</button>
+      </div></div>`;
+  }
+  view.innerHTML = h;
+}
+
+/* ---- Por cobrar ---- */
+function filtrosMesa(list){
+  const mesas = [...new Set(list.map(o=>o.table))].sort((a,b)=>a-b);
+  if (filtroMesa && !mesas.includes(filtroMesa)) filtroMesa = 0;
+  let h = `<div class="filters"><button data-fm="0" class="${!filtroMesa?'on':''}">Todas</button>`;
+  for (const m of mesas) h += `<button data-fm="${m}" class="${filtroMesa===m?'on':''}">Mesa ${m}</button>`;
+  return h + `</div>`;
+}
+function renderCobrar(){
+  const all = byStatus('por_cobrar');
+  let h = `<h2>Pedidos por cobrar</h2>`;
+  if (!all.length){ view.innerHTML = h + `<div class="empty">No hay pedidos por cobrar ${day===today()?'hoy':'este día'}.</div>`; return; }
+  h += filtrosMesa(all);
+  const list = all.filter(o=>!filtroMesa || o.table===filtroMesa).sort((a,b)=>a.table-b.table || a.createdAt-b.createdAt);
+  if (filtroMesa){
+    const t = list.reduce((a,o)=>a+totalOf(o),0);
+    h += `<div class="mesa-total"><div><div class="muted">Mesa ${filtroMesa} · ${list.length} pedido(s)</div><b>${money(t)}</b></div>
+      ${list.length>1?`<button class="btn ok sm" data-cobrarmesa="${filtroMesa}">Cobrar toda la mesa</button>`:''}</div>`;
+  } else {
+    h += `<div class="mesa-total"><div><div class="muted">Total pendiente de cobro</div><b>${money(all.reduce((a,o)=>a+totalOf(o),0))}</b></div></div>`;
+  }
+  for (const o of list){
+    h += `<div class="card">${ordHead(o)}${itemsTable(o)}
+      <div class="row" style="margin-top:10px">
+        <button class="btn ghost sm" data-volver="${o.id}">↩ Volver a por entregar</button>
+        <button class="btn ok" style="flex:1" data-cobrar="${o.id}">💵 Cobrado</button>
+      </div></div>`;
+  }
+  view.innerHTML = h;
+}
+
+/* ---- Cobrados ---- */
+function renderCobrados(){
+  const all = byStatus('cobrado');
+  const tot = all.reduce((a,o)=>a+totalOf(o),0);
+  const ef = all.filter(o=>o.pay==='Efectivo').reduce((a,o)=>a+totalOf(o),0);
+  const tr = all.filter(o=>o.pay==='Transferencia').reduce((a,o)=>a+totalOf(o),0);
+  let h = `<h2>Cobrados</h2><div class="stats">
+    <div class="stat"><small>Vendido</small><b>${money(tot)}</b></div>
+    <div class="stat"><small>Pedidos</small><b>${all.length}</b></div>
+    <div class="stat"><small>Efectivo</small><b>${money(ef)}</b></div>
+    <div class="stat"><small>Transferencia</small><b>${money(tr)}</b></div></div>`;
+  if (!all.length){ view.innerHTML = h + `<div class="empty">Aún no hay pedidos cobrados ${day===today()?'hoy':'este día'}.</div>`; return; }
+  h += filtrosMesa(all);
+  const list = all.filter(o=>!filtroMesa || o.table===filtroMesa).sort((a,b)=>b.paidAt-a.paidAt);
+  for (const o of list){
+    h += `<div class="card">${ordHead(o)}${itemsTable(o)}
+      <div class="row" style="margin-top:10px"><button class="btn ghost sm" data-descobrar="${o.id}">↩ Deshacer cobro</button></div></div>`;
+  }
+  h += `<button class="btn ghost" id="csv">⬇ Descargar ventas del día (Excel/CSV)</button>`;
+  view.innerHTML = h;
+}
+
+/* ---- Días ---- */
+function renderDias(){
+  const map = {};
+  for (const o of S.orders){
+    const r = map[o.date] ||= {n:0, cobrado:0, pend:0, platos:0};
+    r.n++; r.platos += platosOf(o);
+    if (o.status==='cobrado') r.cobrado += totalOf(o); else r.pend += totalOf(o);
+  }
+  const dias = Object.keys(map).sort().reverse();
+  let h = `<h2>Pedidos por día</h2><p class="muted">Toca un día para ver sus pedidos. También puedes cambiar de día con la fecha de arriba.</p>`;
+  if (!dias.length) h += `<div class="empty">Todavía no hay pedidos guardados.</div>`;
+  for (const d of dias){
+    const r = map[d];
+    h += `<button class="card" style="width:100%;text-align:left;${d===day?'border-color:var(--brand2)':''}" data-goday="${d}">
+      <div class="row sb"><b>${diaLargo(d)}${d===today()?' · hoy':''}</b><b>${money(r.cobrado)}</b></div>
+      <div class="muted">${r.n} pedido(s) · ${r.platos} plato(s)${r.pend?` · <span style="color:var(--bad)">${money(r.pend)} sin cobrar</span>`:''}</div></button>`;
+  }
+  view.innerHTML = h;
+}
+
+/* ---- Menú ---- */
+function renderMenu(){
+  let h = `<h2>Nombre del restaurante</h2><div class="card"><input id="rn" value="${esc(S.name||'')}" placeholder="Nombre"></div>
+    <h2>Platos y precios</h2><p class="muted">Los cambios de precio valen para los pedidos nuevos; los ya registrados conservan su precio.</p><div class="card">
+    <div class="menu-row muted"><span>Plato</span><span>Precio $</span><span>Categoría</span><span></span></div>`;
+  for (const d of S.menu){
+    h += `<div class="menu-row">
+      <input data-mn="${d.id}" value="${esc(d.name)}">
+      <input data-mp="${d.id}" type="number" step="0.05" min="0" inputmode="decimal" value="${d.price.toFixed(2)}">
+      <input data-mc="${d.id}" value="${esc(d.cat)}" list="cats">
+      <button data-mdel="${d.id}" aria-label="Quitar">✕</button></div>`;
+  }
+  h += `<datalist id="cats">${[...new Set(S.menu.map(d=>d.cat))].map(c=>`<option value="${esc(c)}">`).join('')}</datalist>
+    <button class="btn ghost" id="addDish" style="margin-top:6px">➕ Agregar plato</button></div>
+    <h2>Datos</h2><div class="card"><p class="muted" style="margin-top:0">Los pedidos se guardan en este celular/tablet (no se borran al cerrar la app). Haz una copia de vez en cuando.</p>
+    <div class="row"><button class="btn ghost sm" id="backup">⬇ Copia de seguridad</button>
+    <label class="btn ghost sm" style="display:inline-block;text-align:center">⬆ Restaurar copia<input type="file" id="restore" accept=".json" hidden></label></div></div>`;
+  view.innerHTML = h;
+}
+
+/* ============ Diálogos ============ */
+const dlg = document.getElementById('dlg');
+function cobrarDialog(ids){
+  const os = S.orders.filter(o=>ids.includes(o.id));
+  const tot = os.reduce((a,o)=>a+totalOf(o),0);
+  let pay = 'Efectivo';
+  dlg.innerHTML = `<h3 style="margin:0 0 4px">Cobrar Mesa ${os[0].table}</h3>
+    <div class="muted">${os.length>1?`${os.length} pedidos`:`Pedido #${os[0].num}`}</div>
+    <div class="total" style="font-size:28px"><span>Total</span><span>${money(tot)}</span></div>
+    <div class="pay"><button data-pay="Efectivo" class="on">💵 Efectivo</button><button data-pay="Transferencia">📱 Transferencia</button></div>
+    <div id="vuelto"><label class="muted">Paga con (opcional, para calcular el vuelto)</label>
+    <input type="number" id="recibe" inputmode="decimal" step="0.01" placeholder="Ej.: 20"><div id="vt" style="font-weight:700;margin:6px 0 0"></div></div>
+    <div class="row" style="margin-top:14px"><button class="btn ghost" id="dCancel">Cancelar</button><button class="btn ok" id="dOk">Confirmar cobro</button></div>`;
+  dlg.showModal();
+  dlg.querySelectorAll('[data-pay]').forEach(b => b.onclick = () => {
+    pay = b.dataset.pay;
+    dlg.querySelectorAll('[data-pay]').forEach(x=>x.classList.toggle('on', x===b));
+    dlg.querySelector('#vuelto').hidden = pay !== 'Efectivo';
+  });
+  dlg.querySelector('#recibe').oninput = e => {
+    const v = parseFloat(e.target.value);
+    dlg.querySelector('#vt').textContent = isNaN(v) ? '' : (v>=tot ? `Vuelto: ${money(v-tot)}` : `Faltan ${money(tot-v)}`);
+  };
+  dlg.querySelector('#dCancel').onclick = () => dlg.close();
+  dlg.querySelector('#dOk').onclick = () => {
+    const now = Date.now();
+    os.forEach(o => { o.status='cobrado'; o.paidAt=now; o.pay=pay; });
+    save(); dlg.close(); toast(`Mesa ${os[0].table} cobrada · ${money(tot)}`); render();
+  };
+}
+function agregarDialog(o){
+  const add = {};
+  const paint = () => {
+    let h = `<h3 style="margin:0 0 8px">Agregar a Mesa ${o.table} · #${o.num}</h3><div style="max-height:55vh;overflow:auto">`;
+    for (const d of S.menu){
+      h += `<div class="row sb" style="padding:6px 0;border-bottom:1px dashed var(--line)"><span>${esc(d.name)} <span class="muted">${money(d.price)}</span></span>
+        <span class="qty"><button data-am="${d.id}">−</button><b>${add[d.id]||0}</b><button data-ap="${d.id}">+</button></span></div>`;
+    }
+    h += `</div><div class="row" style="margin-top:12px"><button class="btn ghost" id="aC">Cancelar</button><button class="btn ok" id="aO">Agregar</button></div>`;
+    dlg.innerHTML = h;
+    dlg.querySelectorAll('[data-ap]').forEach(b=>b.onclick=()=>{add[b.dataset.ap]=(add[b.dataset.ap]||0)+1;paint();});
+    dlg.querySelectorAll('[data-am]').forEach(b=>b.onclick=()=>{add[b.dataset.am]=Math.max(0,(add[b.dataset.am]||0)-1);paint();});
+    dlg.querySelector('#aC').onclick=()=>dlg.close();
+    dlg.querySelector('#aO').onclick=()=>{
+      for (const [id,q] of Object.entries(add)) if (q>0){
+        const d = S.menu.find(x=>x.id===id);
+        const ex = o.items.find(i=>i.name===d.name && i.price===d.price);
+        if (ex) ex.qty += q; else o.items.push({name:d.name, price:d.price, qty:q, delivered:0});
+      }
+      save(); dlg.close(); toast('Platos agregados'); render();
+    };
+  };
+  paint(); dlg.showModal();
+}
+
+/* ============ Eventos ============ */
+document.getElementById('tabs').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  tab = b.dataset.t; filtroMesa = 0; window.scrollTo(0,0); render();
+};
+const setDay = d => { day = d; filtroMesa = 0; render(); };
+document.getElementById('dayInput').onchange = e => e.target.value && setDay(e.target.value);
+const shift = n => { const [y,m,d]=day.split('-').map(Number); setDay(ymd(new Date(y,m-1,d+n))); };
+document.getElementById('prevDay').onclick = () => shift(-1);
+document.getElementById('nextDay').onclick = () => shift(1);
+document.getElementById('dayLabel').onclick = () => setDay(today());
+
+const find = id => S.orders.find(o=>o.id===id);
+function onClick(e){
+  const t = e.target.closest('[data-mesa],[data-add],[data-minus],#clearDraft,#registrar,[data-entregar],[data-del],[data-addto],[data-cobrar],[data-cobrarmesa],[data-volver],[data-descobrar],[data-fm],[data-goday],[data-mdel],#addDish,#csv,#backup');
+  if (!t) return;
+  const ds = t.dataset;
+  if (ds.mesa){ draft.table = +ds.mesa; render(); }
+  else if (ds.add){ draft.items[ds.add] = (draft.items[ds.add]||0) + 1; render(); }
+  else if (ds.minus){ draft.items[ds.minus] = Math.max(0,(draft.items[ds.minus]||0) - 1); render(); }
+  else if (t.id==='clearDraft'){ draft = {table:null, items:{}, note:''}; render(); }
+  else if (t.id==='registrar') registrar();
+  else if (ds.entregar){
+    const o = find(ds.entregar);
+    o.items.forEach(i=>i.delivered=i.qty); o.status='por_cobrar'; o.deliveredAt=Date.now();
+    save(); toast(`Mesa ${o.table} entregada → Por cobrar`); render();
+  }
+  else if (ds.del){
+    const o = find(ds.del);
+    if (confirm(`¿Anular el pedido #${o.num} de la Mesa ${o.table}?`)){ S.orders = S.orders.filter(x=>x!==o); save(); render(); }
+  }
+  else if (ds.addto) agregarDialog(find(ds.addto));
+  else if (ds.cobrar) cobrarDialog([ds.cobrar]);
+  else if (ds.cobrarmesa) cobrarDialog(byStatus('por_cobrar').filter(o=>o.table===+ds.cobrarmesa).map(o=>o.id));
+  else if (ds.volver){ const o=find(ds.volver); o.status='pendiente'; delete o.deliveredAt; o.items.forEach(i=>i.delivered=0); save(); render(); }
+  else if (ds.descobrar){ const o=find(ds.descobrar); o.status='por_cobrar'; delete o.paidAt; delete o.pay; save(); toast('Volvió a Por cobrar'); render(); }
+  else if (ds.fm !== undefined){ filtroMesa = +ds.fm; render(); }
+  else if (ds.goday){ day = ds.goday; tab = 'cobrar'; filtroMesa=0; render(); }
+  else if (ds.mdel){
+    const d = S.menu.find(x=>x.id===ds.mdel);
+    if (confirm(`¿Quitar "${d.name}" del menú?`)){ S.menu = S.menu.filter(x=>x!==d); delete draft.items[d.id]; save(); render(); }
+  }
+  else if (t.id==='addDish'){ S.menu.push({id:uid(), cat:'Platos', name:'Nuevo plato', price:0}); save(); render(); }
+  else if (t.id==='csv') descargarCSV();
+  else if (t.id==='backup') descargar(`respaldo-pedidos-${today()}.json`, JSON.stringify(S,null,1), 'application/json');
+}
+view.addEventListener('click', onClick);
+bar.addEventListener('click', onClick);
+
+view.addEventListener('change', e => {
+  const el = e.target, ds = el.dataset;
+  if (ds.o){   // checklist de platos
+    const o = find(ds.o), it = o.items[+ds.i], k = +ds.k;
+    it.delivered = el.checked ? Math.max(it.delivered, k+1) : Math.min(it.delivered, k);
+    save();
+    if (o.items.every(i=>i.delivered>=i.qty)){
+      o.status='por_cobrar'; o.deliveredAt=Date.now(); save();
+      toast(`Mesa ${o.table}: todo entregado → Por cobrar`);
+    }
+    render(); return;
+  }
+  if (el.id==='rn'){ S.name = el.value.trim() || 'Comida Típica'; save(); render(); }
+  const d = S.menu.find(x=>x.id===(ds.mn||ds.mp||ds.mc));
+  if (d){
+    if (ds.mn) d.name = el.value.trim() || d.name;
+    if (ds.mp) d.price = Math.max(0, parseFloat(el.value)||0);
+    if (ds.mc) d.cat = el.value.trim() || 'Platos';
+    save(); toast('Menú guardado'); render();
+  }
+  if (el.id==='restore' && el.files[0]){
+    el.files[0].text().then(txt => {
+      const s = JSON.parse(txt);
+      if (!s.menu || !s.orders) throw 0;
+      if (confirm('Esto reemplaza los datos actuales por los de la copia. ¿Continuar?')){ S = s; save(); render(); toast('Copia restaurada'); }
+    }).catch(()=>alert('Ese archivo no es una copia válida.'));
+  }
+});
+view.addEventListener('input', e => { if (e.target.id==='note') draft.note = e.target.value; });
+
+function descargar(nombre, contenido, tipo){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([contenido],{type:tipo}));
+  a.download = nombre; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+}
+function descargarCSV(){
+  const rows = [['Fecha','Pedido','Mesa','Plato','Cantidad','Precio','Subtotal','Estado','Pago','Hora pedido','Hora cobro']];
+  for (const o of ordersOfDay()) for (const i of o.items)
+    rows.push([o.date, o.num, o.table, i.name, i.qty, i.price.toFixed(2), (i.qty*i.price).toFixed(2), o.status, o.pay||'', hora(o.createdAt), hora(o.paidAt)]);
+  const csv = '\ufeff' + rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(';')).join('\n');
+  descargar(`ventas-${day}.csv`, csv, 'text/csv');
+}
+
+/* Ajuste de la barra de pestañas bajo el encabezado */
+const fixH = () => document.documentElement.style.setProperty('--hh', document.getElementById('hdr').offsetHeight + 'px');
+window.addEventListener('resize', fixH);
+render(); fixH();
+</script>
+</body>
+</html>
