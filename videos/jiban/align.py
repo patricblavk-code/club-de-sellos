@@ -12,7 +12,7 @@ for w in W:
     if ww and (re.match(r'^[.,]\d',w['w']) or w['w']=='%'): ww[-1]={'w':ww[-1]['w']+w['w'],'s':ww[-1]['s'],'e':w['e']}
     else: ww.append(dict(w))
 a=[norm(x) for x in disp]; b=[norm(x['w']) for x in ww]
-b=[{'hivan':'jiban','shivan':'jiban','posgres':'postgresql','recarga':'recargas','cola':'kola','plankton':'plancton','super':'superprofundo','aun':'aun'}.get(x,x) for x in b]
+b=[{'jivan':'jiban','hivan':'jiban','shivan':'jiban','posgres':'postgresql','recarga':'recargas','cola':'kola','plankton':'plancton','super':'superprofundo','aun':'aun'}.get(x,x) for x in b]
 sm=difflib.SequenceMatcher(None,a,b,autojunk=False)
 T=[None]*len(disp)
 for tag,i1,i2,j1,j2 in sm.get_opcodes():
