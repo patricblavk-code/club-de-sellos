@@ -108,6 +108,10 @@
   .menu-row button{height:40px;background:#fbe9e7;color:var(--bad);font-weight:700}
   .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#2b1d14;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;z-index:20;opacity:0;transition:.25s;pointer-events:none}
   .toast.on{opacity:1}
+  /* En Netlify aparece la etiqueta "Powered by Netlify" abajo a la derecha: subimos la barra para que no la tape */
+  .nf .bar{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+  .nf main{margin-bottom:200px}
+  .nf .toast{bottom:170px}
   dialog{border:0;border-radius:16px;padding:16px;width:min(420px,92vw)}
   dialog::backdrop{background:rgba(0,0,0,.4)}
   .pay{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
@@ -677,6 +681,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) naviga
 const fixH = () => document.documentElement.style.setProperty('--hh', document.getElementById('hdr').offsetHeight + 'px');
 window.addEventListener('resize', fixH);
 document.getElementById('logo').src = LOGO;
+if (/netlify\.app$/.test(location.hostname)) document.body.classList.add('nf');
 render(); fixH();
 </script>
 </body>
