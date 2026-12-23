@@ -44,6 +44,7 @@
   .mesa{background:#fff;border:2px solid var(--line);padding:12px 0;font-size:18px;font-weight:700;position:relative}
   .mesa.sel{border-color:var(--brand2);background:#fff1e8;color:var(--brand)}
   .mesa.busy::after{content:"";position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:var(--brand2)}
+  .mesa.addm{border-style:dashed;color:var(--brand2);background:transparent}
   .mesa small{display:block;font-size:11px;font-weight:500;color:var(--muted)}
   .cat{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:14px 2px 6px}
   .platos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
@@ -173,7 +174,7 @@ const IMG = {
 <script>
 /* ============ Datos ============ */
 const KEY = 'pedidos-mayte-v1';
-const MESAS = 12;
+const MESAS_INICIALES = 14;
 
 const MENU_EJEMPLO = [
   {cat:'Especialidades', name:'Guata y lengua', price:5.00, img:'p2'},
@@ -231,9 +232,9 @@ const uid = () => Math.random().toString(36).slice(2,9) + Date.now().toString(36
 function load(){
   try{
     const s = JSON.parse(localStorage.getItem(KEY));
-    if (s && s.menu && s.orders) return s;
+    if (s && s.menu && s.orders){ s.mesas ||= MESAS_INICIALES; return s; }
   }catch(e){}
-  return { name:'Mayte', menu: MENU_EJEMPLO.map(d=>({id:uid(), ...d})), orders: [] };
+  return { name:'Mayte', mesas: MESAS_INICIALES, menu: MENU_EJEMPLO.map(d=>({id:uid(), ...d})), orders: [] };
 }
 let S = load();
 const save = () => localStorage.setItem(KEY, JSON.stringify(S));
@@ -291,9 +292,10 @@ function renderNuevo(){
   const activas = new Set(ordersOfDay().filter(o=>o.status!=='cobrado').map(o=>o.table));
   const cats = [...new Set(S.menu.map(d=>d.cat))];
   let h = `<h2>1. ¿En qué mesa estás?</h2><div class="mesas">`;
-  for (let m=1; m<=MESAS; m++){
+  for (let m=1; m<=S.mesas; m++){
     h += `<button class="mesa ${draft.table===m?'sel':''} ${activas.has(m)?'busy':''}" data-mesa="${m}">${m}<small>${activas.has(m)?'ocupada':'mesa'}</small></button>`;
   }
+  h += `<button class="mesa addm" id="addMesa">＋<small>agregar mesa</small></button>`;
   h += `</div><p class="muted"><span style="color:var(--brand2)">●</span> naranja = la mesa ya tiene un pedido sin cobrar hoy.</p>`;
   h += `<h2>2. Toca los platos que piden</h2>`;
   for (const c of cats){
@@ -465,6 +467,9 @@ function renderDias(){
 /* ---- Menú ---- */
 function renderMenu(){
   let h = `<h2>Nombre del restaurante</h2><div class="card"><input id="rn" value="${esc(S.name||'')}" placeholder="Nombre"></div>
+    <h2>Mesas</h2><div class="card"><div class="row sb"><span>Número de mesas</span>
+      <span class="qty"><button id="menosMesa" aria-label="Quitar mesa">−</button><b style="min-width:28px;text-align:center">${S.mesas}</b><button id="masMesa" aria-label="Agregar mesa">+</button></span></div>
+      <p class="muted" style="margin-bottom:0">Solo se puede quitar la última mesa si no tiene pedidos sin cobrar.</p></div>
     <h2>Platos y precios</h2><p class="muted">Los cambios de precio valen para los pedidos nuevos; los ya registrados conservan su precio.</p><div class="card">
     <div class="menu-row muted"><span>Plato</span><span>Precio $</span><span>Categoría</span><span></span></div>`;
   for (const d of S.menu){
@@ -553,7 +558,7 @@ document.getElementById('dayLabel').onclick = () => setDay(today());
 
 const find = id => S.orders.find(o=>o.id===id);
 function onClick(e){
-  const t = e.target.closest('[data-mesa],[data-add],[data-minus],#clearDraft,#registrar,[data-entregar],[data-del],[data-addto],[data-cobrar],[data-cobrarmesa],[data-volver],[data-descobrar],[data-fm],[data-goday],[data-mdel],#addDish,#csv,#backup,#demo,#wipe');
+  const t = e.target.closest('[data-mesa],[data-add],[data-minus],#clearDraft,#registrar,[data-entregar],[data-del],[data-addto],[data-cobrar],[data-cobrarmesa],[data-volver],[data-descobrar],[data-fm],[data-goday],[data-mdel],#addDish,#csv,#backup,#demo,#wipe,#addMesa,#masMesa,#menosMesa');
   if (!t) return;
   const ds = t.dataset;
   if (ds.mesa){ draft.table = +ds.mesa; render(); }
@@ -584,6 +589,15 @@ function onClick(e){
   else if (t.id==='addDish'){ S.menu.push({id:uid(), cat:'Platos', name:'Nuevo plato', price:0}); save(); render(); }
   else if (t.id==='csv') descargarCSV();
   else if (t.id==='demo') cargarDemo();
+  else if (t.id==='addMesa' || t.id==='masMesa'){
+    if (t.id==='masMesa' || confirm(`¿Agregar la mesa ${S.mesas+1}?`)){ S.mesas++; save(); toast(`Mesa ${S.mesas} agregada`); render(); }
+  }
+  else if (t.id==='menosMesa'){
+    const m = S.mesas;
+    if (m <= 1) return;
+    if (S.orders.some(o=>o.table===m && o.status!=='cobrado')){ alert(`La mesa ${m} tiene pedidos sin cobrar. Cóbralos primero.`); return; }
+    if (confirm(`¿Quitar la mesa ${m}?`)){ S.mesas--; if (draft.table===m) draft.table=null; save(); toast(`Mesa ${m} quitada`); render(); }
+  }
   else if (t.id==='wipe'){ if (confirm('¿Borrar TODOS los pedidos de todos los días? El menú se mantiene.')){ S.orders=[]; save(); toast('Pedidos borrados'); render(); } }
   else if (t.id==='backup') descargar(`respaldo-pedidos-${today()}.json`, JSON.stringify(S,null,1), 'application/json');
 }
