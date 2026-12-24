@@ -44,6 +44,12 @@
   .mesa{background:#fff;border:2px solid var(--line);padding:12px 0;font-size:18px;font-weight:700;position:relative}
   .mesa.sel{border-color:var(--brand2);background:#fff1e8;color:var(--brand)}
   .mesa.busy::after{content:"";position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:var(--brand2)}
+  .mesa.lock{border-color:#bcd0ee;background:#eef3fb;color:#3d6fb6}
+  .mesa.lock small{color:#3d6fb6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
+  .net{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55%}
+  .net.ok{color:var(--ok)} .net.off{color:var(--bad)}
+  .login{max-width:420px;margin:20px auto}
+  .login img{display:block;width:130px;margin:0 auto}
   .mesa.addm{border-style:dashed;color:var(--brand2);background:transparent}
   .mesa small{display:block;font-size:11px;font-weight:500;color:var(--muted)}
   .cat{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:14px 2px 6px}
@@ -133,7 +139,7 @@
       <button id="nextDay" aria-label="Día siguiente">›</button>
     </div>
   </div>
-  <div class="daylabel" id="dayLabel"></div>
+  <div class="row sb" style="margin-top:6px"><div class="daylabel" id="dayLabel" style="margin:0"></div><div class="net" id="net"></div></div>
 </header>
 
 <nav id="tabs">
@@ -176,9 +182,12 @@ const IMG = {
 };
 </script>
 <script>
-/* ============ Datos ============ */
-const KEY = 'pedidos-mayte-v1';
+/* ============ Conexión (Supabase, plan gratis) ============ */
+const SB_URL = 'https://veupptkuxspipmebphxc.supabase.co';
+const SB_KEY = 'sb_publishable_-hb08ClfaVL_WhWlL8xxXA_KDQIOeu6';
+const KEY = 'pedidos-mayte-v2';
 const MESAS_INICIALES = 14;
+const CADA_MS = 4000;          // cada cuánto se pregunta si hay cambios
 
 const MENU_EJEMPLO = [
   {cat:'Especialidades', name:'Guata y lengua', price:5.00, img:'p2'},
@@ -231,14 +240,16 @@ const MENU_EJEMPLO = [
   {cat:'Gaseosas y agua', name:'Agua sin gas', price:0.50},
 ];
 
-const uid = () => Math.random().toString(36).slice(2,9) + Date.now().toString(36).slice(-4);
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() :
+  'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random()*16|0; return (c==='x'?r:(r&3|8)).toString(16); }));
 
 function load(){
   try{
     const s = JSON.parse(localStorage.getItem(KEY));
-    if (s && s.menu && s.orders){ s.mesas ||= MESAS_INICIALES; return s; }
+    if (s && s.menu && s.orders){ s.mesas ||= MESAS_INICIALES; s.queue ||= []; s.locks ||= []; s.ver = 0; return s; }
   }catch(e){}
-  return { name:'Mayte', mesas: MESAS_INICIALES, menu: MENU_EJEMPLO.map(d=>({id:uid(), ...d})), orders: [] };
+  return { name:'Mayte', mesas: MESAS_INICIALES, menu: MENU_EJEMPLO.map(d=>({id:uid(), ...d})),
+           orders: [], queue: [], locks: [], auth: null, ver: 0 };
 }
 let S = load();
 const save = () => localStorage.setItem(KEY, JSON.stringify(S));
@@ -256,14 +267,117 @@ function diaLargo(s){
   const txt = dt.toLocaleDateString('es-EC',{day:'numeric',month:'long',year:'numeric'});
   return `${DIAS[dt.getDay()]} ${txt}`;
 }
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const totalOf = o => o.items.reduce((a,i)=>a + i.price*i.qty, 0);
 const platosOf = o => o.items.reduce((a,i)=>a + i.qty, 0);
 function toast(msg){
   const t = document.getElementById('toast');
   t.textContent = msg; t.classList.add('on');
-  clearTimeout(toast._t); toast._t = setTimeout(()=>t.classList.remove('on'), 1800);
+  clearTimeout(toast._t); toast._t = setTimeout(()=>t.classList.remove('on'), 2200);
 }
+
+/* ============ Servidor ============ */
+let online = navigator.onLine;
+async function rpc(fn, args){
+  let r;
+  try{
+    r = await fetch(`${SB_URL}/rest/v1/rpc/${fn}`, {
+      method:'POST', headers:{ apikey: SB_KEY, 'Content-Type':'application/json' },
+      body: JSON.stringify({ p_clave: S.auth?.clave, ...args }) });
+  }catch(e){ throw {net:true}; }
+  const txt = await r.text();
+  const data = txt ? JSON.parse(txt) : null;
+  if (!r.ok){
+    const msg = (data && data.message) || ('Error ' + r.status);
+    if (/CLAVE_INCORRECTA/.test(msg)) throw {auth:true, msg};
+    if (r.status >= 500 || r.status === 0) throw {net:true, msg};
+    throw {msg};
+  }
+  return data;
+}
+function setOnline(v){
+  online = v; paintNet();
+}
+function paintNet(){
+  const el = document.getElementById('net'); if (!el || !S.auth) return;
+  const n = S.queue.length;
+  el.className = 'net ' + (online ? 'ok' : 'off');
+  el.textContent = online ? `● En línea · ${S.auth.dev}${n?` · enviando ${n}`:''}`
+                          : `● Sin internet · ${S.auth.dev}${n?` · ${n} por enviar`:''}`;
+}
+
+/* Cola: los cambios se guardan aquí y se envían en orden; si no hay internet, esperan. */
+function enqueue(fn, args){
+  if (fn==='guardar_config') S.queue = S.queue.filter(q=>q.fn!=='guardar_config');
+  S.queue.push({fn, args}); save(); paintNet(); setTimeout(sync, 50);
+}
+const act = (o, accion, dato={}) => enqueue('accion', {p_op:uid(), p_id:o.id, p_accion:accion, p_dato:dato});
+const cfgArgs = () => ({p_nombre:S.name, p_mesas:S.mesas, p_menu:S.menu});
+const saveCfg = () => enqueue('guardar_config', cfgArgs());
+
+let syncing = false, lastLock = 0, again = false;
+async function sync(){
+  if (!S.auth) return;
+  if (syncing){ again = true; return; }
+  syncing = true;
+  try{
+    while (S.queue.length){
+      const op = S.queue[0];
+      try{
+        const r = await rpc(op.fn, op.args);
+        if (op.fn==='registrar' && r && r.id && r.id !== op.args.p_id){
+          // El servidor juntó los platos con la cuenta que ya tenía esa mesa
+          const old = op.args.p_id;
+          S.queue.forEach(q => { if (q.args.p_id===old) q.args.p_id = r.id; });
+          S.orders = S.orders.filter(o=>o.id!==old);
+        }
+        if (r && r.ok===false && r.error==='MESA_OCUPADA') toast('No se pudo: esa mesa ya tiene otra cuenta abierta');
+      }catch(e){
+        if (e.net || e.auth) throw e;
+        toast('No se pudo guardar un cambio: ' + e.msg);
+      }
+      S.queue.shift(); save(); paintNet();
+    }
+    if (draft.table && day===today() && Date.now()-lastLock > 60000){
+      lastLock = Date.now();
+      const r = await rpc('tomar_mesa', {p_fecha:day, p_mesa:draft.table, p_dev_id:S.auth.devId, p_dispositivo:S.auth.dev});
+      if (!r.ok){ toast(`La mesa ${draft.table} la tomó ${r.por}`); draft.table = null; }
+    }
+    const st = await rpc('estado', {p_fecha:day, p_ver:S.ver});
+    setOnline(true);
+    if (!S.queue.length) apply(st);
+  }catch(e){
+    if (e.auth){ S.auth = null; save(); toast('La clave del local cambió. Vuelve a entrar.'); render(); }
+    else setOnline(false);
+  }finally{
+    syncing = false;
+    if (again){ again = false; setTimeout(sync, 50); }
+  }
+}
+function apply(st){
+  if (!st || st.v === undefined) return;
+  if (st.v === S.ver && !st.config) return;
+  if (st.config){
+    if (!st.config.menu){ saveCfg(); }          // primera vez: sube el menú de la app
+    else { S.menu = st.config.menu; S.mesas = st.config.mesas; S.name = st.config.name; }
+    S.orders = S.orders.filter(o=>o.date!==day).concat(st.pedidos);
+    S.locks = st.bloqueos;
+    S.locksDay = day;
+  }
+  S.ver = st.v; save(); softRender();
+}
+/* No redibujar mientras alguien escribe */
+let pendingRender = false;
+function softRender(){
+  const a = document.activeElement;
+  if (a && view.contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName)){ pendingRender = true; return; }
+  render();
+}
+document.addEventListener('focusout', () => { if (pendingRender){ pendingRender = false; setTimeout(render, 0); } });
+setInterval(() => { if (!document.hidden) sync(); }, CADA_MS);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); });
+window.addEventListener('online', () => sync());
+window.addEventListener('offline', () => setOnline(false));
 
 /* ============ Estado de la pantalla ============ */
 let day = today();
@@ -273,34 +387,72 @@ let filtroMesa = 0;                               // 0 = todas
 
 const ordersOfDay = () => S.orders.filter(o => o.date === day);
 const byStatus = st => ordersOfDay().filter(o => o.status === st);
+const openOrder = m => ordersOfDay().find(o => o.table===m && o.status!=='cobrado');
+const lockOf = m => (S.locksDay===day && day===today()) ?
+  S.locks.find(b => b.mesa===m && b.dev_id!==S.auth?.devId && (!b.expira || b.expira > Date.now())) : null;
 
 /* ============ Render ============ */
 const view = document.getElementById('view');
 const bar = document.getElementById('bar');
 
 function render(){
+  if (!S.auth) return renderLogin();
+  document.getElementById('tabs').hidden = false;
   document.getElementById('rname').textContent = S.name || 'Mayte';
   document.getElementById('dayInput').value = day;
-  document.getElementById('dayLabel').textContent =
-    diaLargo(day) + (day === today() ? ' · hoy' : '');
+  document.getElementById('dayLabel').textContent = diaLargo(day) + (day === today() ? ' · hoy' : '');
   document.getElementById('bCocina').textContent = byStatus('pendiente').length;
   document.getElementById('bCobrar').textContent = byStatus('por_cobrar').length;
   document.getElementById('bCobrados').textContent = byStatus('cobrado').length;
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
   bar.hidden = true;
+  paintNet();
   ({nuevo:renderNuevo, cocina:renderCocina, cobrar:renderCobrar, cobrados:renderCobrados, dias:renderDias, menu:renderMenu})[tab]();
+}
+
+/* ---- Entrada (una vez por celular) ---- */
+function renderLogin(){
+  document.getElementById('tabs').hidden = true; bar.hidden = true;
+  document.getElementById('net').textContent = '';
+  view.innerHTML = `<div class="card login"><img src="${LOGO}" alt="Mayte">
+    <h2 style="text-align:center">Conectar este celular</h2>
+    <p class="muted">Todos los celulares del local usan la misma clave y ven los mismos pedidos al instante. Se hace una sola vez y necesita internet.</p>
+    <label class="muted">Clave del local</label><input id="lClave" type="password" autocomplete="current-password">
+    <label class="muted" style="display:block;margin-top:10px">¿Quién usa este celular?</label>
+    <input id="lDev" placeholder="Ej.: Mesero 1, Ana, Caja" value="${esc(S.lastDev||'')}">
+    <button class="btn ok" id="lGo" style="margin-top:14px">Entrar</button>
+    <p class="muted" id="lErr" style="color:var(--bad)"></p></div>`;
+}
+async function login(){
+  const clave = document.getElementById('lClave').value.trim();
+  const dev = document.getElementById('lDev').value.trim();
+  const err = document.getElementById('lErr');
+  if (!clave || !dev){ err.textContent = 'Escribe la clave y el nombre.'; return; }
+  err.textContent = 'Conectando…';
+  try{
+    S.auth = {clave, dev, devId: uid()};
+    S.ver = 0;
+    const st = await rpc('estado', {p_fecha:day, p_ver:0});
+    S.lastDev = dev; save(); setOnline(true); apply(st); render();
+    toast(`Conectado como ${dev}`);
+  }catch(e){
+    S.auth = null;
+    err.textContent = e.auth ? 'Clave incorrecta.' : e.net ? 'Sin internet. La primera vez necesitas conexión.' : ('Error: ' + e.msg);
+  }
 }
 
 /* ---- Nuevo pedido ---- */
 function renderNuevo(){
-  const activas = new Set(ordersOfDay().filter(o=>o.status!=='cobrado').map(o=>o.table));
   const cats = [...new Set(S.menu.map(d=>d.cat))];
   let h = `<h2>1. ¿En qué mesa estás?</h2><div class="mesas">`;
   for (let m=1; m<=S.mesas; m++){
-    h += `<button class="mesa ${draft.table===m?'sel':''} ${activas.has(m)?'busy':''}" data-mesa="${m}">${m}<small>${activas.has(m)?'ocupada':'mesa'}</small></button>`;
+    const lk = lockOf(m), op = openOrder(m);
+    let cls = draft.table===m ? 'sel' : lk ? 'lock' : op ? 'busy' : '';
+    let sub = draft.table===m ? (op ? 'agregando' : 'tú') : lk ? esc(lk.device) : op ? 'ocupada' : 'mesa';
+    h += `<button class="mesa ${cls}" data-mesa="${m}">${m}<small>${sub}</small></button>`;
   }
   h += `<button class="mesa addm" id="addMesa">＋<small>agregar mesa</small></button>`;
-  h += `</div><p class="muted"><span style="color:var(--brand2)">●</span> naranja = la mesa ya tiene un pedido sin cobrar hoy.</p>`;
+  h += `</div><p class="muted"><span style="color:var(--brand2)">●</span> ocupada = ya tiene cuenta abierta (lo nuevo se suma a esa cuenta) · <span style="color:#3d6fb6">●</span> otro celular está tomando el pedido.</p>`;
   h += `<h2>2. Toca los platos que piden</h2>`;
   for (const c of cats){
     const mini = !S.menu.some(x=>x.cat===c && x.img);
@@ -312,11 +464,12 @@ function renderNuevo(){
     }
     h += `</div>`;
   }
-  const lines = Object.entries(draft.items).filter(([,q])=>q>0)
-    .map(([id,q]) => ({d:S.menu.find(x=>x.id===id), q})).filter(x=>x.d);
+  const lines = draftLines();
   const total = lines.reduce((a,l)=>a+l.d.price*l.q,0);
+  const op = draft.table && openOrder(draft.table);
   h += `<h2>3. Revisa la orden</h2><div class="card">`;
   h += `<div class="row sb"><b>${draft.table?`Mesa ${draft.table}`:'<span class="muted">Sin mesa elegida</span>'}</b><span class="muted">${lines.reduce((a,l)=>a+l.q,0)} plato(s)</span></div>`;
+  if (op) h += `<div class="note">ℹ️ Esta mesa ya tiene una cuenta de ${money(totalOf(op))}${op.device?` (la abrió ${esc(op.device)})`:''}. Lo que elijas se suma a esa cuenta.</div>`;
   if (!lines.length) h += `<p class="empty">Todavía no hay platos.</p>`;
   else {
     h += `<table class="items">`;
@@ -335,21 +488,49 @@ function renderNuevo(){
   bar.hidden = false;
   const ok = draft.table && lines.length;
   bar.innerHTML = `<div class="in"><div class="sum">${draft.table?`Mesa ${draft.table}`:'Elige mesa'} · ${lines.reduce((a,l)=>a+l.q,0)} plato(s)<b>${money(total)}</b></div>
-    <button class="btn ok" id="registrar" ${ok?'':'disabled'}>Registrar pedido</button></div>`;
+    <button class="btn ok" id="registrar" ${ok?'':'disabled'}>${op?'Agregar a la cuenta':'Registrar pedido'}</button></div>`;
+}
+const draftLines = () => Object.entries(draft.items).filter(([,q])=>q>0)
+  .map(([id,q]) => ({d:S.menu.find(x=>x.id===id), q})).filter(x=>x.d);
+
+async function elegirMesa(m){
+  if (draft.table === m) return;
+  const lk = lockOf(m);
+  if (lk){ toast(`La mesa ${m} la está atendiendo ${lk.device}`); return; }
+  const op = openOrder(m);
+  if (op && !confirm(`La mesa ${m} ya tiene un pedido abierto${op.device?` (lo tomó ${op.device})`:''}.\nLo que elijas se sumará a esa misma cuenta. ¿Continuar?`)) return;
+  soltar();
+  draft.table = m; render();
+  if (day !== today()) return;
+  try{
+    const r = await rpc('tomar_mesa', {p_fecha:day, p_mesa:m, p_dev_id:S.auth.devId, p_dispositivo:S.auth.dev});
+    lastLock = Date.now(); setOnline(true);
+    if (!r.ok && draft.table===m){ draft.table = null; toast(`La mesa ${m} la está atendiendo ${r.por}`); render(); }
+  }catch(e){ if (e.net) setOnline(false); }   // sin internet: se permite igual
+}
+function soltar(){
+  if (!draft.table || day!==today()) return;
+  rpc('soltar_mesa', {p_fecha:day, p_mesa:draft.table, p_dev_id:S.auth.devId}).catch(()=>{});
 }
 
 function registrar(){
-  const lines = Object.entries(draft.items).filter(([,q])=>q>0)
-    .map(([id,q]) => { const d=S.menu.find(x=>x.id===id); return d && {name:d.name, price:d.price, qty:q, delivered:0}; })
-    .filter(Boolean);
-  if (!draft.table || !lines.length) return;
-  const num = ordersOfDay().reduce((a,o)=>Math.max(a,o.num),0) + 1;
-  S.orders.push({ id:uid(), num, date:day, table:draft.table, items:lines, note:draft.note.trim(),
-                  status:'pendiente', createdAt:Date.now() });
-  save();
-  const t = draft.table;
+  const items = draftLines().map(l => ({name:l.d.name, price:l.d.price, qty:l.q, delivered:0}));
+  if (!draft.table || !items.length) return;
+  const t = draft.table, op = openOrder(t), note = draft.note.trim();
+  if (op){   // se suma a la cuenta abierta de la mesa
+    for (const it of items){
+      const ex = op.items.find(i=>i.name===it.name && i.price===it.price);
+      if (ex) ex.qty += it.qty; else op.items.push(it);
+    }
+    if (note) op.note = op.note ? `${op.note} · ${note}` : note;
+    op.status = 'pendiente'; delete op.deliveredAt;
+  } else {
+    S.orders.push({ id:uid(), num:null, date:day, table:t, items, note, status:'pendiente', createdAt:Date.now(), device:S.auth.dev });
+  }
+  const id = op ? op.id : S.orders[S.orders.length-1].id;
+  enqueue('registrar', {p_op:uid(), p_id:id, p_fecha:day, p_mesa:t, p_items:items, p_nota:note, p_dispositivo:S.auth.dev});
   draft = { table:null, items:{}, note:'' };
-  toast(`Pedido #${num} · Mesa ${t} registrado`);
+  toast(op ? `Mesa ${t}: platos agregados a la cuenta` : `Pedido de la Mesa ${t} registrado`);
   window.scrollTo(0,0);
   render();
 }
@@ -357,7 +538,8 @@ function registrar(){
 /* ---- Tarjeta de pedido ---- */
 function ordHead(o, extra=''){
   const tags = {pendiente:'<span class="tag p">Por entregar</span>', por_cobrar:'<span class="tag c">Por cobrar</span>', cobrado:'<span class="tag k">Cobrado</span>'};
-  let m = `Pedido #${o.num} · ${hora(o.createdAt)}`;
+  let m = `${o.num?`Pedido #${o.num}`:'Pedido (enviando…)'} · ${hora(o.createdAt)}`;
+  if (o.device) m += `<br>Tomó: ${esc(o.device)}`;
   if (o.deliveredAt) m += `<br>Entregado ${hora(o.deliveredAt)}`;
   if (o.paidAt) m += `<br>Cobrado ${hora(o.paidAt)}${o.pay?` · ${esc(o.pay)}`:''}`;
   return `<div class="ord-h"><div><div class="t">Mesa ${o.table}</div>${tags[o.status]} ${extra}</div><div class="m">${m}</div></div>`;
@@ -449,46 +631,54 @@ function renderCobrados(){
 }
 
 /* ---- Días ---- */
+let diasCache = null;
+async function cargarDias(){
+  try{ diasCache = await rpc('dias', {}); setOnline(true); }
+  catch(e){ if (e.net) setOnline(false); }
+  if (tab==='dias') render();
+}
 function renderDias(){
-  const map = {};
-  for (const o of S.orders){
-    const r = map[o.date] ||= {n:0, cobrado:0, pend:0, platos:0};
-    r.n++; r.platos += platosOf(o);
-    if (o.status==='cobrado') r.cobrado += totalOf(o); else r.pend += totalOf(o);
-  }
-  const dias = Object.keys(map).sort().reverse();
   let h = `<h2>Pedidos por día</h2><p class="muted">Toca un día para ver sus pedidos. También puedes cambiar de día con la fecha de arriba.</p>`;
-  if (!dias.length) h += `<div class="empty">Todavía no hay pedidos guardados.</div>`;
-  for (const d of dias){
-    const r = map[d];
-    h += `<button class="card" style="width:100%;text-align:left;${d===day?'border-color:var(--brand2)':''}" data-goday="${d}">
-      <div class="row sb"><b>${diaLargo(d)}${d===today()?' · hoy':''}</b><b>${money(r.cobrado)}</b></div>
-      <div class="muted">${r.n} pedido(s) · ${r.platos} plato(s)${r.pend?` · <span style="color:var(--bad)">${money(r.pend)} sin cobrar</span>`:''}</div></button>`;
+  if (!diasCache){
+    h += `<div class="empty">${online?'Cargando…':'Se necesita internet para ver el historial.'}</div>`;
+    view.innerHTML = h; if (online) cargarDias(); return;
   }
+  if (!diasCache.length) h += `<div class="empty">Todavía no hay pedidos guardados.</div>`;
+  for (const r of diasCache){
+    const d = r.date;
+    h += `<button class="card" style="width:100%;text-align:left;${d===day?'border-color:var(--brand2)':''}" data-goday="${d}">
+      <div class="row sb"><b>${diaLargo(d)}${d===today()?' · hoy':''}</b><b>${money(+r.cobrado)}</b></div>
+      <div class="muted">${r.n} pedido(s) · ${r.platos} plato(s)${+r.pend?` · <span style="color:var(--bad)">${money(+r.pend)} sin cobrar</span>`:''}</div></button>`;
+  }
+  h += `<button class="btn ghost" id="refDias">↻ Actualizar</button>`;
   view.innerHTML = h;
 }
 
-/* ---- Menú ---- */
+/* ---- Menú y ajustes ---- */
 function renderMenu(){
-  let h = `<h2>Nombre del restaurante</h2><div class="card"><input id="rn" value="${esc(S.name||'')}" placeholder="Nombre"></div>
+  let h = `<h2>Este celular</h2><div class="card">
+      <label class="muted">Nombre de quien lo usa (sale en cada pedido que toma)</label>
+      <input id="devName" value="${esc(S.auth.dev)}">
+      <div class="row" style="margin-top:10px"><button class="btn ghost sm" id="logout">Desconectar este celular</button></div></div>
+    <h2>Nombre del restaurante</h2><div class="card"><input id="rn" value="${esc(S.name||'')}" placeholder="Nombre"></div>
     <h2>Mesas</h2><div class="card"><div class="row sb"><span>Número de mesas</span>
       <span class="qty"><button id="menosMesa" aria-label="Quitar mesa">−</button><b style="min-width:28px;text-align:center">${S.mesas}</b><button id="masMesa" aria-label="Agregar mesa">+</button></span></div>
-      <p class="muted" style="margin-bottom:0">Solo se puede quitar la última mesa si no tiene pedidos sin cobrar.</p></div>
-    <h2>Platos y precios</h2><p class="muted">Los cambios de precio valen para los pedidos nuevos; los ya registrados conservan su precio.</p><div class="card">
+      <p class="muted" style="margin-bottom:0">Solo se puede quitar la última mesa si no tiene pedidos sin cobrar. El cambio llega a todos los celulares.</p></div>
+    <h2>Platos y precios</h2><p class="muted">Los cambios llegan a todos los celulares. Los pedidos ya registrados conservan su precio.</p><div class="card">
     <div class="menu-row muted"><span>Plato</span><span>Precio $</span><span>Categoría</span><span></span></div>`;
   for (const d of S.menu){
     h += `<div class="menu-row">
       <input data-mn="${d.id}" value="${esc(d.name)}">
-      <input data-mp="${d.id}" type="number" step="0.05" min="0" inputmode="decimal" value="${d.price.toFixed(2)}">
+      <input data-mp="${d.id}" type="number" step="0.05" min="0" inputmode="decimal" value="${(+d.price).toFixed(2)}">
       <input data-mc="${d.id}" value="${esc(d.cat)}" list="cats">
       <button data-mdel="${d.id}" aria-label="Quitar">✕</button></div>`;
   }
   h += `<datalist id="cats">${[...new Set(S.menu.map(d=>d.cat))].map(c=>`<option value="${esc(c)}">`).join('')}</datalist>
     <button class="btn ghost" id="addDish" style="margin-top:6px">➕ Agregar plato</button></div>
-    <h2>Datos</h2><div class="card"><p class="muted" style="margin-top:0">Los pedidos se guardan en este celular/tablet (no se borran al cerrar la app). Haz una copia de vez en cuando.</p>
-    <div class="row"><button class="btn ghost sm" id="backup">⬇ Copia de seguridad</button>
-    <label class="btn ghost sm" style="display:inline-block;text-align:center">⬆ Restaurar copia<input type="file" id="restore" accept=".json" hidden></label></div></div>
-    <h2>Simulación</h2><div class="card"><p class="muted" style="margin-top:0">Para mostrar la app: llena el día de hoy con pedidos de ejemplo, y luego bórralos antes de empezar a trabajar de verdad.</p>
+    <h2>Clave del local</h2><div class="card"><p class="muted" style="margin-top:0">Cámbiala para que solo el personal pueda entrar. Los demás celulares tendrán que volver a entrar con la nueva clave.</p>
+      <input id="newKey" type="password" placeholder="Nueva clave (mínimo 6 caracteres)" autocomplete="new-password">
+      <button class="btn ghost sm" id="chKey" style="margin-top:8px">Cambiar clave</button></div>
+    <h2>Simulación</h2><div class="card"><p class="muted" style="margin-top:0">Para mostrar la app: llena el día con pedidos de ejemplo, y luego bórralos antes de empezar a trabajar de verdad.</p>
     <div class="row"><button class="btn ghost sm" id="demo">🧪 Cargar pedidos de ejemplo</button><button class="btn bad sm" id="wipe">🗑 Borrar todos los pedidos</button></div></div>`;
   view.innerHTML = h;
 }
@@ -497,10 +687,11 @@ function renderMenu(){
 const dlg = document.getElementById('dlg');
 function cobrarDialog(ids){
   const os = S.orders.filter(o=>ids.includes(o.id));
+  if (!os.length) return;
   const tot = os.reduce((a,o)=>a+totalOf(o),0);
   let pay = 'Efectivo';
   dlg.innerHTML = `<h3 style="margin:0 0 4px">Cobrar Mesa ${os[0].table}</h3>
-    <div class="muted">${os.length>1?`${os.length} pedidos`:`Pedido #${os[0].num}`}</div>
+    <div class="muted">${os.length>1?`${os.length} pedidos`:(os[0].num?`Pedido #${os[0].num}`:'')}</div>
     <div class="total" style="font-size:28px"><span>Total</span><span>${money(tot)}</span></div>
     <div class="pay"><button data-pay="Efectivo" class="on">💵 Efectivo</button><button data-pay="Transferencia">📱 Transferencia</button></div>
     <div id="vuelto"><label class="muted">Paga con (opcional, para calcular el vuelto)</label>
@@ -519,14 +710,14 @@ function cobrarDialog(ids){
   dlg.querySelector('#dCancel').onclick = () => dlg.close();
   dlg.querySelector('#dOk').onclick = () => {
     const now = Date.now();
-    os.forEach(o => { o.status='cobrado'; o.paidAt=now; o.pay=pay; });
+    os.forEach(o => { o.status='cobrado'; o.paidAt=now; o.pay=pay; act(o, 'cobrar', {pago:pay}); });
     save(); dlg.close(); toast(`Mesa ${os[0].table} cobrada · ${money(tot)}`); render();
   };
 }
 function agregarDialog(o){
   const add = {};
   const paint = () => {
-    let h = `<h3 style="margin:0 0 8px">Agregar a Mesa ${o.table} · #${o.num}</h3><div style="max-height:55vh;overflow:auto">`;
+    let h = `<h3 style="margin:0 0 8px">Agregar a Mesa ${o.table}${o.num?` · #${o.num}`:''}</h3><div style="max-height:55vh;overflow:auto">`;
     for (const d of S.menu){
       h += `<div class="row sb" style="padding:6px 0;border-bottom:1px dashed var(--line)"><span>${esc(d.name)} <span class="muted">${money(d.price)}</span></span>
         <span class="qty"><button data-am="${d.id}">−</button><b>${add[d.id]||0}</b><button data-ap="${d.id}">+</button></span></div>`;
@@ -537,11 +728,14 @@ function agregarDialog(o){
     dlg.querySelectorAll('[data-am]').forEach(b=>b.onclick=()=>{add[b.dataset.am]=Math.max(0,(add[b.dataset.am]||0)-1);paint();});
     dlg.querySelector('#aC').onclick=()=>dlg.close();
     dlg.querySelector('#aO').onclick=()=>{
+      const items = [];
       for (const [id,q] of Object.entries(add)) if (q>0){
         const d = S.menu.find(x=>x.id===id);
+        items.push({name:d.name, price:d.price, qty:q, delivered:0});
         const ex = o.items.find(i=>i.name===d.name && i.price===d.price);
         if (ex) ex.qty += q; else o.items.push({name:d.name, price:d.price, qty:q, delivered:0});
       }
+      if (items.length) act(o, 'agregar', {items});
       save(); dlg.close(); toast('Platos agregados'); render();
     };
   };
@@ -551,9 +745,9 @@ function agregarDialog(o){
 /* ============ Eventos ============ */
 document.getElementById('tabs').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
-  tab = b.dataset.t; filtroMesa = 0; window.scrollTo(0,0); render();
+  tab = b.dataset.t; filtroMesa = 0; if (tab==='dias') diasCache = null; window.scrollTo(0,0); render();
 };
-const setDay = d => { day = d; filtroMesa = 0; render(); };
+const setDay = d => { soltar(); draft.table = null; day = d; filtroMesa = 0; S.ver = 0; render(); sync(); };
 document.getElementById('dayInput').onchange = e => e.target.value && setDay(e.target.value);
 const shift = n => { const [y,m,d]=day.split('-').map(Number); setDay(ymd(new Date(y,m-1,d+n))); };
 document.getElementById('prevDay').onclick = () => shift(-1);
@@ -561,82 +755,105 @@ document.getElementById('nextDay').onclick = () => shift(1);
 document.getElementById('dayLabel').onclick = () => setDay(today());
 
 const find = id => S.orders.find(o=>o.id===id);
+const SEL = '[data-mesa],[data-add],[data-minus],#clearDraft,#registrar,[data-entregar],[data-del],[data-addto],[data-cobrar],[data-cobrarmesa],[data-volver],[data-descobrar],[data-fm],[data-goday],[data-mdel],#addDish,#csv,#demo,#wipe,#addMesa,#masMesa,#menosMesa,#lGo,#logout,#chKey,#refDias';
 function onClick(e){
-  const t = e.target.closest('[data-mesa],[data-add],[data-minus],#clearDraft,#registrar,[data-entregar],[data-del],[data-addto],[data-cobrar],[data-cobrarmesa],[data-volver],[data-descobrar],[data-fm],[data-goday],[data-mdel],#addDish,#csv,#backup,#demo,#wipe,#addMesa,#masMesa,#menosMesa');
+  const t = e.target.closest(SEL);
   if (!t) return;
   const ds = t.dataset;
-  if (ds.mesa){ draft.table = +ds.mesa; render(); }
+  if (t.id==='lGo') return login();
+  if (ds.mesa) elegirMesa(+ds.mesa);
   else if (ds.add){ draft.items[ds.add] = (draft.items[ds.add]||0) + 1; render(); }
   else if (ds.minus){ draft.items[ds.minus] = Math.max(0,(draft.items[ds.minus]||0) - 1); render(); }
-  else if (t.id==='clearDraft'){ draft = {table:null, items:{}, note:''}; render(); }
+  else if (t.id==='clearDraft'){ soltar(); draft = {table:null, items:{}, note:''}; render(); }
   else if (t.id==='registrar') registrar();
   else if (ds.entregar){
-    const o = find(ds.entregar);
+    const o = find(ds.entregar); if (!o) return;
     o.items.forEach(i=>i.delivered=i.qty); o.status='por_cobrar'; o.deliveredAt=Date.now();
-    save(); toast(`Mesa ${o.table} entregada → Por cobrar`); render();
+    act(o, 'entregar_todo'); toast(`Mesa ${o.table} entregada → Por cobrar`); render();
   }
   else if (ds.del){
-    const o = find(ds.del);
-    if (confirm(`¿Anular el pedido #${o.num} de la Mesa ${o.table}?`)){ S.orders = S.orders.filter(x=>x!==o); save(); render(); }
+    const o = find(ds.del); if (!o) return;
+    if (confirm(`¿Anular el pedido de la Mesa ${o.table}?`)){ S.orders = S.orders.filter(x=>x!==o); act(o, 'anular'); render(); }
   }
-  else if (ds.addto) agregarDialog(find(ds.addto));
+  else if (ds.addto){ const o = find(ds.addto); if (o) agregarDialog(o); }
   else if (ds.cobrar) cobrarDialog([ds.cobrar]);
   else if (ds.cobrarmesa) cobrarDialog(byStatus('por_cobrar').filter(o=>o.table===+ds.cobrarmesa).map(o=>o.id));
-  else if (ds.volver){ const o=find(ds.volver); o.status='pendiente'; delete o.deliveredAt; o.items.forEach(i=>i.delivered=0); save(); render(); }
-  else if (ds.descobrar){ const o=find(ds.descobrar); o.status='por_cobrar'; delete o.paidAt; delete o.pay; save(); toast('Volvió a Por cobrar'); render(); }
+  else if (ds.volver){ const o=find(ds.volver); if (!o) return; o.status='pendiente'; delete o.deliveredAt; o.items.forEach(i=>i.delivered=0); act(o,'volver'); render(); }
+  else if (ds.descobrar){
+    const o=find(ds.descobrar); if (!o) return;
+    if (openOrder(o.table)){ alert(`La mesa ${o.table} ya tiene otra cuenta abierta. Cóbrala o anúlala primero.`); return; }
+    o.status='por_cobrar'; delete o.paidAt; delete o.pay; act(o,'descobrar'); toast('Volvió a Por cobrar'); render();
+  }
   else if (ds.fm !== undefined){ filtroMesa = +ds.fm; render(); }
-  else if (ds.goday){ day = ds.goday; tab = 'cobrar'; filtroMesa=0; render(); }
+  else if (ds.goday){ tab = 'cobrar'; setDay(ds.goday); }
+  else if (t.id==='refDias'){ diasCache = null; render(); }
   else if (ds.mdel){
     const d = S.menu.find(x=>x.id===ds.mdel);
-    if (confirm(`¿Quitar "${d.name}" del menú?`)){ S.menu = S.menu.filter(x=>x!==d); delete draft.items[d.id]; save(); render(); }
+    if (confirm(`¿Quitar "${d.name}" del menú?`)){ S.menu = S.menu.filter(x=>x!==d); delete draft.items[d.id]; saveCfg(); render(); }
   }
-  else if (t.id==='addDish'){ S.menu.push({id:uid(), cat:'Platos', name:'Nuevo plato', price:0}); save(); render(); }
+  else if (t.id==='addDish'){ S.menu.push({id:uid(), cat:'Platos', name:'Nuevo plato', price:0}); saveCfg(); render(); }
   else if (t.id==='csv') descargarCSV();
   else if (t.id==='demo') cargarDemo();
+  else if (t.id==='wipe') borrarTodo();
   else if (t.id==='addMesa' || t.id==='masMesa'){
-    if (t.id==='masMesa' || confirm(`¿Agregar la mesa ${S.mesas+1}?`)){ S.mesas++; save(); toast(`Mesa ${S.mesas} agregada`); render(); }
+    if (t.id==='masMesa' || confirm(`¿Agregar la mesa ${S.mesas+1}?`)){ S.mesas++; saveCfg(); toast(`Mesa ${S.mesas} agregada`); render(); }
   }
   else if (t.id==='menosMesa'){
     const m = S.mesas;
     if (m <= 1) return;
-    if (S.orders.some(o=>o.table===m && o.status!=='cobrado')){ alert(`La mesa ${m} tiene pedidos sin cobrar. Cóbralos primero.`); return; }
-    if (confirm(`¿Quitar la mesa ${m}?`)){ S.mesas--; if (draft.table===m) draft.table=null; save(); toast(`Mesa ${m} quitada`); render(); }
+    if (openOrder(m)){ alert(`La mesa ${m} tiene pedidos sin cobrar. Cóbralos primero.`); return; }
+    if (confirm(`¿Quitar la mesa ${m}?`)){ S.mesas--; if (draft.table===m) draft.table=null; saveCfg(); toast(`Mesa ${m} quitada`); render(); }
   }
-  else if (t.id==='wipe'){ if (confirm('¿Borrar TODOS los pedidos de todos los días? El menú se mantiene.')){ S.orders=[]; save(); toast('Pedidos borrados'); render(); } }
-  else if (t.id==='backup') descargar(`respaldo-pedidos-${today()}.json`, JSON.stringify(S,null,1), 'application/json');
+  else if (t.id==='logout'){
+    if (S.queue.length && !confirm(`Hay ${S.queue.length} cambio(s) sin enviar por falta de internet. Si desconectas se pierden. ¿Desconectar igual?`)) return;
+    soltar(); S.auth = null; S.queue = []; S.orders = []; save(); render();
+  }
+  else if (t.id==='chKey') cambiarClave();
 }
 view.addEventListener('click', onClick);
 bar.addEventListener('click', onClick);
+view.addEventListener('keydown', e => { if (e.key==='Enter' && (e.target.id==='lClave' || e.target.id==='lDev')) login(); });
 
 view.addEventListener('change', e => {
   const el = e.target, ds = el.dataset;
   if (ds.o){   // checklist de platos
-    const o = find(ds.o), it = o.items[+ds.i], k = +ds.k;
+    const o = find(ds.o); if (!o) return;
+    const i = +ds.i, it = o.items[i], k = +ds.k;
     it.delivered = el.checked ? Math.max(it.delivered, k+1) : Math.min(it.delivered, k);
-    save();
-    if (o.items.every(i=>i.delivered>=i.qty)){
-      o.status='por_cobrar'; o.deliveredAt=Date.now(); save();
+    act(o, 'marcar', {i, delivered: it.delivered});
+    if (o.items.every(x=>x.delivered>=x.qty)){
+      o.status='por_cobrar'; o.deliveredAt=Date.now();
       toast(`Mesa ${o.table}: todo entregado → Por cobrar`);
     }
-    render(); return;
+    save(); render(); return;
   }
-  if (el.id==='rn'){ S.name = el.value.trim() || 'Mayte'; save(); render(); }
+  if (el.id==='rn'){ S.name = el.value.trim() || 'Mayte'; saveCfg(); render(); }
+  if (el.id==='devName'){ const v = el.value.trim(); if (v){ S.auth.dev = v; S.lastDev = v; save(); toast('Nombre guardado'); render(); } }
   const d = S.menu.find(x=>x.id===(ds.mn||ds.mp||ds.mc));
   if (d){
     if (ds.mn) d.name = el.value.trim() || d.name;
     if (ds.mp) d.price = Math.max(0, parseFloat(el.value)||0);
     if (ds.mc) d.cat = el.value.trim() || 'Platos';
-    save(); toast('Menú guardado'); render();
-  }
-  if (el.id==='restore' && el.files[0]){
-    el.files[0].text().then(txt => {
-      const s = JSON.parse(txt);
-      if (!s.menu || !s.orders) throw 0;
-      if (confirm('Esto reemplaza los datos actuales por los de la copia. ¿Continuar?')){ S = s; save(); render(); toast('Copia restaurada'); }
-    }).catch(()=>alert('Ese archivo no es una copia válida.'));
+    saveCfg(); toast('Menú guardado'); render();
   }
 });
 view.addEventListener('input', e => { if (e.target.id==='note') draft.note = e.target.value; });
+
+async function cambiarClave(){
+  const v = document.getElementById('newKey').value.trim();
+  if (v.length < 6){ alert('La clave debe tener al menos 6 caracteres.'); return; }
+  try{
+    await rpc('cambiar_clave', {p_nueva:v});
+    S.auth.clave = v; save(); toast('Clave cambiada. Úsala en los otros celulares.'); render();
+  }catch(e){ alert(e.net ? 'Se necesita internet para cambiar la clave.' : 'No se pudo: ' + e.msg); }
+}
+async function borrarTodo(){
+  if (!confirm('¿Borrar TODOS los pedidos de todos los días, en todos los celulares? El menú se mantiene.')) return;
+  try{
+    await rpc('borrar_pedidos', {});
+    S.orders = []; S.queue = S.queue.filter(q=>q.fn==='guardar_config'); S.ver = 0; save(); toast('Pedidos borrados'); render(); sync();
+  }catch(e){ alert(e.net ? 'Se necesita internet para borrar.' : 'No se pudo: ' + e.msg); }
+}
 
 function descargar(nombre, contenido, tipo){
   const a = document.createElement('a');
@@ -644,9 +861,9 @@ function descargar(nombre, contenido, tipo){
   a.download = nombre; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
 }
 function descargarCSV(){
-  const rows = [['Fecha','Pedido','Mesa','Plato','Cantidad','Precio','Subtotal','Estado','Pago','Hora pedido','Hora cobro']];
+  const rows = [['Fecha','Pedido','Mesa','Plato','Cantidad','Precio','Subtotal','Estado','Pago','Tomó','Hora pedido','Hora cobro']];
   for (const o of ordersOfDay()) for (const i of o.items)
-    rows.push([o.date, o.num, o.table, i.name, i.qty, i.price.toFixed(2), (i.qty*i.price).toFixed(2), o.status, o.pay||'', hora(o.createdAt), hora(o.paidAt)]);
+    rows.push([o.date, o.num||'', o.table, i.name, i.qty, (+i.price).toFixed(2), (i.qty*i.price).toFixed(2), o.status, o.pay||'', o.device||'', hora(o.createdAt), hora(o.paidAt)]);
   const csv = '\ufeff' + rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(';')).join('\n');
   descargar(`ventas-${day}.csv`, csv, 'text/csv');
 }
@@ -661,17 +878,19 @@ function cargarDemo(){
     [9,[['Guata y pata de chancho',1],['Yahuarlocro',1],['Agua sin gas',1]],'pendiente'],
     [12,[['Papas con librillo',3],['Quaker',3]],'pendiente'],
   ];
-  const base = Date.now() - 90*60000;
-  let num = ordersOfDay().reduce((a,o)=>Math.max(a,o.num),0);
-  ej.forEach(([table,its,status,pay],k) => {
-    const items = its.map(([n,q])=>{ const d=pick(n); return d && {name:d.name, price:d.price, qty:q, delivered: status==='pendiente'?0:q}; }).filter(Boolean);
-    if (status==='pendiente' && items[0]) items[0].delivered = 1;
-    const o = {id:uid(), num:++num, date:day, table, items, note: k===4?'Sin cebolla':'', status, createdAt: base + k*12*60000};
-    if (status!=='pendiente') o.deliveredAt = o.createdAt + 15*60000;
-    if (status==='cobrado'){ o.paidAt = o.createdAt + 40*60000; o.pay = pay; }
+  let n = 0;
+  for (const [table,its,status,pay] of ej){
+    if (openOrder(table)) continue;   // no mezclar con cuentas reales abiertas
+    const items = its.map(([nm,q])=>{ const d=pick(nm); return d && {name:d.name, price:d.price, qty:q, delivered:0}; }).filter(Boolean);
+    const o = {id:uid(), num:null, date:day, table, items, note: table===9?'Sin cebolla':'', status:'pendiente', createdAt:Date.now(), device:S.auth.dev};
     S.orders.push(o);
-  });
-  save(); toast('Pedidos de ejemplo cargados'); tab='cocina'; render();
+    enqueue('registrar', {p_op:uid(), p_id:o.id, p_fecha:day, p_mesa:table, p_items:items, p_nota:o.note, p_dispositivo:S.auth.dev});
+    if (status!=='pendiente'){ o.items.forEach(i=>i.delivered=i.qty); o.status='por_cobrar'; o.deliveredAt=Date.now(); act(o,'entregar_todo'); }
+    if (status==='cobrado'){ o.status='cobrado'; o.paidAt=Date.now(); o.pay=pay; act(o,'cobrar',{pago:pay}); }
+    if (status==='pendiente'){ o.items[0].delivered = 1; act(o,'marcar',{i:0, delivered:1}); }
+    n++;
+  }
+  save(); toast(n ? 'Pedidos de ejemplo cargados' : 'Esas mesas ya tienen cuentas abiertas'); tab='cocina'; render();
 }
 
 /* Funciona sin internet: se instala como app */
@@ -682,7 +901,7 @@ const fixH = () => document.documentElement.style.setProperty('--hh', document.g
 window.addEventListener('resize', fixH);
 document.getElementById('logo').src = LOGO;
 if (/netlify\.app$/.test(location.hostname)) document.body.classList.add('nf');
-render(); fixH();
+render(); fixH(); sync();
 </script>
 </body>
 </html>
