@@ -252,6 +252,7 @@ function registroNegocio(){
 }
 function limpiarSesion(){[unsubNeg,unsubCta,unsubAdm].forEach(f=>f&&f());unsubNeg=unsubCta=unsubAdm=null;window._panelAbierto=null;esAdmin=puedeCrear=false}
 async function entrar(user){
+ if(P.has('registro')){P.delete('registro');history.replaceState(null,'',BASE)}
  limpiarSesion();app.innerHTML='<p class="sub c" style="margin-top:30vh">Cargando…</p>';
  const vigente=()=>auth.currentUser?.uid===user.uid;
  try{esAdmin=(await getDoc(doc(db,'admins',user.uid))).exists()}catch(e){esAdmin=false}
@@ -294,9 +295,12 @@ function panelAdmin(){
  if(!esAdmin)return;
  if(unsubNeg){unsubNeg();unsubNeg=null}if(unsubAdm)unsubAdm();
  tema({});app.innerHTML=cab({nombre:'Cuentas del club',icono:'🛡️'},'Panel de administrador')+`<div id="admB"><p class="sub c">Cargando cuentas…</p></div>
+ <div class="card"><h2>🔗 Enlace para nuevos negocios</h2><p class="sub">Envíaselo al dueño del negocio: abre directo el registro.</p><p class="sub" style="word-break:break-all;margin-top:6px"><b>${esc(BASE)}?registro</b></p>
+ <button class="btn p" id="regC">Copiar enlace</button><a class="btn s" target="_blank" href="https://wa.me/?text=${encodeURIComponent(`¡Hola! 👋 Crea aquí tu club de sellos con tu logo y tus colores: ${BASE}?registro\nCuando termines, avísame para activar tu cuenta.`)}">💬 Enviar por WhatsApp</a></div>
  <div class="card"><h2>⚙️ Tu WhatsApp</h2><p class="sub">Lo ven las cuentas pendientes, vencidas o suspendidas para escribirte.</p>
  <label>Número con código de país</label><input id="plW" inputmode="tel" maxlength="15" placeholder="593991234567"><button class="btn c" id="plOk">Guardar</button></div>
  <button class="btn s" id="admV">‹ Mis negocios</button><button class="btn s" id="admS">Cerrar sesión</button>`;
+ $('regC').onclick=async()=>{const L=BASE+'?registro';try{await navigator.clipboard.writeText(L);toast('Enlace copiado')}catch(e){toast(L)}};
  plataforma().then(p=>{if($('plW')&&!$('plW').value)$('plW').value=p.whatsapp||''});
  $('plOk').onclick=async()=>{try{await setDoc(doc(db,'config','plataforma'),{whatsapp:$('plW').value.replace(/\D/g,'')},{merge:true});toast('Guardado')}catch(e){err(e)}};
  $('admV').onclick=()=>{ls.set('club_panel','');location.href=BASE+'?panel'};$('admS').onclick=()=>signOut(auth);
@@ -602,7 +606,7 @@ $('modal').onclick=e=>{if(e.target.id==='modal')cerrar()};
 const nid=P.get('n');
 async function resolverN(x){try{if((await getDoc(doc(db,'negocios',x))).exists())return x;const e=await getDoc(doc(db,'enlaces',x));if(e.exists()&&e.data().tipo==='club')return e.data().id}catch(e){console.error(e)}return x}
 if(nid&&!P.has('panel'))resolverN(slugify(nid)).then(vistaCliente);
-else onAuthStateChanged(auth,u=>{limpiarSesion();cerrar();u?entrar(u):login()});
+else onAuthStateChanged(auth,u=>{limpiarSesion();cerrar();u?entrar(u):P.has('registro')?registroNegocio():login()});
 </script><script>(function(){var A={"m": "🎁", "msgs": ["¡Junta sellos y gana premios! 🎉", "Cada visita suma un sello ⭐", "¡Ya casi llegas a tu premio!"], "c": ["⭐", "🎉", "💖", "🎁"]};
 document.addEventListener('pointerdown',function(e){var b=e.target.closest('button,.btn,.st,.t');if(!b)return;var r=document.createElement('i');r.className='__rip';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';document.body.appendChild(r);setTimeout(function(){r.remove()},520);if(navigator.vibrate)try{navigator.vibrate(12)}catch(x){}},true);
 var m=document.createElement('div');m.id='__mascot';m.innerHTML='<div class="bb"></div><div class="em">'+A.m+'</div>';document.body.appendChild(m);
