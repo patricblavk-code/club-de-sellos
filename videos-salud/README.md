@@ -16,6 +16,9 @@ Cada video vive en su carpeta `NN-tema/` con:
 5. Escribir `scenes.js` con `sc(inicio, fin, fondo, (t, lt) => {...})`. Fondos: `blue`, `red`, `green`, `dark`. Cada cifra se vuelve un objeto que se ve.
 6. `node engine/render.js NN-tema "1,5,10"` para ver cuadros de prueba, y `node engine/render.js NN-tema` para el video final.
 
+## Sonido
+Voz de Fish Audio + efectos gratuitos de la biblioteca de Fish Audio en `engine/sfx/` (whoosh en cada cambio de escena, pop al aparecer insignias y chips, alerta en cada ✓), más un fondo musical suave sintetizado. `render.js` los coloca solo y guarda los tiempos en `sfx.json`.
+
 ## Temas ya hechos
 - 01 presión alta (hipertensión)
 - 02 diabetes
