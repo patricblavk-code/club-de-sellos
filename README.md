@@ -1,5 +1,11 @@
 # Club de Sellos
 
+> **La app en uso es `club/index.html`** (Firebase Auth + Firestore, proyecto `clubdesellos-20056`, compartido con la agenda de citas). Se sube a Netlify como un solo archivo.
+> Los negocios se registran con su correo y quedan pendientes hasta que el administrador los aprueba (`?panel&admin`). Es administrador quien tenga su UID en la colección `admins`.
+> `club/firestore-club.rules` trae el bloque de reglas del club: hay que **integrarlo** a las reglas existentes, no reemplazarlas.
+>
+> Lo que sigue describe la versión anterior con Supabase (`web/`), que no es la publicada.
+
 Tarjetas de fidelidad digitales: el cliente escanea un QR, guarda su tarjeta en el celular (web o Google Wallet) y el negocio suma sellos desde la caja.
 
 ## Páginas (`web/`)
