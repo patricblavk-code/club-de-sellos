@@ -11,7 +11,7 @@ Cada video vive en su carpeta `NN-tema/` con:
 ## Cómo hacer uno nuevo
 1. Elegir un tema de salud que no esté repetido (ver la lista abajo) y buscar 3–4 cifras reales de la OMS, la IDF, el CDC u otra fuente seria.
 2. Guion de ~140–160 palabras: gancho "¿Sabías que...?", cifra grande, cómo funciona el órgano, qué pasa cuando falla, el remate más fuerte, consejos "Así que cuídate hoy: ...", la frase final "no avisa" y la llamada a compartir "Envíaselo a esa persona que...". Los números van en letras en el texto de la voz.
-3. Voz: Fish Audio `text_to_speech` con la voz de arriba, `language: es`. Cuesta unos 1.000 créditos.
+3. Voz: Fish Audio `text_to_speech` con la voz de arriba, `language: es`. Cuesta unos 1.000 créditos del paquete o unos 0,016 USD de crédito API.
 4. `faster-whisper` → `words.json` (corregir las palabras mal transcritas).
 5. Escribir `scenes.js` con `sc(inicio, fin, fondo, (t, lt) => {...})`. Fondos: `blue`, `red`, `green`, `dark`. Cada cifra se vuelve un objeto que se ve.
 6. `node engine/render.js NN-tema "1,5,10"` para ver cuadros de prueba, y `node engine/render.js NN-tema` para el video final.
@@ -20,3 +20,4 @@ Cada video vive en su carpeta `NN-tema/` con:
 - 01 presión alta (hipertensión)
 - 02 diabetes
 - 03 hígado graso
+- 04 sedentarismo
