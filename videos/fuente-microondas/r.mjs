@@ -1,0 +1,9 @@
+import {createRequire} from 'module';const {chromium}=createRequire('/')('playwright');import http from 'http';import fs from 'fs';import path from 'path';import {spawn} from 'child_process';
+const [,,mode,a,b,o]=process.argv,D=import.meta.dirname;
+const sv=http.createServer((q,r)=>{const f=path.join(D,q.url=='/'?'index.html':q.url.split('?')[0]);if(!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':{'.js':'text/javascript','.html':'text/html','.json':'application/json'}[path.extname(f)]||'application/octet-stream'});r.end(fs.readFileSync(f))}).listen(0);
+const br=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await br.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>m.type()=='error'&&console.log(m.text()));
+await p.goto('http://localhost:'+sv.address().port);await p.waitForFunction('window.ready',null,{timeout:60000});
+const shot=async(t,q)=>Buffer.from((await p.evaluate(([t,q])=>{draw(t);return document.getElementById('out').toDataURL('image/jpeg',q).split(',')[1]},[t,q])),'base64');
+if(mode=='still'){const t0=Date.now();const ts=a.split(',');for(const t of ts)fs.writeFileSync(`${D}/${b}_${(+t).toFixed(2).padStart(5,'0')}.jpg`,await shot(+t,.9));console.log((Date.now()-t0)/ts.length,'ms/cuadro')}
+else{const ff=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-c:v','mjpeg','-r','30','-i','-','-c:v','libx264','-preset','veryfast','-crf','17','-pix_fmt','yuv420p','-r','30',o],{stdio:['pipe','inherit','inherit']});for(let i=+a;i<+b;i++){if(!ff.stdin.write(await shot(i/30,.93)))await new Promise(r=>ff.stdin.once('drain',r));if(i%60==0)console.log(i)}ff.stdin.end();await new Promise(r=>ff.on('close',r));console.log('FIN',o)}
+await br.close();sv.close();
