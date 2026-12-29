@@ -1,8 +1,9 @@
 # Club de Sellos
 
-> **La app en uso es `club/index.html`** (Firebase Auth + Firestore, proyecto `clubdesellos-20056`, compartido con la agenda de citas). Se sube a Netlify como un solo archivo.
-> Los negocios se registran con su correo y quedan pendientes hasta que el administrador los aprueba (`?panel&admin`). Es administrador quien tenga su UID en la colección `admins`.
-> `club/firestore-club.rules` trae el bloque de reglas del club: hay que **integrarlo** a las reglas existentes, no reemplazarlas.
+> **La app actual es `club/index.html`** (Firebase Auth + Firestore). Se sube a Netlify como un solo archivo.
+> Usa un proyecto de Firebase propio, separado de la agenda de citas: pon su `firebaseConfig` en `club/index.html` (hoy todavía tiene la del proyecto anterior).
+> En Firebase: activa Authentication con correo/contraseña, crea Firestore y publica `club/firestore.rules` completo.
+> Administrador: crea `admins/{UID}` a mano en la consola. Entra por `?panel&admin` y aprueba los negocios registrados.
 >
 > Lo que sigue describe la versión anterior con Supabase (`web/`), que no es la publicada.
 

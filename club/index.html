@@ -227,7 +227,7 @@ function login(){
 }
 /* ===== Cuentas de negocios: registro, aprobación y administración =====
    cuentas_club/{uid}: email, negocio, tel, estado (pendiente|activa|suspendida), vence (ms, 0 = no vence), nota
-   admins/{uid}: la misma colección que usa la agenda de citas */
+   admins/{uid}: se agrega a mano desde la consola de Firebase */
 const telWa=t=>String(t||'').replace(/\D/g,'').replace(/^0/,'593');
 const vencida=x=>+x.vence>0&&Date.now()>+x.vence;
 const plataforma=async()=>{try{const x=await getDoc(doc(db,'config','plataforma'));return x.exists()?x.data():{}}catch(e){return{}}};
@@ -248,7 +248,7 @@ function registroNegocio(){
   if(pw!==$('gPw2').value)return toast('Las contraseñas no coinciden');
   $('gOk').disabled=true;datosReg={negocio,tel};
   try{await createUserWithEmailAndPassword(auth,em,pw)}catch(e){datosReg=null;$('gOk').disabled=false;
-   toast(e.code==='auth/email-already-in-use'?'Ese correo ya tiene cuenta (aquí o en la agenda): inicia sesión':'No se pudo crear la cuenta, intenta otra vez')}};
+   toast(e.code==='auth/email-already-in-use'?'Ese correo ya tiene cuenta: inicia sesión':'No se pudo crear la cuenta, intenta otra vez')}};
 }
 function limpiarSesion(){[unsubNeg,unsubCta,unsubAdm].forEach(f=>f&&f());unsubNeg=unsubCta=unsubAdm=null;window._panelAbierto=null;esAdmin=puedeCrear=false}
 async function entrar(user){
@@ -294,7 +294,7 @@ function panelAdmin(){
  if(!esAdmin)return;
  if(unsubNeg){unsubNeg();unsubNeg=null}if(unsubAdm)unsubAdm();
  tema({});app.innerHTML=cab({nombre:'Cuentas del club',icono:'🛡️'},'Panel de administrador')+`<div id="admB"><p class="sub c">Cargando cuentas…</p></div>
- <div class="card"><h2>⚙️ Tu WhatsApp</h2><p class="sub">Lo ven las cuentas pendientes, vencidas o suspendidas para escribirte. Es el mismo de tu agenda de citas.</p>
+ <div class="card"><h2>⚙️ Tu WhatsApp</h2><p class="sub">Lo ven las cuentas pendientes, vencidas o suspendidas para escribirte.</p>
  <label>Número con código de país</label><input id="plW" inputmode="tel" maxlength="15" placeholder="593991234567"><button class="btn c" id="plOk">Guardar</button></div>
  <button class="btn s" id="admV">‹ Mis negocios</button><button class="btn s" id="admS">Cerrar sesión</button>`;
  plataforma().then(p=>{if($('plW')&&!$('plW').value)$('plW').value=p.whatsapp||''});
@@ -341,7 +341,7 @@ function panelAdmin(){
   modal(`<button class="x" onclick="cerrar()">✕</button><h2>📝 Nota</h2><p class="sub">Solo la ves tú aquí: ${esc(x.negocio||x.email||'')}</p><input id="noT" value="${esc(x.nota||'')}" maxlength="80" placeholder="Ej: pagó plan mensual"><button class="btn c" id="noOk">Guardar</button>`);
   $('noOk').onclick=async()=>{try{await guardar(x.id,{nota:$('noT').value.trim()});cerrar();toast('Guardado')}catch(e){err(e)}};
  }
- const sinPermiso=e=>{console.error(e);B.innerHTML='<div class="card c"><h2>Sin permiso</h2><p class="sub">Falta publicar en Firebase las reglas nuevas del club.</p></div>'};
+ const sinPermiso=e=>{console.error(e);B.innerHTML='<div class="card c"><h2>Sin permiso</h2><p class="sub">Falta publicar en Firebase las reglas de club/firestore.rules.</p></div>'};
  const cargaNegs=()=>getDocs(collection(db,'negocios')).then(q=>{negs=q.docs.map(d=>({id:d.id,...d.data()}))});
  unsubAdm=onSnapshot(collection(db,'cuentas_club'),s=>{cuentas=s.docs.map(d=>({id:d.id,...d.data()}));cargaNegs().then(dibujar).catch(sinPermiso)},sinPermiso);
 }
@@ -350,7 +350,8 @@ function panelInicio(user,cuenta){
  app.innerHTML='<p class="sub c" style="margin-top:30vh">Cargando tus negocios…</p>';
  if(unsubNeg)unsubNeg();
  unsubNeg=onSnapshot(query(collection(db,'negocios'),where('owner','==',user.uid)),s=>{
-  const negs=s.docs.map(d=>({id:d.id,...d.data()}));
+  // Un negocio recién creado se abre cuando el servidor ya lo guardó, no antes
+  const negs=s.docs.filter(d=>!d.metadata.hasPendingWrites).map(d=>({id:d.id,...d.data()}));
   const pref=P.get('negocio')||ls.get('club_panel');
   const elegido=negs.find(x=>x.id===pref)||(negs.length===1?negs[0]:null);
   if(elegido&&!window._panelAbierto){window._panelAbierto=elegido.id;unsubNeg();unsubNeg=null;return panel(elegido.id)}
@@ -401,7 +402,7 @@ function editarNegocio(id,n={}){
    else{const nid=slugify($('eId').value);if(nid.length<3){$('eOk').disabled=false;return toast('Enlace muy corto')}
     const [ex,al]=await Promise.all([getDoc(doc(db,'negocios',nid)),getDoc(doc(db,'enlaces',nid))]);if(ex.exists()||al.exists()){$('eOk').disabled=false;return toast('Ese enlace ya existe, prueba otro')}
     await setDoc(doc(db,'negocios',nid),{...data,creado:serverTimestamp()});cerrar();ls.set('club_panel',nid);toast('Negocio creado 🎉');
-    window._panelAbierto=nid;if(unsubNeg){unsubNeg();unsubNeg=null}panel(nid)}
+    if(window._panelAbierto!==nid){window._panelAbierto=nid;if(unsubNeg){unsubNeg();unsubNeg=null}panel(nid)}}
   }catch(e){$('eOk').disabled=false;err(e)}};
 }
 function achicar(f){return new Promise((r,mal)=>{const i=new Image();i.onerror=()=>{URL.revokeObjectURL(i.src);mal(new Error('imagen'))};i.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,256/Math.max(i.width,i.height));c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);r(c.toDataURL('image/png'));URL.revokeObjectURL(i.src)};i.src=URL.createObjectURL(f)})}
@@ -520,8 +521,9 @@ function panel(nid){
   const c=clientes.find(x=>x.id===id);if(!c||!c.ref||c.refPagado)return null;
   const p=clientes.find(x=>x.codigo===c.ref&&x.id!==id);
   try{await runTransaction(db,async tx=>{const cs=await tx.get(ref(id));if(!cs.exists()||cs.data().refPagado)return;
+    const ps=p?await tx.get(ref(p.id)):null; // Firestore exige leer todo antes de escribir
     tx.update(ref(id),{refPagado:true});
-    if(p){const ps=await tx.get(ref(p.id));if(ps.exists()){const d=ps.data(),ns=Math.min(n.meta,d.sellos+2);tx.update(ref(p.id),{sellos:ns,total:(d.total||0)+(ns-d.sellos),hist:[...(d.hist||[]),`${fecha()} · +2 por invitar a ${c.nombre}`].slice(-40)})}}});
+    if(ps){if(ps.exists()){const d=ps.data(),ns=Math.min(n.meta,d.sellos+2);tx.update(ref(p.id),{sellos:ns,total:(d.total||0)+(ns-d.sellos),hist:[...(d.hist||[]),`${fecha()} · +2 por invitar a ${c.nombre}`].slice(-40)})}}});
    return p||null}catch(e){console.error(e);return null}
  }
  async function nuevaVenta(){
