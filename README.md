@@ -1,7 +1,7 @@
 # Club de Sellos
 
 > **La app actual es `club/index.html`** (Firebase Auth + Firestore). Se sube a Netlify como un solo archivo.
-> Usa un proyecto de Firebase propio, separado de la agenda de citas: pon su `firebaseConfig` en `club/index.html` (hoy todavía tiene la del proyecto anterior).
+> Usa un proyecto de Firebase propio, separado de la agenda de citas (`ganasellos`).
 > En Firebase: activa Authentication con correo/contraseña, crea Firestore y publica `club/firestore.rules` completo.
 > Administrador: crea `admins/{UID}` a mano en la consola. Entra por `?panel&admin` y aprueba los negocios registrados.
 >
