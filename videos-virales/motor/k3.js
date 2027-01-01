@@ -129,7 +129,7 @@ export function barra(c,x,y,w,h,k,col,txt=''){c.save();c.fillStyle='rgba(8,14,28
 
 // reloj de palabras: const w=reloj(ep); w('grasa') -> segundo en que se dice (n = ocurrencia, 0 la primera)
 const nz=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'');
-export const reloj=ep=>(p,n=0)=>{const q=ep.palabras.filter(x=>nz(x.p)===nz(p));if(!q[n])throw Error('palabra no encontrada: '+p+' '+n);return q[n].a};
+export const reloj=ep=>(p,n=0)=>{const q=ep.palabras.filter(x=>nz(x.p)===nz(p));if(n<0)n+=q.length;if(!q[n])throw Error('palabra no encontrada: '+p+' '+n);return q[n].a};
 export function ojos(g,x,y,z,r=.1,sep=.13,col='#20141c'){const o=[];for(const s of[-1,1]){const b=new T.Mesh(new T.SphereGeometry(r,20,16),mat({color:'#fff',roughness:.1,clearcoat:1}));b.scale.z=.6;b.position.set(x+s*sep,y,z);const q=new T.Mesh(new T.SphereGeometry(r*.55,16,12),mat({color:col,roughness:.05,clearcoat:1}));q.scale.z=.6;q.position.set(x+s*sep*.92,y,z+r*.38);g.add(b,q);o.push(b,q)}return o}
 export function sonrisa(g,x,y,z,r=.1,tipo=1,col='#5a1c28'){const t=new T.TorusGeometry(r,r*.17,8,24,Math.PI*.9);t.rotateZ(tipo>0?Math.PI*1.05:Math.PI*.05);const m=new T.Mesh(t,mat({color:col}));m.position.set(x,y,z);g.add(m);return m}
 export function gafas(g,x,y,z,s=1){const q=new T.Group(),m=mat({color:'#101218',roughness:.08,clearcoat:1,envMapIntensity:1.6});for(const a of[-1,1]){const l=caja(.24,.15,.05,'#101218',.03);l.material=m;l.position.x=a*.15;q.add(l)}const p=caja(.56,.03,.04,'#101218',.01);p.position.y=.07;p.material=m;q.add(p);q.position.set(x,y,z);q.scale.setScalar(s);g.add(q);return q}
