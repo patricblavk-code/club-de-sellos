@@ -7,7 +7,7 @@ export const su=P=>c=>{const N=P.length,m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];c
 export const abi=P=>c=>{P.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y))};
 export const el=(x,y,a,b=a,g=0)=>c=>{c.moveTo(x+a*Math.cos(g),y+a*Math.sin(g));c.ellipse(x,y,a,b,g,0,6.2832)};
 export const caja=(x,y,w,h,r=20)=>c=>c.roundRect(x,y,w,h,r);
-export function fondo(c,t,a='#070b24',b='#1a1050',luz='#3a50ff'){c.fillStyle=degV(c,0,H,[[0,a],[.55,b],[1,a]]);c.fillRect(0,0,W,H);c.strokeStyle=rgba(luz,.13);c.lineWidth=2;c.beginPath();const o=(t*26)%90;for(let x=-90+o*.5;x<W+90;x+=90){c.moveTo(x,0);c.lineTo(x,H)}for(let y=-90+o;y<H+90;y+=90){c.moveTo(0,y);c.lineTo(W,y)}c.stroke();halo(c,W/2,980,820,luz,.3);for(let i=0;i<34;i++)halo(c,h1(i)*W,((h1(i*3)*H-t*(20+40*h1(i*7)))%H+H)%H,10+12*h1(i*5),luz,.7)}
+export function fondo(c,t,a='#070b24',b='#1a1050',luz='#3a50ff'){c.fillStyle=degV(c,0,H,[[0,a],[.55,b],[1,a]]);c.fillRect(0,0,W,H);c.strokeStyle=rgba(luz,.13);c.lineWidth=2;c.beginPath();const o=(t*60)%90;for(let x=-90+o*.5;x<W+90;x+=90){c.moveTo(x,0);c.lineTo(x,H)}for(let y=-90+o;y<H+90;y+=90){c.moveTo(0,y);c.lineTo(W,y)}c.stroke();halo(c,W/2,980,820,luz,.3);for(let i=0;i<34;i++)halo(c,h1(i)*W,((h1(i*3)*H-t*(70+130*h1(i*7)))%H+H)%H,14+18*h1(i*5),luz,.8)}
 // silueta humana frontal: cabeza en y=-430, pies en 640
 const der=[[0,-560],[88,-548],[104,-450],[84,-372],[44,-322],[46,-282],[150,-250],[212,-206],[240,-60],[262,120],[276,210],[246,238],[222,200],[204,60],[168,-90],[150,-130],[146,20],[152,140],[146,330],[130,520],[150,610],[110,640],[66,630],[64,520],[46,330],[22,180],[0,160]];
 export const cuerpo=()=>su([...der,...der.slice(1,-1).reverse().map(([x,y])=>[-x,y])]);

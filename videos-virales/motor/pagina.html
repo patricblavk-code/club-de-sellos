@@ -1,0 +1,26 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Máquina animada</title><link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Figtree;font-weight:400;src:url(/motor/fuentes/figtree-latin-400-normal.woff2)}
+@font-face{font-family:Figtree;font-weight:600;src:url(/motor/fuentes/figtree-latin-600-normal.woff2)}
+@font-face{font-family:Figtree;font-weight:700;src:url(/motor/fuentes/figtree-latin-700-normal.woff2)}
+@font-face{font-family:Figtree;font-weight:800;src:url(/motor/fuentes/figtree-latin-800-normal.woff2)}
+@font-face{font-family:"Barlow Condensed";font-weight:800;src:url(/motor/fuentes/barlow-condensed-latin-800-normal.woff2)}
+body{margin:0;background:#111}canvas{width:540px;height:960px;display:block}</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+// Uso: /motor/pagina.html?p=episodios/AAAA-MM-DD_tema  → carga escenas.js y episodio.json de esa carpeta
+import {W,H,franja,vineta,grano,resplandor} from './nucleo.js';import * as ui from './ui.js';
+const p=new URLSearchParams(location.search).get('p');
+const ep=await (await fetch(`/${p}/episodio.json`,{cache:'no-store'})).json();
+await Promise.all(['400','600','700','800'].map(w=>document.fonts.load(`${w} 40px Figtree`,'áñ¿é')).concat(document.fonts.load('800 40px "Barlow Condensed"','ÁÑ¿')));
+const m=await import(`/${p}/escenas.js`);const c=document.getElementById('c').getContext('2d',{willReadFrequently:false});
+if(m.preparar)await m.preparar(ep);
+const G=ui.agrupar(c,ep.palabras||[]);
+window.cuadro=t=>{c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.filter='none';c.clearRect(0,0,W,H);
+  const e=ep.escenas.find(e=>t>=e.t0&&t<e.t1)||ep.escenas[ep.escenas.length-1];globalThis.TT=t;c.save();globalThis.CAMV=null;if(ep.vida){const i=ep.escenas.indexOf(e),u=(t-e.t0)/(e.t1-e.t0),z=1.05+(ep.vida===2?0:.06)*(i%2?1-u:u);c.translate(540+18*Math.sin(t*2.3),960+24*Math.sin(t*1.9+1));c.rotate(.011*Math.sin(t*1.3));c.scale(z,z);c.translate(-540,-960);globalThis.CAMV=c.getTransform()}m.escenas[e.id](c,t,t-e.t0,e);c.restore();
+  resplandor(c,e.brillo??.16);vineta(c,e.vineta??.34);if((ep.subtitulo||'A')==='A')franja(c,e.franja??.34);
+  if(m.encima)m.encima(c,t,e);
+  if(!ep.sinSub)(ep.subtitulo==='B'?ui.subtituloB:ui.subtituloA)(c,t,G);ui.marca(c,ep.marca);grano(c,Math.round(t*30),.05)};
+window.duracion=ep.duracion;window.listo=true;
+if(!navigator.webdriver){const i=performance.now();(function f(){window.cuadro(((performance.now()-i)/1000)%ep.duracion);requestAnimationFrame(f)})()}
+</script></html>

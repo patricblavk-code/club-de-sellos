@@ -2,8 +2,8 @@
 import {W,H,clamp,lerp,E,paso,h1,halo,mezcla} from '/motor/nucleo.js';import * as K from '/motor/k3.js';import * as P from '/motor/papel.js';
 const {p,el,caja,pol,su,en}=P;
 export const T=(c,x,t,k,o={})=>K.titular(c,W/2,o.y||1660,x,paso(t,k-.12,k+.16),o);
-export function rayos(c,t,a,b,y=980){P.fondo(c,a);for(let i=0;i<12;i+=2)en(c,540,y,1,i*.5236+t*.1,c=>p(c,pol([[0,0],[-330,-1700],[330,-1700]]),b,{s:4,b:.05}))}
-export function disco(c,t,a,b,r=440,y=1000){P.fondo(c,a);p(c,el(540,y,r+8*Math.sin(t*2)),b)}
+export function rayos(c,t,a,b,y=980){P.fondo(c,a);for(let i=0;i<12;i+=2)en(c,540,y,1,i*.5236+t*.22,c=>p(c,pol([[0,0],[-330,-1700],[330,-1700]]),b,{s:4,b:.05}));P.motas(c,.13)}
+export function disco(c,t,a,b,r=440,y=1000){P.fondo(c,a);p(c,el(540,y,r+14*Math.sin(t*2.6)),b)}
 export const gota=(c,x,y,s,col='#4ab8ff')=>en(c,x,y,s,0,c=>p(c,su([[0,-90],[26,-40],[52,14],[40,58],[0,72],[-40,58],[-52,14],[-26,-40]]),col,{s:8}));
 export function caras(c,t,tipo='f',{sep=60,y=0,r=30,m=[0,0],cerr=0}={}){for(const s of[-1,1]){P.ojo(c,s*sep,y,r,{m,cerr:cerr||(t%3.1)<.1});if(tipo==='e'){c.strokeStyle='#1a1a2a';c.lineWidth=12;c.lineCap='round';c.beginPath();c.moveTo(s*(sep+34),y-62);c.lineTo(s*(sep-34),y-34);c.stroke()}}if(tipo==='o')p(c,el(0,y+78,24,30),'#7a1a2c',{s:2});else if(tipo==='f')P.aro(c,0,y+40,42,.3,2.84);else P.aro(c,0,y+110,38,3.5,5.9)}
 export function txt(c,x,y,s,tam=60,col='#fff'){c.fillStyle=col;c.font=`800 ${tam}px Figtree`;c.textAlign='center';c.textBaseline='middle';c.fillText(s,x,y)}

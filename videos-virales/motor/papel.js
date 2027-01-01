@@ -9,7 +9,9 @@ export const pol=P=>c=>{P.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.cl
 // forma suave cerrada por puntos
 export const su=P=>c=>{const n=P.length,m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];const q=m(P[n-1],P[0]);c.moveTo(...q);for(let i=0;i<n;i++)c.quadraticCurveTo(...P[i],...m(P[i],P[(i+1)%n]));c.closePath()};
 export const en=(c,x,y,s,g,f)=>{c.save();c.translate(x,y);c.rotate(g||0);if(Array.isArray(s))c.scale(...s);else c.scale(s,s);f(c);c.restore()};
-export function fondo(c,col){c.fillStyle=col;c.fillRect(0,0,W,H);c.save();c.globalCompositeOperation='overlay';c.globalAlpha=.8;c.fillStyle=c.createPattern(tex(),'repeat');c.fillRect(0,0,W,H);c.restore()}
+export function fondo(c,col){c.fillStyle=col;c.fillRect(0,0,W,H);c.save();c.globalCompositeOperation='overlay';c.globalAlpha=.8;c.fillStyle=c.createPattern(tex(),'repeat');c.fillRect(0,0,W,H);c.restore();motas(c)}
+// motas que suben por el fondo: dan vida sin tapar
+export function motas(c,k=.17){const t=globalThis.TT||0;c.save();c.fillStyle=`rgba(255,255,255,${k})`;for(let i=0;i<20;i++){const r=18+62*h1(i*11+2),x=h1(i*7+4)*W+50*Math.sin(t*.9+i),y=H+90-((t*(130+170*h1(i*3+1))+h1(i*5+3)*2100)%2100);c.beginPath();c.arc(x,y,r,0,7);c.fill()}c.restore()}
 // tira de olas / colinas a lo ancho
 export function ola(c,y,a,l,f,col,o={}){p(c,c=>{c.moveTo(-60,H+80);for(let x=-60;x<=W+60;x+=24)c.lineTo(x,y+a*Math.sin(x/l+f)+(o.a2||0)*Math.sin(x/l*2.3+f*1.7));c.lineTo(W+60,H+80);c.closePath()},col,{s:o.s||22})}
 export function mar(c,t,{prof=0,col=['#7fe0ea','#3fb8d8','#1f8ac4','#1763a8','#123f80','#0c2858']}={}){fondo(c,col[Math.min(5,0+Math.floor(prof*3))]);for(let i=1;i<6;i++)ola(c,120+i*300-prof*900,34,150+i*16,t*(.5+.1*i)*(i%2?1:-1)+i,col[Math.min(5,i+Math.floor(prof*3))],{a2:10})}
