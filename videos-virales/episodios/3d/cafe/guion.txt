@@ -1,0 +1,9 @@
+c1|¿El café te da *energía?* En realidad, *no.* Te *esconde* el cansancio. Mira cómo.
+c2|Mientras estás despierto, en tu cerebro se va juntando una sustancia: la *adenosina.* Encaja en unas *puertitas,* y te da *sueño.*
+c3|La *cafeína* tiene una forma parecida. Llega, se sienta en esas puertitas, y no deja *pasar* al sueño.
+c4|Pero el sueño no se fue. Está haciendo *fila* afuera. Y cuando el café se acaba, entra todo de *golpe.* Por eso el *bajón.*
+c5|Además, dura más de lo que crees: a las *cinco* horas, todavía tienes la *mitad* en el cuerpo.
+c6|O sea: un café a las *seis* de la tarde sigue trabajando a las *once* de la noche.
+c7|¿Cuánto es *demasiado?* Para un adulto sano, el límite son *cuatrocientos* miligramos al día: unas *cuatro* tazas.
+c8|Si estás *embarazada,* mucho menos: pregúntale a tu *médico.*
+c9|¿Tú eres de café en la *mañana,* o a *toda* *hora?*

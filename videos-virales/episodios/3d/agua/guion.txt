@@ -1,0 +1,9 @@
+g1|¿Qué le pasa a tu cuerpo si hoy casi no tomas *agua?*
+g2|Más de la *mitad* de ti es agua. Y todo el día la vas *perdiendo:* al *sudar,* al orinar, y hasta al *respirar.*
+g3|Tu cuerpo se da cuenta. Los *riñones* empiezan a ahorrar, y por eso la orina sale más *oscura.*
+g4|Con perder apenas *uno* o *dos* por ciento, ya puedes sentirte *cansado,* con dolor de *cabeza* y sin *concentración.*
+g5|Es como un carro que anda con el tanque en *reserva.* Y hay una *trampa:* cuando sientes sed, ya empezaste a *secarte.*
+g6|¿La señal más fácil? Mira el *color.* Amarillo *clarito,* vas bien. Amarillo *oscuro,* toma agua.
+g7|Y no todo es el *vaso:* la *fruta* y la *sopa* también suman.
+g8|Pero si hay *vómito,* *diarrea,* mareo o *confusión,* no esperes: busca ayuda *médica.*
+g9|Ahora sí: *pausa* el video, toma un vaso de *agua,* y comenta: *listo.*

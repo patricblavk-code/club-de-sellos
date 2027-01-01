@@ -1,0 +1,8 @@
+m1|¿Qué alimento puede durar *miles* de años sin dañarse? Está en tu cocina: la *miel.*
+m2|Los arqueólogos han encontrado vasijas de miel en tumbas de *Egipto,* con miles de años, y todavía *conservada.*
+m3|¿Por qué no se *pudre?* Primero: casi no tiene *agua.* Si una bacteria cae ahí, la miel la deja *seca.*
+m4|Segundo: es *ácida.* Y tercero: las *abejas* le ponen una enzima que produce agua *oxigenada.* Sí, como la del *botiquín.*
+m5|Es una *trampa* perfecta para los microbios. Pero hay una condición: el frasco bien *tapado.* Si le entra *humedad,* se daña.
+m6|Y si se pone *dura,* no la botes. Solo se *cristalizó:* ponla en agua *tibia,* y vuelve.
+m7|Una advertencia seria: nunca le des miel a un *bebé* menor de un *año.* Puede causarle *botulismo.*
+m8|Revisa tu *frasco* y dime: ¿la tuya está *líquida,* o *dura?*

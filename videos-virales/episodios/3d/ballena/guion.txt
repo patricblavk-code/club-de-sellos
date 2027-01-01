@@ -1,0 +1,10 @@
+b1|¿Cuál es el animal más *grande* que se conoce? No fue un *dinosaurio.*
+b2|Está vivo, y nada ahora mismo en el mar. Es la *ballena* *azul.*
+b3|Puede medir *treinta* metros: como tres *buses* en fila.
+b4|Su corazón pesa unos *ciento* *ochenta* kilos. Más que *dos* personas juntas.
+b5|En dos mil diecinueve, unos científicos le pegaron un *sensor* con ventosas para escucharlo.
+b6|Y se sorprendieron: cuando se sumerge, llega a latir solo *dos* veces por minuto. El tuyo late unas *setenta.* Cuando sube a respirar, se acelera hasta *treinta* y siete.
+b7|¿Y qué come un *gigante* así? Animalitos del tamaño de tu dedo: el *krill.*
+b8|Se salvó por poco. El siglo pasado la *cazaron* casi hasta desaparecer.
+b9|Ahora pon la mano en tu *pecho* y cuenta *treinta* segundos. En ese tiempo, el corazón de ella puede latir una *sola* vez.
+b10|*Envíaselo* a alguien de corazón grande.
