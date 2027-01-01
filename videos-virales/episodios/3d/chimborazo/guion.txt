@@ -1,0 +1,11 @@
+q1|¿El *Everest* es la montaña más alta del mundo? *Depende* desde dónde midas.
+q2|Desde el nivel del mar, gana el Everest, con *ocho* mil ochocientos cuarenta y nueve metros.
+q3|Pero si mides desde el *centro* de la Tierra, el ganador está en *Ecuador.*
+q4|Se llama *Chimborazo,* y mide seis mil doscientos sesenta y tres metros.
+q5|¿Cómo le gana, si es más bajito? Porque la Tierra no es una bola perfecta.
+q6|Al girar, se *hincha* en la mitad, como una pelota que alguien aplasta con la mano.
+q7|Y el Chimborazo está casi encima de la línea *ecuatorial,* parado justo sobre la barriga del planeta.
+q8|Por eso su punta queda unos *dos* *mil* metros más lejos del centro que la del Everest.
+q9|Es el punto de la Tierra más cercano a las *estrellas.*
+q10|Así que si eres *ecuatoriano,* ya puedes presumir.
+q11|Envíaselo a ese que jura que lo sabe todo.

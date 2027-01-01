@@ -1,0 +1,14 @@
+d1|¿*Tronarte* los dedos te daña los huesos?
+d2|Tu abuela decía que sí.
+d3|Un doctor quiso comprobarlo con su propio *cuerpo.*
+d4|Se llamaba Donald *Unger.* Durante unos *cincuenta* *años* se tronó los dedos de una sola mano.
+d5|La otra, *nunca.*
+d6|¿El resultado? Las dos manos quedaron *iguales.* Sin artritis en ninguna.
+d7|Entonces, ¿qué es lo que *suena?*
+d8|Entre tus huesos hay un *líquido* resbaloso, como aceite.
+d9|Cuando estiras el dedo, se abre un espacio, baja la presión, y aparece una *burbuja* de *gas.*
+d10|*¡Pum!* Ese es el trueno. Como destapar una gaseosa.
+d11|Por eso no puedes repetirlo enseguida: el gas necesita un rato para volver al líquido.
+d12|Si te *duele* o se te *hincha,* ahí sí, al médico.
+d13|Pero si solo suena, *tranquilo.*
+d14|Envíaselo a ese amigo que suena como palomitas de maíz.

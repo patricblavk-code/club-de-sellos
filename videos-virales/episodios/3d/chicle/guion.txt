@@ -1,0 +1,13 @@
+c1|¿Te tragaste un *chicle?*
+c2|Te dijeron que se queda pegado *siete* *años* en tu barriga.
+c3|*Mentira.* Vamos a seguirle el camino.
+c4|El chicle baja por un tubo, 
+c5|y cae en el estómago: una bolsa llena de *ácido.*
+c6|El ácido se come el azúcar y el sabor, pero la goma no. La goma le *gana.*
+c7|¿Y entonces se queda ahí? *No.* Tu estómago se vacía en unas *dos* *horas,* con chicle y todo.
+c8|De ahí entra a un túnel larguísimo: el *intestino.*
+c9|Y el intestino lo va empujando, como cuando aprietas el tubo de la pasta de dientes.
+c10|En unos días, sale. *Entero.* Ya sabes por dónde.
+c11|El único problema es tragarse *muchos,* sobre todo en niños: ahí sí se puede formar un *tapón.*
+c12|Así que con uno, por accidente, no pasa nada. Pero no lo agarres de costumbre.
+c13|Etiqueta al que de niño pensó que se iba a morir por tragarse uno.

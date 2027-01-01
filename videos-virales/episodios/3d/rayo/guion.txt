@@ -1,0 +1,11 @@
+r1|¿Sabías que un *rayo* es más caliente que la superficie del *Sol?*
+r2|Alcanza unos *veintiocho* *mil* grados. *Cinco* veces la superficie del Sol.
+r3|Y el canal por donde pasa mide apenas unos *centímetros* de ancho.
+r4|Todo empieza dentro de la nube: trocitos de *hielo* chocan entre sí y la cargan de electricidad, como cuando frotas un *globo* en tu pelo.
+r5|Cuando ya no aguanta más, *salta.*
+r6|El aire se calienta tan rápido que *explota.* Eso es el *trueno.*
+r7|Y hay un lugar donde el cielo casi no descansa: el lago de *Maracaibo,* en Venezuela.
+r8|Ahí hay tormentas unas *trescientas* noches al año. Es el lugar con más rayos del planeta.
+r9|¿Quieres saber a qué distancia cayó? Cuenta los *segundos* hasta el trueno. Cada *tres* segundos es un *kilómetro.*
+r10|Si oyes el trueno, ya estás en *riesgo.* Entra a la *casa.*
+r11|Sígueme, mañana te cuento otra.

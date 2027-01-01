@@ -1,0 +1,11 @@
+s1|¿Qué hace tu cerebro mientras tú *duermes?*
+s2|No se apaga. Se pone a hacer *limpieza.*
+s3|Un líquido transparente corre entre sus células y se lleva la *basura* que dejó el día.
+s3b|Así lo vieron los científicos en *ratones* dormidos.
+s4|Es como el *camión* que pasa de noche, cuando las calles están vacías. Pero si duermes poco, el camión no alcanza a terminar la ruta.
+s5|Y el *corazón* también lo siente.
+s6|Un estudio con más de cuatrocientas sesenta mil personas encontró que quienes dormían menos de *seis* *horas* tenían *veinte* por ciento más infartos.
+s7|¿Cuánto necesitas? Entre *siete* y *nueve* horas por noche, si eres adulto.
+s8|Deja el *celular* lejos de la cama, oscurece el cuarto y acuéstate siempre a la misma hora.
+s9|Dormir no es perder el tiempo. Es el turno de limpieza de tu *cabeza.*
+s10|Envíaselo a ese amigo que a esta hora sigue *despierto.*

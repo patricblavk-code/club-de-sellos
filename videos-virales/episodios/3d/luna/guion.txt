@@ -1,0 +1,11 @@
+l1|¿Sabías que la *Luna* se está *alejando* de nosotros?
+l2|Cada año se va casi *cuatro* *centímetros.* La misma velocidad a la que crecen tus *uñas.*
+l3|¿Y cómo lo sabemos? Porque los astronautas del *Apolo* dejaron allá unos *espejos.*
+l4|Desde la Tierra les disparan un *láser,* la luz rebota, y regresa en unos dos segundos y medio.
+l5|Con ese tiempo, se mide la distancia con precisión de *milímetros.*
+l6|¿Por qué se va? Por las *mareas.* El mar jala a la Luna y la empuja un poquito más lejos.
+l7|Y a cambio, la Tierra gira cada vez más *lento.* Los días se están haciendo más *largos.*
+l8|Hace cuatrocientos millones de años, un día duraba unas *veintidós* *horas.*
+l9|Tranquilo: no la vas a ver desaparecer. En toda tu vida se alejará unos *tres* *metros.*
+l10|Esta noche sal y mírala. Se está despidiendo, muy despacito.
+l11|¿Con quién la verías hoy? Etiquétalo.

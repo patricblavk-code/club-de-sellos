@@ -1,0 +1,11 @@
+c1|¿Te ha pasado que te estás durmiendo, y de pronto sientes que te *caes?*
+c2|Pegas un *brinco,* y despiertas con el corazón a mil.
+c3|No estás enfermo. Le pasa hasta al *setenta* por ciento de las personas.
+c4|La explicación más aceptada es esta: cuando te duermes, tus músculos se van *aflojando,* uno por uno.
+c5|Y a veces tu cerebro se *confunde.* Siente que el cuerpo se suelta, y piensa: ¡nos estamos *cayendo!*
+c6|Entonces manda una orden de *emergencia,* y todos los músculos se aprietan de golpe.
+c7|Es como una *alarma* que suena porque se cayó una escoba.
+c8|Pasa más cuando estás *cansado,* *estresado,* o te tomaste un *café* muy tarde.
+c9|Si solo es un brinco de vez en cuando, tranquilo: es *inofensivo.*
+c10|Tu cerebro no te quería asustar. Te quería *salvar.*
+c11|Envíaselo al que te patea cuando se está durmiendo.

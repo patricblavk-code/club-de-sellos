@@ -1,0 +1,11 @@
+s1|¿Cuánta *azúcar* te estás tomando sin darte cuenta?
+s2|Una sola lata de gaseosa puede tener hasta *cuarenta* *gramos.*
+s3|Son *diez* *cucharaditas* de azúcar.
+s4|Imagínate echarle diez cucharaditas a tu café. Te daría *asco.*
+s5|Pero frías y con burbujas, *ni* las sientes.
+s6|La OMS recomienda no pasar de *cincuenta* *gramos* en todo el día. Con una sola lata, ya casi llegaste al *límite.*
+s8|Esa azúcar entra rápido a la *sangre,* y tu cuerpo corre a bajarla con *insulina.*
+s9|Lo que sobra, se guarda como *grasa.*
+s10|Haz la cuenta: una lata diaria son más de *catorce* *kilos* de azúcar al año. Como comerte catorce *bolsas* enteras.
+s12|¿La buena noticia? Cambiarla por *agua* es fácil, y puedes empezar *hoy.*
+s13|Envíaselo a esa persona que almuerza con gaseosa todos los días.

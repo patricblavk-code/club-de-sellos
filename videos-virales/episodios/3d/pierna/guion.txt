@@ -1,0 +1,12 @@
+p1|¿Por qué se te *duerme* la pierna?
+p2|No es solo la sangre, como casi todos creen. Es que aplastaste un *cable.*
+p3|Por tu pierna pasan los *nervios:* son los cables que llevan mensajes hasta tu *cerebro.*
+p4|Si te sientas encima mucho rato, el cable se *aprieta,* y la señal se *corta.*
+p5|Tu cerebro llama, y la pierna *no* *contesta.*
+p6|Por eso la tocas, y parece de otra persona.
+p7|Cuando te levantas, el cable se *suelta,* y todos los mensajes regresan al mismo tiempo, desordenados.
+p8|Eso son las *hormigas:* tus nervios *reiniciándose.*
+p9|Como cuando vuelve la *luz* en la casa, y todo prende de golpe.
+p10|¿Qué hacer? Cambia de posición, mueve el pie, y espera un poco antes de caminar.
+p11|Pero si se te duerme seguido, sin razón, o no se te pasa, ve al *médico.*
+p12|Y tú, ¿cómo le dices en tu *país?* Te leo en los comentarios.
